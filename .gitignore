@@ -46,3 +46,6 @@ build-upscale-arm64host/
 /build-audio/
 /build-audio-host/
 /app/native-audio/
+/app/native-video/
+/build-video/
+/build-video-host/

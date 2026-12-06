@@ -66,6 +66,7 @@ android {
     }
     // RTA: libiris_audio.so (music, scripts/build-audio-native.sh); absent in builds that skipped it.
     sourceSets["main"].jniLibs.srcDir("native-audio")
+    sourceSets["main"].jniLibs.srcDir("native-video")
 
     // lite (default): GGUF only — the small build.  full: adds Google LiteRT-LM 0.18 (+22 MB native).
     flavorDimensions += "engines"

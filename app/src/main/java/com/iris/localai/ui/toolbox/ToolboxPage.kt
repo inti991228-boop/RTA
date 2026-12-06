@@ -95,6 +95,7 @@ fun ToolboxPage(chat: ChatViewModel, onBack: () -> Unit, onOpenImageGen: () -> U
         "scan" -> SubpageScaffold(I18n.s(R.string.rta_scan), { open = null }) { ScrollBody { ScanSection(chat) } }
         "decide" -> SubpageScaffold(I18n.s(R.string.rta_dec), { open = null }) { ScrollBody { DecisionSection(chat) } }
         "music" -> SubpageScaffold(I18n.s(R.string.rta_music), { open = null }) { ScrollBody { MusicSection(chat) } }
+        "video" -> SubpageScaffold(I18n.s(R.string.rta_video), { open = null }) { ScrollBody { VideoSection(chat) } }
         "float" -> SubpageScaffold(I18n.s(R.string.v30_floating), { open = null }) { ScrollBody { FloatSection(chat, floating) } }
         else -> {
             val tools = listOf(
@@ -105,6 +106,7 @@ fun ToolboxPage(chat: ChatViewModel, onBack: () -> Unit, onOpenImageGen: () -> U
                 Tool("scan", IrisIcons.File, I18n.s(R.string.rta_scan), I18n.s(R.string.rta_scan_sub)),
                 Tool("decide", IrisIcons.Check, I18n.s(R.string.rta_dec), I18n.s(R.string.rta_dec_sub)),
                 Tool("music", IrisIcons.Sound, I18n.s(R.string.rta_music), I18n.s(R.string.rta_music_sub)),
+                Tool("video", IrisIcons.Video, I18n.s(R.string.rta_video), I18n.s(R.string.rta_video_sub)),
             )
             fun tap(id: String) = when (id) {
                 "image" -> onOpenImageGen()

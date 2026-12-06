@@ -152,6 +152,9 @@ object IrisIcons {
     /** 附件 · 拍照 (3.0 Beta5) */
     val Camera: ImageVector by lazy { icon("Camera", "M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z M12 10a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7z") }
 
+    /** RTA 工具箱 · 影片 */
+    val Video: ImageVector by lazy { icon("Video", "M4 6.5h10a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 16V8A1.5 1.5 0 0 1 4 6.5z M15.5 10.5l5-3v9l-5-3") }
+
     /** selected swatch */
     val Check: ImageVector by lazy { icon("Check", "M5 12.5l4.5 4.5L19 7.5") }
 

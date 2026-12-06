@@ -119,6 +119,11 @@ try:
         if tap_text(r"^語音\|"):
             shot(f"{mode}-07b-voice")
             adb("shell", "input", "keyevent", "BACK"); time.sleep(2)
+        if tap_text(r"^影片\|"):
+            shot(f"{mode}-07c-video")
+            adb("shell", "input", "swipe", "540", "1800", "540", "600", "300"); time.sleep(1.5)
+            shot(f"{mode}-07d-video-bottom")
+            adb("shell", "input", "keyevent", "BACK"); time.sleep(2)
         launch()
         dismiss()
         if tap_text(r"^設定\|", r"\|設定$", r"Settings"):

@@ -220,5 +220,11 @@
     "license": "Apache-2.0 (bundled: MIT / Apache-2.0 / BSD-2-Clause)",
     "file": "apache-2.0.txt",
     "url": "https://github.com/0xShug0/audio.cpp/tree/317f95080847ad8825013c9d2d67c5ae72290b90"
+  },
+  {
+    "name": "stable-diffusion.cpp (video engine libiris_video.so; bundles ggml, miniz, oniguruma, utf8proc)",
+    "license": "MIT (bundled: MIT / BSD-2-Clause)",
+    "file": "mit-stable-diffusion.cpp.txt",
+    "url": "https://github.com/leejet/stable-diffusion.cpp/tree/825c96f06ddbe1611a128b9365cac15383deb20c"
   }
 ]
