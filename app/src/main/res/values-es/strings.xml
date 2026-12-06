@@ -2489,14 +2489,12 @@
     <string name="v316_author">Autor</string>
     <string name="v316_github">Código en GitHub</string>
     <string name="v316_github_sub">Código, nuevas versiones e issues</string>
-    <string name="v316_qq">Grupo de QQ</string>
-    <string name="v316_qq_sub">WWRJ\'s Den · %1$s · toca para ver el código QR</string>
-    <string name="v316_qq_copy">Copiar número del grupo</string>
-    <string name="v316_qq_hint">Escanéalo con QQ o busca el grupo %1$s para unirte.</string>
     <string name="v316_contribute">Contribuir</string>
     <string name="v316_contribute_sub">Issues y pull requests bienvenidos; empieza por la guía de contribución</string>
+    <string name="v316_upstream">Proyecto original</string>
+    <string name="v316_upstream_sub">RTA es una versión modificada de IRIDIS de WWRJ3321 (Apache-2.0), no la app oficial de IRIDIS</string>
     <string name="v316_official">Descargas oficiales</string>
-    <string name="v316_official_sub">La app oficial de RTA solo se publica gratis en GitHub Releases y en el grupo de QQ. Si pagaste por ella en otro sitio, no viene de nosotros: pide un reembolso.</string>
+    <string name="v316_official_sub">RTA solo se publica gratis en GitHub Releases. Si pagaste por ella en otro sitio, no viene de nosotros; pide un reembolso.</string>
     <string name="v316_tour_layout_t">Diseño de inicio</string>
     <string name="v316_tour_layout_b">Arrastra los botones de la barra superior y del campo de texto donde prefieras.</string>
     <string name="b316_n1">Acerca de RTA incluye la nueva sección Autor y comunidad: autor, código en GitHub, grupo de QQ (toca para ver el QR o copia el número), cómo contribuir y dónde están las descargas oficiales.</string>

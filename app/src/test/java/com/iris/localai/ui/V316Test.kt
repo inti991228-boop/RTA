@@ -15,27 +15,28 @@ class V316Test {
     private val dirs = listOf("values", "values-zh-rTW", "values-en", "values-ja", "values-de", "values-es", "values-hi")
 
     @Test fun aboutLinksPointAtTheOfficialRepo() {
-        assertEquals("https://github.com/WWRJ3321/IRIDIS", AboutLinks.REPO)
-        assertEquals("https://github.com/WWRJ3321/IRIDIS/releases", AboutLinks.RELEASES)
+        // RTA: links point at the RTA repo; the IRIDIS QQ group is gone; the original project is credited.
+        assertEquals("https://github.com/inti991228-boop/RTA", AboutLinks.REPO)
+        assertEquals("https://github.com/inti991228-boop/RTA/releases", AboutLinks.RELEASES)
         assertTrue(AboutLinks.CONTRIBUTING.endsWith("/CONTRIBUTING.md"))
-        assertEquals("1106294553", AboutLinks.QQ_GROUP)
-        assertTrue(File("$res/drawable-nodpi/qq_group_qr.webp").length() > 10_000)
+        assertEquals("https://github.com/WWRJ3321/IRIDIS", AboutLinks.UPSTREAM)
+        assertTrue(!File("$res/drawable-nodpi/qq_group_qr.webp").exists())
     }
 
     @Test fun communityStringsExistInEveryLanguage() {
-        val keys = listOf("community", "author", "github", "github_sub", "qq", "qq_sub", "qq_copy", "qq_hint",
+        val keys = listOf("community", "author", "github", "github_sub", "upstream", "upstream_sub",
             "contribute", "contribute_sub", "official", "official_sub", "tour_layout_t", "tour_layout_b")
         for (d in dirs) {
             val x = File("$res/$d/strings.xml").readText()
             for (k in keys) assertTrue("$d/v316_$k", x.contains("name=\"v316_$k\""))
-            assertTrue(d, Regex("name=\"v316_qq_sub\">[^<]*%1\\\$s").containsMatchIn(x))
+            assertTrue(d, !x.contains("name=\"v316_qq"))
         }
     }
 
     @Test fun officialNoticeDoesNotPromiseFreeForever() {
         val zh = File("$res/values/strings.xml").readText()
         val line = Regex("name=\"v316_official_sub\">([^<]*)<").find(zh)!!.groupValues[1]
-        assertTrue(line.contains("GitHub Releases") && line.contains("QQ"))
+        assertTrue(line.contains("GitHub Releases") && !line.contains("QQ"))
         assertTrue(!line.contains("永久"))
     }
 
