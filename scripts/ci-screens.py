@@ -91,6 +91,12 @@ try:
     # let the launcher settle after boot (it ANRs on a cold emulator), then clear its dialog
     time.sleep(40)
     dismiss()
+    # the emulator's Pixel Launcher keeps hanging (its "isn't responding" dialog covers the app); the app is
+    # started directly with am start, so turn the launcher off
+    report.append("launcher off: " + adb("shell", "pm", "disable-user", "--user", "0", "com.google.android.apps.nexuslauncher").strip()[:80])
+    adb("shell", "am", "force-stop", "com.google.android.apps.nexuslauncher")
+    time.sleep(3)
+    dismiss()
     report.append("install: " + adb("install", "-r", "-g", apk, timeout=300).strip()[-200:])
     pkgs = [l.split(":", 1)[1].strip() for l in adb("shell", "pm", "list", "packages", "com.rta.app").splitlines() if ":" in l]
     if pkgs:
