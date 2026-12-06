@@ -54,10 +54,16 @@ def tap_text(*patterns, wait=2.5):
 
 
 def dismiss():
-    # tours, permission prompts, what's-new sheets
-    for _ in range(4):
-        if not tap_text(r"^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\|", wait=1.5):
+    # system "isn't responding" dialogs, tours, permission prompts, what's-new sheets
+    for _ in range(5):
+        if not tap_text(r"^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\|", wait=1.5):
             break
+
+
+def top():
+    out = adb("shell", "dumpsys", "activity", "activities")
+    m = re.search(r"(?:topResumedActivity|mResumedActivity)[^\n]*", out)
+    return m.group(0).strip() if m else "?"
 
 
 def launch(extra=None):
@@ -65,11 +71,14 @@ def launch(extra=None):
     cmd = ["shell", "am", "start", "-W", "-n", ACT]
     if extra:
         cmd += ["--es", "iris.quick", extra]
-    adb(*cmd)
-    time.sleep(6)
+    report.append("start: " + adb(*cmd).strip().replace("\n", " | ")[:300])
+    time.sleep(8)
+    dismiss()
+    report.append("top: " + top())
 
 
 def crashed():
+    open(os.path.join(out, "logcat.txt"), "w").write(adb("logcat", "-d", "-t", "3000")[-60000:])
     log = adb("logcat", "-d", "-b", "crash")
     if PKG in log or "com.iris.localai" in log:
         open(os.path.join(out, "crash.txt"), "w").write(log[-20000:])
@@ -78,7 +87,11 @@ def crashed():
 
 
 try:
-    print(adb("install", "-r", "-g", apk, timeout=300))
+    # let the launcher settle after boot (it ANRs on a cold emulator), then clear its dialog
+    time.sleep(40)
+    dismiss()
+    report.append("install: " + adb("install", "-r", "-g", apk, timeout=300).strip()[-200:])
+    report.append("abi: " + adb("shell", "getprop", "ro.product.cpu.abilist").strip())
     adb("shell", "cmd", "locale", "set-app-locales", PKG, "--locales", "zh-TW")
     adb("logcat", "-c")
     for mode in ("light", "dark"):
