@@ -46,7 +46,7 @@ object KbWeek {
 data class KbStats(val files: Map<String, KbStat> = emptyMap())
 
 /**
- * 知识库: `knowledge/` in the app's resource root (2.1.1: Download/IRIDIS/knowledge, beside — not inside —
+ * 知识库: `knowledge/` in the app's resource root (2.1.1: Download/RTA/knowledge, beside — not inside —
  * the agent workspace, so only kb_search reads it; filesDir/iridis/knowledge in 应用私有目录 mode). The index is a
  * JSON file in app storage ([indexFile]); it is brought up to date on demand (before a search, or
  * from 重建索引) by comparing each file's size and mtime. Files only visible through the SAF grant
@@ -265,7 +265,7 @@ class KnowledgeBase(
     fun delete(path: String): Boolean = synchronized(lock) {
         if (KbPaths.file(path) == null) return@synchronized false
         val f = File(dir(), path)
-        // into the 回收站 when File access can move IRIDIS's copy. 2.3.4: anything else (SAF / content://,
+        // into the 回收站 when File access can move RTA's copy. 2.3.4: anything else (SAF / content://,
         // possibly the user's own file) is never deleted — only its reference/index entry goes (restorable).
         val gone = (f.isFile && trash.put(path)) || refs.hide(path)
         if (!gone) return@synchronized false

@@ -103,7 +103,7 @@ class V263Test {
     @Test fun jsonRoundTrips() {
         val j = ChatExport.json(listOf(conv), "2.6.3", 5)
         val f = kotlinx.serialization.json.Json.decodeFromString(ChatExport.ExportFile.serializer(), j)
-        assertEquals("IRIDIS", f.app); assertEquals("2.6.3", f.version)
+        assertEquals("RTA", f.app); assertEquals("2.6.3", f.version)
         assertEquals(listOf("user", "assistant"), f.conversations.single().messages.map { it.role })
         assertEquals("你好！", f.conversations.single().messages[1].content)
         assertEquals("Qwen", f.conversations.single().messages[1].model)

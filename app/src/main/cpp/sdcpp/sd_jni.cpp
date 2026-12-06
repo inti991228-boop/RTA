@@ -1,4 +1,4 @@
-// IRIDIS 2.4.0: JNI over upstream stable-diffusion.cpp (MIT, leejet/stable-diffusion.cpp) for 生图
+// RTA 2.4.0: JNI over upstream stable-diffusion.cpp (MIT, leejet/stable-diffusion.cpp) for 生图
 // with FLUX.2 Klein / Z-Image style models (diffusion GGUF + Qwen3 text encoder GGUF + VAE).
 // One context at a time; Kotlin (SdCppEngine) serialises calls. Only Java_* symbols are exported.
 #include <jni.h>

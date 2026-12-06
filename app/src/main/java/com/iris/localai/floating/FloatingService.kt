@@ -204,7 +204,7 @@ object FloatingLogic {
 
 /**
  * 3.0 悬浮窗：屏幕边上一颗小球，点开是面板——AI 翻译、同声传译（麦克风 → 识别 → 翻译字幕）、识屏（读屏幕文字让模型讲要点）、
- * 漫画翻译（截屏 OCR，把译文贴回气泡位置）、网页搜索、问 AI。需要「显示在其他应用上层」权限；识屏 / 漫画还要开 IRIDIS 无障碍。
+ * 漫画翻译（截屏 OCR，把译文贴回气泡位置）、网页搜索、问 AI。需要「显示在其他应用上层」权限；识屏 / 漫画还要开 RTA 无障碍。
  * 用普通 View 写（没有 Activity 生命周期），配色取 App 主题。
  */
 class FloatingService : Service() {
@@ -287,7 +287,7 @@ class FloatingService : Service() {
             background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF5660F0.toInt(), 0xFF18B4D2.toInt())).apply { shape = GradientDrawable.OVAL }
             elevation = dp(6f).toFloat()
             alpha = 0f; scaleX = 0.4f; scaleY = 0.4f
-            contentDescription = "IRIDIS"
+            contentDescription = "RTA"
         }
         val sw = resources.displayMetrics.widthPixels
         bubbleLp = WindowManager.LayoutParams(
@@ -695,7 +695,7 @@ class FloatingService : Service() {
     private fun copyOut() {
         val t = output?.text?.toString().orEmpty()
         if (t.isBlank()) return
-        getSystemService(ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("IRIDIS", t))
+        getSystemService(ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("RTA", t))
     }
 
     private fun show(t: String) { output?.text = t }
@@ -911,7 +911,7 @@ class FloatingService : Service() {
                 v.text = I18n.s(if (showing) R.string.v31_fl_ov_tr else R.string.v31_fl_ov_orig)
             }
             btn(I18n.s(R.string.v31_fl_ov_copy)) { v ->
-                getSystemService(ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("IRIDIS", overlayText))
+                getSystemService(ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("RTA", overlayText))
                 v.text = I18n.s(R.string.v31_fl_ov_copied)
             }
             btn(I18n.s(R.string.v31_fl_ov_close)) { closeOverlay() }

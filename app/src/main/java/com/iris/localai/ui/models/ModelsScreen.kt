@@ -167,7 +167,7 @@ class ModelsViewModel(app: Application) : AndroidViewModel(app) {
             else if (end is EngineState.Failed && end.model?.path == m.path) c.engine.load(m)
         }
     }
-    /** Current models folder (2.1.0: Download/IRIDIS/models with 全部文件访问) — re-read on resume. */
+    /** Current models folder (2.1.0: Download/RTA/models with 全部文件访问) — re-read on resume. */
     data class Folder(val path: String, val shared: Boolean)
     private val _folder = MutableStateFlow<Folder?>(null)
     val folder = _folder.asStateFlow()

@@ -71,7 +71,7 @@ class AppContainer(app: Application) {
     val engine = EngineManager(app, scope, settings, models, modelConfigs)
     /** 智能体 settings, the app-private workspace (filesDir/workspace) and its undo history. */
     val agent = AgentContainer(app)
-    /** model downloads and imports follow the storage location (Download/IRIDIS when 工作区位置 is 下载). */
+    /** model downloads and imports follow the storage location (Download/RTA when 工作区位置 is 下载). */
     init {
         ModelStorage.storageRoot = { agent.appRoot }
         ModelStorage.requestedShared = { agent.settings.current.workspaceLocation != WorkspaceLocation.PRIVATE }
@@ -94,7 +94,7 @@ class AppContainer(app: Application) {
         }
     } }
     val voiceStore = VoiceModelStore(app)
-    /** 角色卡: Download/IRIDIS/characters (or filesDir/iridis/characters). */
+    /** 角色卡: Download/RTA/characters (or filesDir/iridis/characters). */
     val characters = CharacterStore({ agent.appRoot }, File(app.filesDir, "iridis/characters"))
     /** 本地翻译. */
     val translator by lazy { Translator(engine, settings, TranslatePackStore(app), scope) }
@@ -237,7 +237,7 @@ class IrisApp : Application() {
                     else "工作区迁移未完成：${r.failed} 个文件复制失败，原文件仍保留在应用私有目录，下次启动会再试"
             }
         }
-        // package com.iridis — move Download/IRISLocalAI to Download/IRIDIS once, drop a stale SAF grant.
+        // package com.iridis — move Download/IRISLocalAI to Download/RTA once, drop a stale SAF grant.
         container.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
             runCatching { container.agent.clearStaleTreeGrant() }.onFailure { android.util.Log.w("IrisWorkspace", "tree grant cleanup failed", it) }
             runCatching { container.agent.migrateLegacyFolder() }.onFailure { android.util.Log.w("IrisWorkspace", "legacy folder migration failed", it) }.getOrNull()?.let { r ->
@@ -245,7 +245,7 @@ class IrisApp : Application() {
                     if (r.ok) "已把旧文件夹 ${com.iris.localai.agent.workspace.WorkspaceResolver.LEGACY_FOLDER} 的 ${r.copied + r.skipped} 个文件迁移到 ${container.agent.workspace.value.root.path}"
                     else "旧文件夹迁移未完成：${r.failed} 个文件复制失败，原文件仍保留"
             }
-            // Download/IRIDIS is the resource root now; its old user files move into workspace/ once.
+            // Download/RTA is the resource root now; its old user files move into workspace/ once.
             runCatching { container.agent.migrateLayout() }.onFailure { android.util.Log.w("IrisWorkspace", "layout migration failed", it) }.getOrNull()
                 ?.let { r -> StorageLayout.notice(r)?.let { container.agent.workspaceNote.value = it } }
         }

@@ -1,4 +1,4 @@
-// libiris_imagegen.so — IRIDIS 的 QNN context binary 运行器（2.6.12 全新编写，Apache-2.0）。
+// libiris_imagegen.so — RTA 的 QNN context binary 运行器（2.6.12 全新编写，Apache-2.0）。
 //
 // 只依赖 Qualcomm 公开的 QNN C API 头文件（third_party/qnn-api，不提交进仓库）。运行库
 // libQnnHtp.so / libQnnSystem.so / libQnnHtpV*Stub.so 由用户下载到 App 私有目录，这里按完整路径 dlopen，

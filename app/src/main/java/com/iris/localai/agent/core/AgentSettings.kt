@@ -185,8 +185,8 @@ class AgentContainer(context: Context) {
     val sandbox: WorkspaceSandbox get() = ws.value.sandbox
 
     /**
-     * the resource root holding skills/ and knowledge/ — `Download/IRIDIS` (beside the sandbox
-     * `Download/IRIDIS/workspace`) or `filesDir/iridis` in 应用私有目录 mode. Never handed to a tool.
+     * the resource root holding skills/ and knowledge/ — `Download/RTA` (beside the sandbox
+     * `Download/RTA/workspace`) or `filesDir/iridis` in 应用私有目录 mode. Never handed to a tool.
      */
     val appRoot: java.io.File get() = ws.value.choice.appRoot
 
@@ -204,7 +204,7 @@ class AgentContainer(context: Context) {
         sm.storageVolumes.filter { it.state == android.os.Environment.MEDIA_MOUNTED }.mapNotNull { it.directory }
     }.getOrNull()?.takeIf { it.isNotEmpty() } ?: listOf(android.os.Environment.getExternalStorageDirectory())
 
-    /** Download/IRIDIS (only its workspace/ may be picked as a custom folder). */
+    /** Download/RTA (only its workspace/ may be picked as a custom folder). */
     fun iridisRoot(): java.io.File? = runCatching {
         WorkspaceResolver.downloadsRoot(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS))
     }.getOrNull()
@@ -251,7 +251,7 @@ class AgentContainer(context: Context) {
     }
 
     /**
-     * SAF grant of Download/IRIDIS (files the app did not create), only while the workspace is in Download.
+     * SAF grant of Download/RTA (files the app did not create), only while the workspace is in Download.
      * the agent's view is limited to `workspace/` inside the tree.
      */
     fun externalFiles(): ExternalFiles? = saf(SafPaths.WORKSPACE)
@@ -267,8 +267,8 @@ class AgentContainer(context: Context) {
     }
 
     /**
-     * one-time move of the user files at the root of Download/IRIDIS (the 2.1.0 workspace) into
-     * Download/IRIDIS/workspace — everything except [StorageLayout.RESERVED]. Uses direct File access,
+     * one-time move of the user files at the root of Download/RTA (the 2.1.0 workspace) into
+     * Download/RTA/workspace — everything except [StorageLayout.RESERVED]. Uses direct File access,
      * then the SAF grant for what File access cannot see. The marker is written only when the app saw
      * everything (全部文件访问 or SAF) and nothing failed, otherwise it runs again next time.
      * 应用私有目录 mode: moves skills/ and knowledge/ out of filesDir/workspace into filesDir/iridis once.
@@ -315,7 +315,7 @@ class AgentContainer(context: Context) {
     val legacyFolderHint: StateFlow<String?> = legacyHintFlow.asStateFlow()
 
     /**
-     * moves Download/IRISLocalAI (1.10.0 – 2.0.0) into Download/IRIDIS once, decided by
+     * moves Download/IRISLocalAI (1.10.0 – 2.0.0) into Download/RTA once, decided by
      * [LegacyWorkspace.decide]. The old folder is removed only after a verified, complete copy.
      * Call from a background thread. Returns the copy result when something was copied.
      */
@@ -352,7 +352,7 @@ class AgentContainer(context: Context) {
         return result
     }
 
-    /** a saved SAF grant that is not Download/IRIDIS (e.g. the old IRISLocalAI tree) is released and forgotten. */
+    /** a saved SAF grant that is not Download/RTA (e.g. the old IRISLocalAI tree) is released and forgotten. */
     fun clearStaleTreeGrant() {
         val saved = settings.current.workspaceTreeUri ?: return
         val uri = runCatching { android.net.Uri.parse(saved) }.getOrNull()
@@ -384,7 +384,7 @@ class AgentContainer(context: Context) {
                     ?.let { SkillCatalog.parse(d, it, "内置") }
             } }.getOrDefault(emptyList())
         }
-        // user skills in Download/IRIDIS/skills (or filesDir/iridis/skills) — outside the sandbox.
+        // user skills in Download/RTA/skills (or filesDir/iridis/skills) — outside the sandbox.
         SkillCatalog({ builtIn }, { appRoot })
     }
 
@@ -411,7 +411,7 @@ class AgentContainer(context: Context) {
     }
 
     /**
-     * 知识库, index in filesDir/knowledge/index.json. 2.1.1: the files are in Download/IRIDIS/knowledge
+     * 知识库, index in filesDir/knowledge/index.json. 2.1.1: the files are in Download/RTA/knowledge
      * (or filesDir/iridis/knowledge), outside the sandbox; kb_search reaches them only through this.
      */
     val knowledge = KnowledgeBase({ appRoot }, java.io.File(context.filesDir, "knowledge/index.json"), { externalRoot() })

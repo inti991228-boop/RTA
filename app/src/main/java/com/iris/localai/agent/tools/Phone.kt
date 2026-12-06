@@ -347,7 +347,7 @@ class AndroidPhoneActions(context: Context) : PhoneActions {
         } catch (e: SecurityException) {
             // Changing ring volume while Do Not Disturb is on needs DND access.
             openDndAccess()
-            "Could not change $s volume: Do Not Disturb access is not granted to IRIDIS. The Do Not Disturb access page was opened; the user can allow IRIDIS there and try again"
+            "Could not change $s volume: Do Not Disturb access is not granted to RTA. The Do Not Disturb access page was opened; the user can allow RTA there and try again"
         }
     }
 
@@ -360,7 +360,7 @@ class AndroidPhoneActions(context: Context) : PhoneActions {
         if (mode == null) return "Ringer mode: ${ringerName(a.ringerMode)}"
         val target = when (mode) { "silent" -> AudioManager.RINGER_MODE_SILENT; "vibrate" -> AudioManager.RINGER_MODE_VIBRATE; else -> AudioManager.RINGER_MODE_NORMAL }
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val noAccess = "Could not switch to $mode: changing the ringer mode here needs Do Not Disturb access, which IRIDIS doesn't have. The Do Not Disturb access page was opened; the user can allow IRIDIS there (or switch the mode from quick settings)"
+        val noAccess = "Could not switch to $mode: changing the ringer mode here needs Do Not Disturb access, which RTA doesn't have. The Do Not Disturb access page was opened; the user can allow RTA there (or switch the mode from quick settings)"
         // Silent (and leaving silent) touches DND, which needs notification policy access.
         val touchesDnd = target == AudioManager.RINGER_MODE_SILENT || a.ringerMode == AudioManager.RINGER_MODE_SILENT
         if (touchesDnd && !nm.isNotificationPolicyAccessGranted) { openDndAccess(); return noAccess }
@@ -379,7 +379,7 @@ class AndroidPhoneActions(context: Context) : PhoneActions {
         }
         if (!Settings.System.canWrite(ctx)) {
             runCatching { start(Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:${ctx.packageName}"))) }
-            return "Could not set brightness: IRIDIS needs the \"Modify system settings\" permission. That settings page was opened; the user can allow it and try again"
+            return "Could not set brightness: RTA needs the \"Modify system settings\" permission. That settings page was opened; the user can allow it and try again"
         }
         return try {
             Settings.System.putInt(cr, Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL)

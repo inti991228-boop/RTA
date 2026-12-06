@@ -33,11 +33,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** Whether the app can see everything under Download/IRIDIS. */
+/** Whether the app can see everything under Download/RTA. */
 enum class FilesAccess {
     /** 全部文件访问 (or Android < 11): every file is visible. */
     FULL,
-    /** Scoped storage: only files IRIDIS created itself are listed — show the 全部文件访问 guidance. */
+    /** Scoped storage: only files RTA created itself are listed — show the 全部文件访问 guidance. */
     LIMITED,
     /** No shared storage / the folder cannot be read at all. */
     UNAVAILABLE,
@@ -57,7 +57,7 @@ sealed interface FileDialog {
  * `CardStackFileView(state, actions)` consumes the same object.
  */
 data class FilesState(
-    /** Absolute path of Download/IRIDIS (footnote), null when there is no Download folder. */
+    /** Absolute path of Download/RTA (footnote), null when there is no Download folder. */
     val rootPath: String? = null,
     /** Root-relative folder shown ("" = root). */
     val rel: String = "",
@@ -121,7 +121,7 @@ class FilesViewModel(app: Application) : AndroidViewModel(app), FilesActions {
         else Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
     }.getOrNull()
 
-    /** Download/IRIDIS — the same root WorkspaceResolver / StorageLayout use. */
+    /** Download/RTA — the same root WorkspaceResolver / StorageLayout use. */
     fun root(): File? = downloads()?.let { WorkspaceResolver.downloadsRoot(it) }
 
     private fun allFilesAccess(): Boolean =

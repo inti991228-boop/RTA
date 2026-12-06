@@ -151,7 +151,7 @@ import kotlin.math.roundToInt
  * (plus the few one-tap items: theme, visual effects, delete all); each group is its own page,
  * with rarely used items folded under 「高级」. No storage key or default value changed.
  */
-/** DEVELOPER = 开发者选项 (reached from 关于 IRIDIS); CONTEXT and MEMORY open the same 「记忆与上下文」 page. */
+/** DEVELOPER = 开发者选项 (reached from 关于 RTA); CONTEXT and MEMORY open the same 「记忆与上下文」 page. */
 enum class SettingsPage { APPEARANCE, LANGUAGE, HOME, MODEL_BACKEND, GENERATION, CONTEXT, PERFORMANCE, TIER_PROFILES, VOICE, API, ABOUT, DIAGNOSTICS, AGENT, MEMORY, STORAGE, DEVELOPER, DEV_CONTEXT, DOWNLOAD_SOURCE, PROMPTS, LAYOUT }
 
 private val THEME_OPTIONS get() = listOf(ThemeMode.SYSTEM to I18n.s(R.string.settings_71bbc7), ThemeMode.LIGHT to I18n.s(R.string.settings_48d0a0), ThemeMode.DARK to I18n.s(R.string.settings_41e8e8))
@@ -161,7 +161,7 @@ object SettingsText {
     val MODEL_BACKEND: String get() = I18n.s(R.string.settings_90aa74)
     val GENERATION: String get() = I18n.s(R.string.settings_28a1cc)
     val CONTEXT: String get() = I18n.s(R.string.settings_0f3195)
-    /** 关于 IRIDIS › 开发者选项. */
+    /** 关于 RTA › 开发者选项. */
     val DEVELOPER: String get() = I18n.s(R.string.v339_dev_sub)
     val PERFORMANCE: String get() = I18n.s(R.string.settings_3969dc)
     val VOICE: String get() = I18n.s(R.string.settings_078b04)
@@ -179,8 +179,8 @@ object SettingsText {
     /** Second line of the centred version footer on the settings home page (1.8.0). */
     val TAGLINE: String get() = I18n.s(R.string.settings_5b702b)
 
-    /** First line of the version footer: "IRIDIS 1.8.0-full" (1.14.5 rename). */
-    fun versionLine(versionName: String) = "IRIDIS $versionName"
+    /** First line of the version footer: "RTA 1.8.0-full" (1.14.5 rename). */
+    fun versionLine(versionName: String) = "RTA $versionName"
 
     /** The pages HOME links to, with their titles: the structure the 1.7.8 tests check. */
     val HOME_GROUPS: List<Pair<String, List<String>>> get() = listOf(
@@ -264,7 +264,7 @@ fun SettingsHome(vm: SettingsViewModel, onBack: () -> Unit, onOpen: (SettingsPag
 
     SubpageScaffold(I18n.s(R.string.chat_e366cc), onBack) {
         ScrollBody {
-            // the 运行状态 rack moved to 关于 IRIDIS › 开发者选项 (DeveloperPage).
+            // the 运行状态 rack moved to 关于 RTA › 开发者选项 (DeveloperPage).
             SectionTitle(I18n.s(R.string.settings_3dc3df))
             SettingsGroup {
                 NavItem(I18n.s(R.string.chat_035516), SettingsText.MODEL_BACKEND, IrisIcons.Chip) { onOpen(SettingsPage.MODEL_BACKEND) }
@@ -616,7 +616,7 @@ fun PerformancePage(vm: SettingsViewModel, onBack: () -> Unit, onOpen: (Settings
                     status = LiveResourcePolicy.statusText(tierApply),
                     modifier = Modifier.tourTarget(TourId.PERF_TIER).padding(start = IrisDimens.space16, end = IrisDimens.space16, top = IrisDimens.space12, bottom = IrisSpace.S),
                 )
-                // 资源档配置 moved to 关于 IRIDIS › 开发者选项.
+                // 资源档配置 moved to 关于 RTA › 开发者选项.
             }
             GroupFootnote(I18n.s(R.string.settings_25a91d) + LiveResourcePolicy.GPU_SCOPE_NOTE + I18n.s(R.string.settings_81197c))
 
@@ -763,7 +763,7 @@ fun AboutPage(onBack: () -> Unit, onDeveloper: () -> Unit = {}, onOpenLicenses: 
                     SettingsRow(name, subtitle = desc)
                 }
             }
-            // 开发者选项 at the bottom of 关于 IRIDIS.
+            // 开发者选项 at the bottom of 关于 RTA.
             Spacer(Modifier.height(IrisDimens.space24))
             SettingsGroup {
                 NavItem(I18n.s(R.string.settings_1b6949), SettingsText.DEVELOPER, IrisIcons.Pulse, onDeveloper)
@@ -775,7 +775,7 @@ fun AboutPage(onBack: () -> Unit, onDeveloper: () -> Unit = {}, onOpenLicenses: 
 /** 3.1.6：作者、源码、QQ 群、参与开发与官方下载渠道（链接集中在 [AboutLinks]，单测覆盖）。 */
 object AboutLinks {
     const val AUTHOR = "RJ · GitHub @WWRJ3321"
-    const val REPO = "https://github.com/WWRJ3321/IRIDIS"
+    const val REPO = "https://github.com/WWRJ3321/RTA"
     const val RELEASES = "$REPO/releases"
     const val CONTRIBUTING = "$REPO/blob/main/CONTRIBUTING.md"
     const val QQ_GROUP = "1106294553"
@@ -871,7 +871,7 @@ private fun AboutHeroCard() {
         )))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.height(36.dp).graphicsLayer { rotationY = spin.value; cameraDistance = 24f * density }, contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.iridis_wordmark_ink), "IRIDIS", tint = c.text, modifier = Modifier.height(36.dp).width(207.dp))
+                Icon(painterResource(R.drawable.iridis_wordmark_ink), "RTA", tint = c.text, modifier = Modifier.height(36.dp).width(207.dp))
                 androidx.compose.foundation.Image(painterResource(R.drawable.iridis_wordmark_accent), null, modifier = Modifier.height(36.dp).width(207.dp))
             }
             Spacer(Modifier.height(IrisDimens.space12))
@@ -1439,7 +1439,7 @@ fun AppearancePage(vm: SettingsViewModel, onBack: () -> Unit) {
                     )
                 } }
             }
-            // 顶栏按钮底色 / 运行状态机架 / 性能浮窗 moved to 关于 IRIDIS › 开发者选项 (DeveloperPage).
+            // 顶栏按钮底色 / 运行状态机架 / 性能浮窗 moved to 关于 RTA › 开发者选项 (DeveloperPage).
             SectionTitle(I18n.s(R.string.settings_1d50fa))
             SettingsGroup {
                 SwitchRow(I18n.s(R.string.settings_487676), s.haptics, subtitle = I18n.s(R.string.settings_c5c770), icon = IrisIcons.Haptic) { on -> vm.update { it.copy(haptics = on) } }
@@ -1453,7 +1453,7 @@ fun AppearancePage(vm: SettingsViewModel, onBack: () -> Unit) {
 
 
 /**
- * 关于 IRIDIS › 开发者选项: the rarely used tuning / diagnostics pages and display switches,
+ * 关于 RTA › 开发者选项: the rarely used tuning / diagnostics pages and display switches,
  * moved off the main settings list and 外观. Default values unchanged.
  */
 @Composable

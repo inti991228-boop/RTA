@@ -52,7 +52,7 @@ class FilesLogicTest {
         }
     }
 
-    @org.junit.Ignore("regression: 2.3.2 B (9e52547) added characters to StorageLayout.RESERVED but not to SystemFolder, so the Files page treats IRIDIS/characters as an ordinary (renamable/deletable) folder, see triage")
+    @org.junit.Ignore("regression: 2.3.2 B (9e52547) added characters to StorageLayout.RESERVED but not to SystemFolder, so the Files page treats RTA/characters as an ordinary (renamable/deletable) folder, see triage")
     @Test fun systemFolderOrderFollowsReservedList() {
         assertEquals(StorageLayout.RESERVED, SystemFolder.entries.map { it.dir })
         assertEquals(listOf("模型", "语音", "技能", "知识库", "配置", "工作区"), SystemFolder.entries.map { it.label })
@@ -86,19 +86,19 @@ class FilesLogicTest {
     }
 
     @Test fun crumbsUseSystemLabelsOnlyAtTheTop() {
-        assertEquals(listOf(Crumb("IRIDIS", "")), FilesPaths.crumbs(""))
+        assertEquals(listOf(Crumb("RTA", "")), FilesPaths.crumbs(""))
         assertEquals(
-            listOf(Crumb("IRIDIS", ""), Crumb("模型", "models"), Crumb("qwen", "models/qwen")),
+            listOf(Crumb("RTA", ""), Crumb("模型", "models"), Crumb("qwen", "models/qwen")),
             FilesPaths.crumbs("models/qwen"),
         )
         // a folder called "voice" deeper down keeps its own name
-        assertEquals(listOf("IRIDIS", "工作区", "voice"), FilesPaths.crumbs("workspace/voice").map { it.label })
-        assertEquals(listOf("IRIDIS", "a", "b"), FilesPaths.crumbs("a//b/").map { it.label })
-        assertEquals(listOf("IRIDIS"), FilesPaths.crumbs("../etc").map { it.label })
+        assertEquals(listOf("RTA", "工作区", "voice"), FilesPaths.crumbs("workspace/voice").map { it.label })
+        assertEquals(listOf("RTA", "a", "b"), FilesPaths.crumbs("a//b/").map { it.label })
+        assertEquals(listOf("RTA"), FilesPaths.crumbs("../etc").map { it.label })
     }
 
     @Test fun resolveStaysInsideTheRoot() {
-        val root = tmp.newFolder("IRIDIS")
+        val root = tmp.newFolder("RTA")
         File(root, "models").mkdirs()
         val outside = tmp.newFolder("secret")
         assertEquals(File(root, "models").canonicalFile, FilesPaths.resolve(root, "models")!!.canonicalFile)
@@ -106,7 +106,7 @@ class FilesLogicTest {
         assertNull(FilesPaths.resolve(root, "../secret"))
         assertNull(FilesPaths.resolve(root, "models/../../secret"))
         // a sibling whose name starts with the root's name is not inside
-        val twin = tmp.newFolder("IRIDIS-twin")
+        val twin = tmp.newFolder("RTA-twin")
         assertFalse(FilesPaths.isInside(root, twin))
         // a symbolic link that points out of the root does not count as inside
         val link = File(root, "link")
@@ -198,7 +198,7 @@ class FilesLogicTest {
     // ---------------------------------------------------------------- io on a temp root
 
     private fun sampleRoot(): File {
-        val root = tmp.newFolder("IRIDIS")
+        val root = tmp.newFolder("RTA")
         listOf("models", "voice", "workspace", "config").forEach { File(root, it).mkdirs() }
         File(root, "models/qwen.gguf").writeText("w")
         File(root, "models/.nomedia").writeText("")
@@ -235,7 +235,7 @@ class FilesLogicTest {
         // renaming a user file to a system name at the root is refused
         assertTrue(FilesIo.rename(root, "readme.md", "skills") is FilesIo.Result.Failed)
         assertTrue(FilesIo.mkdir(root, "", "knowledge").let { it is FilesIo.Result.Failed })
-        assertTrue(FilesIo.delete(root, "../IRIDIS") is FilesIo.Result.Failed)
+        assertTrue(FilesIo.delete(root, "../RTA") is FilesIo.Result.Failed)
     }
 
     @Test fun ioRenameDeleteMkdirInsideTheRoot() {

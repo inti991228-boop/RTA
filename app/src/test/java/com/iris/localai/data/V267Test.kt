@@ -91,19 +91,19 @@ class V267Test {
     // ---- 3 模型位置误判
     @Test fun followsRequestedLocationNotTransientFallback() {
         val dl = File("/storage/emulated/0/Download")
-        // workspace fell back to private at startup, but the setting is 下载 → still Download/IRIDIS
+        // workspace fell back to private at startup, but the setting is 下载 → still Download/RTA
         assertTrue(ModelDirs.followsStorage(File("/data/user/0/com.iris.localai/files/iridis"), dl, requestedShared = true))
         assertFalse(ModelDirs.followsStorage(File("/data/user/0/com.iris.localai/files/iridis"), dl, requestedShared = false))
         assertFalse(ModelDirs.followsStorage(null, null, requestedShared = true))
-        assertTrue(ModelDirs.followsStorage(File("/sdcard/Download/IRIDIS/"), dl))
-        assertTrue(ModelDirs.followsStorage(File("/storage/self/primary/Download/IRIDIS"), dl))
+        assertTrue(ModelDirs.followsStorage(File("/sdcard/Download/RTA/"), dl))
+        assertTrue(ModelDirs.followsStorage(File("/storage/self/primary/Download/RTA"), dl))
     }
 
     @Test fun pathAliases() {
-        assertTrue(ModelDirs.samePath(File("/sdcard/Download/IRIDIS/models"), File("/storage/emulated/0/Download/IRIDIS/models/")))
-        assertTrue(ModelDirs.samePath(File("/storage/emulated/0/Download/./IRIDIS"), File("/mnt/user/0/primary/Download/IRIDIS")))
+        assertTrue(ModelDirs.samePath(File("/sdcard/Download/RTA/models"), File("/storage/emulated/0/Download/RTA/models/")))
+        assertTrue(ModelDirs.samePath(File("/storage/emulated/0/Download/./RTA"), File("/mnt/user/0/primary/Download/RTA")))
         assertFalse(ModelDirs.samePath(File("/sdcardx/Download"), File("/storage/emulated/0/Download")))
-        assertTrue(ModelDirs.isShared(File("/sdcard/Download/IRIDIS/models"), File("/storage/emulated/0/Download")))
+        assertTrue(ModelDirs.isShared(File("/sdcard/Download/RTA/models"), File("/storage/emulated/0/Download")))
         assertFalse(ModelDirs.isShared(File("/storage/emulated/0/Android/data/x/files/models"), File("/storage/emulated/0/Download")))
     }
 
@@ -112,7 +112,7 @@ class V267Test {
         val dl = File(tmp, "Download"); val priv = File(tmp, "priv")
         val loc = ModelDirs.resolve(false, "mounted", dl, priv, usable = { true },
             followStorage = ModelDirs.followsStorage(File(tmp, "files/iridis"), dl, requestedShared = true))
-        assertTrue(loc.shared); assertEquals(File(File(dl, "IRIDIS"), "models"), loc.dir)
+        assertTrue(loc.shared); assertEquals(File(File(dl, "RTA"), "models"), loc.dir)
         tmp.deleteRecursively()
     }
 

@@ -1,4 +1,4 @@
-# IRIDIS 2.4.0: libiris_sd.so = upstream stable-diffusion.cpp (static, with its own ggml) + sd_jni.cpp.
+# RTA 2.4.0: libiris_sd.so = upstream stable-diffusion.cpp (static, with its own ggml) + sd_jni.cpp.
 # Built by scripts/build-sd-native.sh (CI: .github/workflows/native.yml), packaged from prebuilt-native/.
 # 2.4.3: IRIS_SDQ=ON builds libiris_sdq.so instead, from the Qualcomm Hexagon branch (scripts/build-sdq-native.sh).
 # Only Java_* is exported, so its ggml never clashes with libiris_llama's in the same process.

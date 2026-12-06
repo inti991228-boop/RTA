@@ -127,7 +127,7 @@ class V219VoiceStreamTest {
     // ---------------------------------------------------------------- KV prefix
 
     @Test fun voiceHistoryPrefixMatchesAcrossTurns() {
-        val sys = PromptMessage(PromptMessage.SYSTEM, "你是 IRIDIS。")
+        val sys = PromptMessage(PromptMessage.SYSTEM, "你是 RTA。")
         val u1 = PromptMessage(PromptMessage.USER, "明天天气怎么样")
         val a1 = PromptMessage(PromptMessage.ASSISTANT, "明天晴。")
         val u2 = PromptMessage(PromptMessage.USER, "那后天呢")

@@ -7,7 +7,7 @@ import java.io.File
 import java.io.IOException
 
 /**
- * where LLM models live. With 全部文件访问 they go to the public `Download/IRIDIS/models`, which
+ * where LLM models live. With 全部文件访问 they go to the public `Download/RTA/models`, which
  * survives an uninstall and the applicationId change (com.iris.localai → com.iris); without it they stay
  * in the app-specific `Android/data/<pkg>/files/models`. Pure java.io (no Android types) so the
  * resolution, the merged listing and the move are unit-tested on temp folders (V210ModelDirsTest);
@@ -33,11 +33,11 @@ object ModelDirs {
         val listDirs: List<File> get() = listOfNotNull(sharedDir, privateDir).distinctBy { it.absolutePath }
     }
 
-    /** `Download/IRIDIS/<sub>` ([SUB] = models; 2.1.1 voice packs use `voice`). */
+    /** `Download/RTA/<sub>` ([SUB] = models; 2.1.1 voice packs use `voice`). */
     fun sharedDir(downloadsDir: File, sub: String = SUB): File = File(File(downloadsDir, WorkspaceResolver.FOLDER), sub)
 
     /**
-     * Shared `Download/IRIDIS/<sub>` with 全部文件访问 (mounted and writable), else [privateDir].
+     * Shared `Download/RTA/<sub>` with 全部文件访问 (mounted and writable), else [privateDir].
      * also used for the voice packs ([sub] = `voice`), with the same fallback.
      */
     fun resolve(
@@ -48,7 +48,7 @@ object ModelDirs {
         usable: (File) -> Boolean = WorkspaceResolver::probe,
         sub: String = SUB,
         /**
-         * the configured storage location (设置 › 智能体 › 工作区位置) is `Download/IRIDIS` ([followsStorage]):
+         * the configured storage location (设置 › 智能体 › 工作区位置) is `Download/RTA` ([followsStorage]):
          * the shared folder is used when it is writable even without 全部文件访问, so downloads *and*
          * imports land next to the workspace instead of in Android/data. Default false (2.1.0 rule).
          */
@@ -62,12 +62,12 @@ object ModelDirs {
     }
 
     /**
-     * true when the app's storage root (AgentContainer.appRoot: `Download/IRIDIS` for 工作区位置 下载 /
-     * 自定义, `filesDir/iridis` for 应用私有目录) is `Download/IRIDIS`. Pure (paths only).
+     * true when the app's storage root (AgentContainer.appRoot: `Download/RTA` for 工作区位置 下载 /
+     * 自定义, `filesDir/iridis` for 应用私有目录) is `Download/RTA`. Pure (paths only).
      */
     fun followsStorage(storageRoot: File?, downloadsDir: File?, requestedShared: Boolean = false): Boolean {
         if (downloadsDir == null) return false
-        // 设置里选的是 下载/自定义 就跟随 Download/IRIDIS——不再看工作区「当时」解析到哪。
+        // 设置里选的是 下载/自定义 就跟随 Download/RTA——不再看工作区「当时」解析到哪。
         // 之前启动时存储没就绪/探测失败一次，工作区退回私有目录，模型页就一直提示「更改位置」。
         if (requestedShared) return true
         if (storageRoot == null) return false
@@ -94,7 +94,7 @@ object ModelDirs {
         "/data/media/0" to "/storage/emulated/0",
     )
 
-    /** the folder is the shared `Download/IRIDIS/<sub>` (by path, aliases included). Pure. */
+    /** the folder is the shared `Download/RTA/<sub>` (by path, aliases included). Pure. */
     fun isShared(dir: File, downloadsDir: File?, sub: String = SUB): Boolean =
         downloadsDir != null && samePath(dir, sharedDir(downloadsDir, sub))
 
@@ -114,7 +114,7 @@ object ModelDirs {
     data class MovePlan(val move: List<File>, val skipped: List<File>)
 
     /**
-     * What a 「移到 下载/IRIDIS/models」 would move: every model entry of the private folder ([isModel]),
+     * What a 「移到 下载/RTA/models」 would move: every model entry of the private folder ([isModel]),
      * except one already in the shared folder under the same name or one in [keep] (in use).
      */
     fun planMove(privateDir: File, sharedDir: File, isModel: (File) -> Boolean, keep: Set<String> = emptySet()): MovePlan {

@@ -463,7 +463,7 @@ class ApiRoutes(
         val conn = try {
             (java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply {
                 connectTimeout = 15_000; readTimeout = 15_000; instanceFollowRedirects = true
-                setRequestProperty("User-Agent", "IRIDIS-LocalAPI")
+                setRequestProperty("User-Agent", "RTA-LocalAPI")
             }
         } catch (e: Exception) {
             throw HttpError(400, "bad image URL: ${e.message}")

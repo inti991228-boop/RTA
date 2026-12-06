@@ -12,10 +12,10 @@ import kotlinx.serialization.json.jsonPrimitive
 
 /**
  * 角色卡: a SillyTavern character card kept as its full JSON ([raw], always normalised to
- * `chara_card_v3`), so fields IRIDIS does not know (extensions, assets, lorebook decorators …) are
+ * `chara_card_v3`), so fields RTA does not know (extensions, assets, lorebook decorators …) are
  * written back unchanged on export. Only the fields the editor shows are read / replaced.
  *
- * IRIDIS's own per-card bindings live in `data.extensions.iridis` (AIRI keeps its in
+ * RTA's own per-card bindings live in `data.extensions.iridis` (AIRI keeps its in
  * `extensions.airi`): model file name, read-aloud voice, image-style prompt prefix.
  * Pure Kotlin (unit-tested in v232/CharacterV232Test).
  */

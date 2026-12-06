@@ -220,7 +220,7 @@ fun BackupSection() {
             confirmText = I18n.s(R.string.agent_b08bb8),
             onConfirm = {
                 askCfgExport = false
-                exportCfg.launch("IRIDIS-settings-" + java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.ROOT).format(java.util.Date()) + ".json")
+                exportCfg.launch("RTA-settings-" + java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.ROOT).format(java.util.Date()) + ".json")
             },
         ) {
             Column {
@@ -254,7 +254,7 @@ fun BackupSection() {
             confirmText = I18n.s(R.string.agent_b08bb8),
             onConfirm = {
                 askExport = false
-                exportBackup.launch("IRIDIS-backup-" + java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.ROOT).format(java.util.Date()) + ".zip")
+                exportBackup.launch("RTA-backup-" + java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.ROOT).format(java.util.Date()) + ".zip")
             },
         ) {
             Column {
@@ -306,7 +306,7 @@ object SkillText {
 }
 
 /**
- * the save dialog for backups and logs opens in Download/IRIDIS/config (created when missing);
+ * the save dialog for backups and logs opens in Download/RTA/config (created when missing);
  * the user can still pick any other folder.
  */
 class CreateDocumentInConfig(mime: String) : ActivityResultContracts.CreateDocument(mime) {
@@ -359,7 +359,7 @@ fun LogExportRows() {
                         else -> "none"
                     }
                     val zone = java.time.ZoneId.systemDefault()
-                    val appLine = "IRIDIS ${com.iris.localai.BuildConfig.VERSION_NAME} (${com.iris.localai.BuildConfig.VERSION_CODE}) · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
+                    val appLine = "RTA ${com.iris.localai.BuildConfig.VERSION_NAME} (${com.iris.localai.BuildConfig.VERSION_CODE}) · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
                     val header = FullLogExport.header(appLine, engineLine, zone, System.currentTimeMillis(), chats.size, if (all) "all" else "latest only")
                     val log = runCatching { LogExport.collect() }.getOrElse { "(run log unavailable: ${it.message})" }
                     (context.contentResolver.openOutputStream(uri) ?: throw java.io.IOException("无法打开所选文件")).use { FullLogExport.writeZip(it, header, log, chats, zone) }
@@ -379,7 +379,7 @@ fun LogExportRows() {
             confirmText = I18n.s(R.string.agent_b08bb8),
             onConfirm = {
                 askFullLog = false
-                exportFullLog.launch("IRIDIS-full-log-" + java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.ROOT).format(java.util.Date()) + ".zip")
+                exportFullLog.launch("RTA-full-log-" + java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.ROOT).format(java.util.Date()) + ".zip")
             },
         ) {
             Column {

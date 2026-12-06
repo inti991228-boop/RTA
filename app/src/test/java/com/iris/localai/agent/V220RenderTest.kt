@@ -153,14 +153,14 @@ class V220RenderTest {
         assertTrue(ImageRefs.classify("data:image/svg+xml;base64,PHN2Zz4=", true) is ImageSource.Blocked)
         assertTrue(ImageRefs.classify("data:text/html;base64,PGgxPg==", true) is ImageSource.Blocked)
         assertEquals(ImageSource.Content("content://media/external/images/1"), ImageRefs.classify("content://media/external/images/1", false))
-        assertEquals(ImageSource.LocalFile("/storage/emulated/0/Download/IRIDIS/workspace/a b.png"), ImageRefs.classify("file:///storage/emulated/0/Download/IRIDIS/workspace/a%20b.png", false))
-        assertEquals(ImageSource.LocalFile("Download/IRIDIS/workspace/img/a.png"), ImageRefs.classify("Download/IRIDIS/workspace/img/a.png", false))
+        assertEquals(ImageSource.LocalFile("/storage/emulated/0/Download/RTA/workspace/a b.png"), ImageRefs.classify("file:///storage/emulated/0/Download/RTA/workspace/a%20b.png", false))
+        assertEquals(ImageSource.LocalFile("Download/RTA/workspace/img/a.png"), ImageRefs.classify("Download/RTA/workspace/img/a.png", false))
         for (bad in listOf("javascript:alert(1)", "intent://x#Intent;end", "ftp://a/b.png", "")) assertTrue(bad, ImageRefs.classify(bad, true) is ImageSource.Blocked)
     }
 
     @Test fun localImagesOnlyFromTheWorkspace() {
         val tmp = Files.createTempDirectory("render").toFile()
-        val ws = File(tmp, "Download/IRIDIS/workspace").apply { mkdirs() }
+        val ws = File(tmp, "Download/RTA/workspace").apply { mkdirs() }
         val att = File(tmp, "attachments").apply { mkdirs() }
         File(ws, "img").mkdirs(); File(ws, "img/a.png").writeBytes(byteArrayOf(1, 2))
         File(att, "b.jpg").writeBytes(byteArrayOf(3))
@@ -168,8 +168,8 @@ class V220RenderTest {
         val a = File(ws, "img/a.png").canonicalFile
         assertEquals(a, ImageRefs.resolveLocal("img/a.png", ws))
         assertEquals(a, ImageRefs.resolveLocal("./img/a.png", ws))
-        assertEquals(a, ImageRefs.resolveLocal("Download/IRIDIS/workspace/img/a.png", ws))
-        assertEquals(a, ImageRefs.resolveLocal("/storage/emulated/0/Download/IRIDIS/workspace/img/a.png", ws))
+        assertEquals(a, ImageRefs.resolveLocal("Download/RTA/workspace/img/a.png", ws))
+        assertEquals(a, ImageRefs.resolveLocal("/storage/emulated/0/Download/RTA/workspace/img/a.png", ws))
         assertEquals(a, ImageRefs.resolveLocal(a.path, ws))
         assertEquals(File(att, "b.jpg").canonicalFile, ImageRefs.resolveLocal(File(att, "b.jpg").path, ws, listOf(att)))
         assertNull(ImageRefs.resolveLocal(File(att, "b.jpg").path, ws))
@@ -177,7 +177,7 @@ class V220RenderTest {
         assertNull(ImageRefs.resolveLocal(File(tmp, "secret.png").path, ws))
         assertNull(ImageRefs.resolveLocal("img/missing.png", ws))
         assertNull(ImageRefs.resolveLocal("img", ws)) // a folder
-        assertEquals("img/a.png", ImageRefs.workspaceRelative("/sdcard/Download/IRIDIS/workspace/img/a.png"))
+        assertEquals("img/a.png", ImageRefs.workspaceRelative("/sdcard/Download/RTA/workspace/img/a.png"))
         assertNull(ImageRefs.workspaceRelative("/data/data/x.png"))
         tmp.deleteRecursively()
     }

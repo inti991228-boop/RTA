@@ -106,7 +106,7 @@ sealed interface PackState {
  * verified by size). A pack is usable only after every file is complete and a marker is
  * written, so a half-finished download is never loaded.
  * like the text models ([com.iris.localai.data.ModelDirs]) new packs go to the public
- * `Download/IRIDIS/voice` when 全部文件访问 is granted, else to the app-specific `files/voice`;
+ * `Download/RTA/voice` when 全部文件访问 is granted, else to the app-specific `files/voice`;
  * an installed pack is found in either ([VoiceDirs]).
  */
 class VoiceModelStore(private val context: Context) {

@@ -37,7 +37,7 @@ object GgufSearch {
         /** "2026-09-29" (empty when unknown). */
         val updated: String = "",
         val license: String? = null,
-        /** Needs a login / access request on the site: IRIDIS cannot download it. */
+        /** Needs a login / access request on the site: RTA cannot download it. */
         val gated: Boolean = false,
         /** Parameter count (HF gguf metadata, else from the name like "4B"); 0 = unknown. */
         val params: Long = 0,

@@ -109,7 +109,7 @@ class V311Test {
     // ---- G 生图保存位置
 
     @Test fun imageResultRoot() {
-        val priv = File("/data/files/workspace"); val ws = File("/sdcard/Download/IRIDIS/workspace")
+        val priv = File("/data/files/workspace"); val ws = File("/sdcard/Download/RTA/workspace")
         assertEquals(priv, ImageGenFiles.resultRoot(priv, ws, forAgent = false))
         assertEquals(ws, ImageGenFiles.resultRoot(priv, ws, forAgent = true))
         assertTrue(ImageGenFiles.isHistoryFile(ImageGenFiles.outputFile(priv, java.time.LocalDateTime.of(2026, 11, 28, 12, 0))))

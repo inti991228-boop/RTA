@@ -254,8 +254,8 @@ class ArchiveMathTest {
         assertEquals("SAFET", ArchiveMath.typeTag(false, false, "safetensors"))
         val e = FileEntry("a.md", "notes/a.md", isDir = false, size = 3, modified = 0)
         assertEquals("MD", ArchiveMath.typeTag(e))
-        assertEquals("/IRIDIS", ArchiveMath.pathTag(""))
-        assertEquals("/IRIDIS/models/qwen", ArchiveMath.pathTag("models/qwen/"))
+        assertEquals("/RTA", ArchiveMath.pathTag(""))
+        assertEquals("/RTA/models/qwen", ArchiveMath.pathTag("models/qwen/"))
     }
 
     @Test fun motionTokensLiveInIrisMotion() {

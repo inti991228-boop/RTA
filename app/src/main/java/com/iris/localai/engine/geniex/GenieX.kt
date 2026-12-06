@@ -491,7 +491,7 @@ object GenieXSampling {
     /**
      * 3.1.4 (GenieX 0.12, PR #1693): SamplerConfig fields are nullable; a value that is set is used
      * as given, 0 included, and only a null field falls back to the plugin / bundle default. So every
-     * field carries the user's setting with the same meaning as IRIDIS's own llama.cpp engine:
+     * field carries the user's setting with the same meaning as RTA's own llama.cpp engine:
      * temperature 0 = greedy (now real greedy, top-k 1 kept), top-k 0 = off, top-p outside (0, 1) = off
      * (1.0), min-p 0 = off, repeat penalty ≤ 0 = off (1.0). Only a random seed (-1) stays null, which
      * keeps the plugin's own random seed (0.10 had to send 0 for that, which is now a literal seed 0).

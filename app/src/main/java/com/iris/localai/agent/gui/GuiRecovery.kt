@@ -2,8 +2,8 @@
  * Portions of this file are adapted from Mika (https://github.com/wangzan101/mika):
  *   core/uistate/ScreenDiagnosis.kt, core/agent/StuckAdvice.kt, core/uistate/TreeQuality.kt
  * Copyright 2026 wangzan101. Licensed under the Apache License, Version 2.0
- * (see assets/licenses/apache-2.0.txt and notice-mika.txt). Modified for IRIDIS 2.3.0:
- * works on IRIDIS' UiElement list, Chinese/English hints for the model, ANR / crash dialogs.
+ * (see assets/licenses/apache-2.0.txt and notice-mika.txt). Modified for RTA 2.3.0:
+ * works on RTA' UiElement list, Chinese/English hints for the model, ANR / crash dialogs.
  */
 package com.iris.localai.agent.gui
 

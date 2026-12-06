@@ -137,9 +137,9 @@ class StorageViewModel(app: Application) : AndroidViewModel(app) {
             mnnCache = File(ctx.cacheDir, "mnn"),
             openclCache = File(ctx.cacheDir, "opencl"),           // IrisApp: GGML_OPENCL_KERNEL_CACHE_DIR
             npuRuntime = File(files, "npu"),                      // QualcommNpuRuntime.dir (full)
-            voiceRoot = c.voiceStore.root,                        // Download/IRIDIS/voice with 全部文件访问
+            voiceRoot = c.voiceStore.root,                        // Download/RTA/voice with 全部文件访问
             voiceClones = File(files, "voice-clones"),            // CloneVoiceStore.root
-            workspace = c.agent.workspace.value.root,             // Download/IRIDIS/workspace
+            workspace = c.agent.workspace.value.root,             // Download/RTA/workspace
             skillsDir = File(c.agent.appRoot, StorageLayout.SKILLS),
             knowledgeDir = File(c.agent.appRoot, StorageLayout.KNOWLEDGE),
             privateWorkspace = c.agent.privateRoot,
@@ -275,7 +275,7 @@ class StorageViewModel(app: Application) : AndroidViewModel(app) {
         freed(StorageUsage.hiddenImageDirs(imgDirs).sumOf { StorageUsage.deleteTree(it) }, "Stable Diffusion 1.5 (CPU)")
     }
 
-    // ---- 2.1.0: models folder (Download/IRIDIS/models with 全部文件访问) ----
+    // ---- 2.1.0: models folder (Download/RTA/models with 全部文件访问) ----
     /** [heldBytes] = 应用内但正在使用、这次移不了的模型。 */
     data class ModelsFolder(val path: String, val shared: Boolean, val pendingCount: Int = 0, val pendingBytes: Long = 0, val heldBytes: Long = 0)
     private val _folder = MutableStateFlow<ModelsFolder?>(null)
@@ -366,7 +366,7 @@ fun StoragePage(
     val conversations by storage.conversations.collectAsStateWithLifecycle()
     val voiceStates by vm.voicePacks.collectAsStateWithLifecycle()
     var pending by remember { mutableStateOf<StoragePending?>(null) }
-    /** leftovers sheet open for the app dir (false) or Download/IRIDIS (true). */
+    /** leftovers sheet open for the app dir (false) or Download/RTA (true). */
     var leftoverSheet by remember { mutableStateOf<Boolean?>(null) }
     val folder by storage.folder.collectAsStateWithLifecycle()
     val move by storage.move.collectAsStateWithLifecycle()
@@ -888,7 +888,7 @@ private fun StrongWipeDialog(count: Int, onConfirm: () -> Unit, onDismiss: () ->
 
 /**
  * 存储空间 › 模型: the 全部文件访问 hint (models stay in the app folder and are lost on uninstall
- * without it) and the one-time 「把模型移到 下载/IRIDIS/models」 with progress. Never automatic.
+ * without it) and the one-time 「把模型移到 下载/RTA/models」 with progress. Never automatic.
  */
 @Composable
 private fun ColumnScope.ModelsFolderRows(folder: StorageViewModel.ModelsFolder?, move: ModelRepository.MoveState?, onMove: () -> Unit) {
@@ -928,7 +928,7 @@ private fun ColumnScope.ModelsFolderRows(folder: StorageViewModel.ModelsFolder?,
     }
 }
 
-/** Download/IRIDIS is the app's resource root; only workspace/ belongs to the agent. */
+/** Download/RTA is the app's resource root; only workspace/ belongs to the agent. */
 object StorageLayoutText {
     private val L = StorageLayout
     val SUMMARY: String get() = L.SUMMARY + I18n.s(R.string.settings_788fe7, L.WORKSPACE)

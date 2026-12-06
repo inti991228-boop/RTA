@@ -63,7 +63,7 @@ object DownloadText {
 
 /**
  * every model download (对话 / 生图 / 语音 / 翻译) shows a progress notification and, while one is
- * running, a dataSync foreground service keeps IRIDIS from being frozen or killed in the background.
+ * running, a dataSync foreground service keeps RTA from being frozen or killed in the background.
  * A finished download leaves a 「下载完成」 notification; a failed one 「下载失败」 with the reason.
  */
 object DownloadNotifier {

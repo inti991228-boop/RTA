@@ -153,7 +153,7 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="On-device image generation the user requested is running; runs only until that image finishes or the user taps Stop." />
         </service>
-        <!-- 2.4.4: keeps IRIDIS alive while a model the user chose downloads; runs only during that download. -->
+        <!-- 2.4.4: keeps RTA alive while a model the user chose downloads; runs only during that download. -->
         <!-- 2.4.6: 生图 runs in its own process; a native crash there leaves the app running. -->
         <service
             android:name=".imagegen.ImageGenService"
@@ -206,7 +206,7 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/iris_quick_widget" />
         </receiver>
-        <!-- 2.2: shares a chat image (a copy in cache/shared) and files of Download/IRIDIS picked on the 文件 page. -->
+        <!-- 2.2: shares a chat image (a copy in cache/shared) and files of Download/RTA picked on the 文件 page. -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"

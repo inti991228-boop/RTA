@@ -8,13 +8,13 @@ import java.io.File
 /** where the agent workspace lives. */
 enum class WorkspaceLocation(val label: String) {
     /**
-     * Public `Download/IRIDIS/workspace` (2.1.1; the whole `Download/IRIDIS` in 2.1.0, `Download/IRISLocalAI`
-     * before) — visible in the phone's file manager (default). The rest of Download/IRIDIS is app resources.
+     * Public `Download/RTA/workspace` (2.1.1; the whole `Download/RTA` in 2.1.0, `Download/IRISLocalAI`
+     * before) — visible in the phone's file manager (default). The rest of Download/RTA is app resources.
      */
-    DOWNLOADS("下载/IRIDIS/workspace"),
+    DOWNLOADS("下载/RTA/workspace"),
     /** App-private `filesDir/workspace` (the 1.9.0 location). */
     PRIVATE("应用私有目录"),
-    /** a real folder the user picked (needs 全部文件访问); models / 知识库 / voice stay in Download/IRIDIS. */
+    /** a real folder the user picked (needs 全部文件访问); models / 知识库 / voice stay in Download/RTA. */
     CUSTOM("自定义位置");
 
     companion object {
@@ -31,7 +31,7 @@ data class WorkspaceChoice(
     val fallbackReason: String? = null,
     /**
      * the app's resource root that holds skills/ and knowledge/ (never the sandbox):
-     * `Download/IRIDIS` next to `workspace/`, or `filesDir/iridis` in 应用私有目录 mode.
+     * `Download/RTA` next to `workspace/`, or `filesDir/iridis` in 应用私有目录 mode.
      */
     val appRoot: File = File(root.parentFile ?: root, StorageLayout.PRIVATE_APP_DIR),
     /** why the custom folder could not be used (fallbackReason is then set). */
@@ -52,7 +52,7 @@ object CustomWorkspace {
         child.path == parent.path || child.path.startsWith(parent.path.trimEnd('/') + "/")
 
     /**
-     * Null = usable. [volumes] = mounted storage roots; [iridisRoot] = Download/IRIDIS (only its
+     * Null = usable. [volumes] = mounted storage roots; [iridisRoot] = Download/RTA (only its
      * workspace/ subtree may be picked); [usable] probes that the folder exists and is writable.
      */
     fun validate(path: String?, allFiles: Boolean, volumes: List<File>, iridisRoot: File?, usable: (File) -> Boolean = WorkspaceResolver::probe): Problem? {
@@ -88,17 +88,17 @@ object CustomWorkspace {
  * and `filesDir/workspace`; tests pass temp folders.
  */
 object WorkspaceResolver {
-    const val FOLDER = "IRIDIS"
+    const val FOLDER = "RTA"
     /** 1.10.0 – 2.0.0 folder name (package com.iris.localai); moved once by [LegacyWorkspace]. */
     const val LEGACY_FOLDER = "IRISLocalAI"
     const val MOUNTED = "mounted" // Environment.MEDIA_MOUNTED
-    /** SAF document id of `Download/IRIDIS` on the primary volume. */
+    /** SAF document id of `Download/RTA` on the primary volume. */
     const val TREE_DOC_ID = "primary:Download/$FOLDER"
     const val EXTERNAL_STORAGE_AUTHORITY = "com.android.externalstorage.documents"
 
-    /** `Download/IRIDIS`: the app's resource root (2.1.1; the workspace itself in 2.1.0). */
+    /** `Download/RTA`: the app's resource root (2.1.1; the workspace itself in 2.1.0). */
     fun downloadsRoot(downloadsDir: File): File = File(downloadsDir, FOLDER)
-    /** `Download/IRIDIS/workspace`: the agent sandbox (2.1.1). */
+    /** `Download/RTA/workspace`: the agent sandbox (2.1.1). */
     fun downloadsWorkspace(downloadsDir: File): File = File(downloadsRoot(downloadsDir), StorageLayout.WORKSPACE)
     /** 应用私有目录 mode: skills / knowledge next to (not inside) `filesDir/workspace`. */
     fun privateAppRoot(privateRoot: File): File = File(privateRoot.absoluteFile.parentFile ?: privateRoot, StorageLayout.PRIVATE_APP_DIR)
@@ -146,18 +146,18 @@ object WorkspaceResolver {
     }.getOrDefault(false)
 
     /**
-     * Whether a SAF tree grant is exactly `Download/IRIDIS` (any other folder is refused). 2.1.1: the grant
+     * Whether a SAF tree grant is exactly `Download/RTA` (any other folder is refused). 2.1.1: the grant
      * stays the whole folder (for the one-time move and the 知识库), but the agent only sees its `workspace/`.
      */
     fun isWorkspaceTree(treeDocumentId: String?): Boolean =
         treeDocumentId != null && treeDocumentId.trimEnd('/').equals(TREE_DOC_ID, ignoreCase = false)
 
-    /** Path shown to the user: `/storage/emulated/0/Download/IRIDIS/workspace`. */
+    /** Path shown to the user: `/storage/emulated/0/Download/RTA/workspace`. */
     fun display(choice: WorkspaceChoice): String = choice.root.path
 }
 
 /**
- * one-time move of `Download/IRISLocalAI` (1.10.0 – 2.0.0) to `Download/IRIDIS`. With scoped
+ * one-time move of `Download/IRISLocalAI` (1.10.0 – 2.0.0) to `Download/RTA`. With scoped
  * storage the new package (com.iridis) only sees files the old package created when it holds
  * 全部文件访问; otherwise the old folder looks empty and the user is told to move it by hand.
  * Pure decision logic, unit-tested; the app does the file work with [WorkspaceMigration].
@@ -170,7 +170,7 @@ object LegacyWorkspace {
         MIGRATE,
         /** Old folder is really empty (all-files access says so): just remove it. */
         DELETE_OLD,
-        /** Old folder exists but its files can't be read (or IRIDIS already has files): show [HINT]. */
+        /** Old folder exists but its files can't be read (or RTA already has files): show [HINT]. */
         HINT,
     }
 
@@ -179,11 +179,11 @@ object LegacyWorkspace {
     fun legacyRoot(downloadsDir: File): File = File(downloadsDir, WorkspaceResolver.LEGACY_FOLDER)
 
     /**
-     * @param inDownloads the workspace in use is Download/IRIDIS
+     * @param inDownloads the workspace in use is Download/RTA
      * @param oldExists Download/IRISLocalAI exists
      * @param oldVisibleFiles files this app can actually see (and read) in the old folder
      * @param allFilesAccess 全部文件访问 granted (then an empty listing really means empty)
-     * @param newHasFiles Download/IRIDIS already holds user files (never merged automatically)
+     * @param newHasFiles Download/RTA already holds user files (never merged automatically)
      */
     fun decide(inDownloads: Boolean, oldExists: Boolean, oldVisibleFiles: Int, allFilesAccess: Boolean, newHasFiles: Boolean): Action = when {
         !inDownloads || !oldExists -> Action.NONE
@@ -266,7 +266,7 @@ object WorkspaceMigration {
 /**
  * Read-only view of files in the workspace folder that the app's own File access cannot see
  * (created by another app, or by an earlier install), through the user's one-time SAF grant of
- * `Download/IRIDIS`. Paths are workspace-relative and already checked by the sandbox.
+ * `Download/RTA`. Paths are workspace-relative and already checked by the sandbox.
  */
 interface ExternalFiles {
     data class Entry(val name: String, val isDir: Boolean, val size: Long)

@@ -15,8 +15,8 @@ class V316Test {
     private val dirs = listOf("values", "values-zh-rTW", "values-en", "values-ja", "values-de", "values-es", "values-hi")
 
     @Test fun aboutLinksPointAtTheOfficialRepo() {
-        assertEquals("https://github.com/WWRJ3321/IRIDIS", AboutLinks.REPO)
-        assertEquals("https://github.com/WWRJ3321/IRIDIS/releases", AboutLinks.RELEASES)
+        assertEquals("https://github.com/WWRJ3321/RTA", AboutLinks.REPO)
+        assertEquals("https://github.com/WWRJ3321/RTA/releases", AboutLinks.RELEASES)
         assertTrue(AboutLinks.CONTRIBUTING.endsWith("/CONTRIBUTING.md"))
         assertEquals("1106294553", AboutLinks.QQ_GROUP)
         assertTrue(File("$res/drawable-nodpi/qq_group_qr.webp").length() > 10_000)

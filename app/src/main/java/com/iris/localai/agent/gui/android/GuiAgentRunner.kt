@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
-/** The loaded IRIDIS model as the GUI model: greedy, short replies, the screenshot as the image. */
+/** The loaded RTA model as the GUI model: greedy, short replies, the screenshot as the image. */
 class EngineGuiModel(private val engine: EngineManager, private val maxNewTokens: Int = 512, private val timeoutMs: Long = STEP_TIMEOUT_MS) : GuiModel {
     /** characters of the reply so far (the 停止 bar shows it next to the seconds). */
     @Volatile var chars = 0
@@ -126,7 +126,7 @@ class GuiAgentRunner(private val context: Context, private val engine: EngineMan
     /** 2.1.9 `screen`: blocked → the chat shows the matching guide. */
     override fun blocker(): GuiBlocker? = blockerKind().also { if (it != null && it != GuiBlocker.BUSY) _setup.value = it }
 
-    /** 2.1.9 `screen`: one run from the chat; IRIDIS goes to the background and comes back at the end. */
+    /** 2.1.9 `screen`: one run from the chat; RTA goes to the background and comes back at the end. */
     override suspend fun run(task: String, progress: (String) -> Unit): GuiTaskResult {
         val me = kotlinx.coroutines.currentCoroutineContext()[Job]
         chatRun = me
@@ -149,7 +149,7 @@ class GuiAgentRunner(private val context: Context, private val engine: EngineMan
         }
     }
 
-    /** Back to IRIDIS (its chat page is where the run started; singleTask keeps it). */
+    /** Back to RTA (its chat page is where the run started; singleTask keeps it). */
     private fun bringBack() {
         runCatching {
             val i = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
@@ -179,7 +179,7 @@ class GuiAgentRunner(private val context: Context, private val engine: EngineMan
         handOverSink = onHandOver
         val model = EngineGuiModel(engine)
         guiModel = model
-        // IRIDIS sits in the background for the whole run — keep the CPU awake for the model.
+        // RTA sits in the background for the whole run — keep the CPU awake for the model.
         val wake = runCatching {
             context.getSystemService(android.os.PowerManager::class.java)
                 .newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "iris:gui-agent")
@@ -238,7 +238,7 @@ class GuiAgentRunner(private val context: Context, private val engine: EngineMan
         override suspend fun confirm(action: GuiAction, reason: String) = GuiOverlay.ask(I18n.s(R.string.agent_24ecf6, reason), I18n.s(R.string.agent_e6a5c3), I18n.s(R.string.chat_625fb2))
         override suspend fun takeOver(message: String): Boolean =
             GuiOverlay.ask(I18n.s(R.string.agent_32ebdb, message), I18n.s(R.string.agent_433994), I18n.s(R.string.service_095e93)).also { if (!it) handOverSink() }
-        // 第一阶段没有输入框：模型提问时停下，把问题带回 IRIDIS（聊天里由主智能体转述）。
+        // 第一阶段没有输入框：模型提问时停下，把问题带回 RTA（聊天里由主智能体转述）。
         override suspend fun ask(question: String): String? { addLine(I18n.s(R.string.agent_b27633, question)); handOverSink(); return null }
         override fun onPhase(index: Int, phase: GuiPhase) {
             ticker?.cancel(); ticker = null

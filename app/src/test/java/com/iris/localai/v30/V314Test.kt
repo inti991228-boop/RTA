@@ -47,7 +47,7 @@ class V314Test {
         assertTrue(eng.contains("frequencyPenalty = s.frequencyPenalty, seed = s.seed"))
     }
 
-    // ---- GenieX 0.12 「只收 org/repo 模型名」：IRIDIS 只传本地文件路径，不受影响
+    // ---- GenieX 0.12 「只收 org/repo 模型名」：RTA 只传本地文件路径，不受影响
 
     @Test fun genieXLoadsLocalPathsNotHubNames() {
         val eng = root("app/src/full/java/com/iris/localai/engine/geniex/GenieXEngine.kt")

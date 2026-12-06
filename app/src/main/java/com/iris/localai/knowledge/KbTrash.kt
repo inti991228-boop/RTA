@@ -81,7 +81,7 @@ class KbTrash(private val kbDir: () -> File) {
 }
 
 /**
- * reference-only removal. A knowledge file IRIDIS cannot move into `.trash` (seen only through the
+ * reference-only removal. A knowledge file RTA cannot move into `.trash` (seen only through the
  * SAF grant / content:// — possibly the user's own file) is never deleted: its path is hidden from the
  * index instead, and restore simply un-hides it. Stored in app storage ([file]), one `state\tdeletedAt\tpath`
  * line each (state `t` = in the 回收站, `p` = removed for good, still hidden, file untouched). Pure JVM.

@@ -35,7 +35,7 @@ class RecallKbV229Test {
         item("回答尽量简短", Kind.PREF, 2),
         item("我住在九龙", Kind.FACT, 3),
         item("养了一只猫叫豆豆", Kind.FACT, 4),
-        item("项目 IRIDIS 用 Kotlin 写", Kind.FACT, 5),
+        item("项目 RTA 用 Kotlin 写", Kind.FACT, 5),
     )
 
     // ---- C ----

@@ -108,7 +108,7 @@ object StorageUsage {
     /**
      * One file / folder in a models dir that is not a model and not paired with one.
      * [active] = a .part of a download that is running or paused (never deleted by 「清理未完成的下载」).
-     * [shared] = in Download/IRIDIS/models (entry [Ids.MODEL_LEFTOVER_SHARED]).
+     * [shared] = in Download/RTA/models (entry [Ids.MODEL_LEFTOVER_SHARED]).
      */
     data class Leftover(val file: File, val bytes: Long, val kind: LeftoverKind, val active: Boolean, val shared: Boolean) {
         val name: String get() = file.name
@@ -203,11 +203,11 @@ object StorageUsage {
         val externalCache: File?,
         val logFiles: List<File>,
         val restoreStage: File,
-        /** `Download/IRIDIS/models` (outside the app's storage: listed, not in the total); null = not used. */
+        /** `Download/RTA/models` (outside the app's storage: listed, not in the total); null = not used. */
         val sharedModelsDir: File? = null,
-        /** user skills — `Download/IRIDIS/skills` beside the workspace (inside it before). */
+        /** user skills — `Download/RTA/skills` beside the workspace (inside it before). */
         val skillsDir: File = File(workspace, SKILLS_DIR),
-        /** 知识库 files (`Download/IRIDIS/knowledge`); null = not listed. */
+        /** 知识库 files (`Download/RTA/knowledge`); null = not listed. */
         val knowledgeDir: File? = null,
         /** Children of [cacheDir] that belong to other categories or are live (never cleared as 「缓存」). */
         val cacheKeep: Set<String> = CACHE_KEEP,
@@ -216,7 +216,7 @@ object StorageUsage {
     /** cacheDir/mnn and cacheDir/opencl are model caches; npu-dl is a running NPU download; WebView is the browser's own. */
     val CACHE_KEEP = setOf("mnn", "opencl", "npu-dl", "WebView")
 
-    /** Skills folder name (SkillCatalog.DIR); 2.1.1: under Download/IRIDIS, no longer in the workspace. */
+    /** Skills folder name (SkillCatalog.DIR); 2.1.1: under Download/RTA, no longer in the workspace. */
     const val SKILLS_DIR = "skills"
 
     /** Attachments younger than this may belong to a message still being written in the composer. */
@@ -353,7 +353,7 @@ object StorageUsage {
 
         // 语音模型 — each downloaded pack (complete or partial), cloned voices, anything else in the voice dir.
         run {
-            // a pack may be in Download/IRIDIS/voice (outside the app's storage: listed, not in the total).
+            // a pack may be in Download/RTA/voice (outside the app's storage: listed, not in the total).
             val list = voices.mapNotNull { v -> val u = usage(v.dir); if (u.files > 0) Entry(Ids.VOICE_PREFIX + v.id, v.label, u.bytes, u.files, external = outside(v.dir)) else null }
             val clones = usage(p.voiceClones)
             val cloneCount = p.voiceClones.listFiles().orEmpty().count { it.isDirectory }

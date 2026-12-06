@@ -111,7 +111,7 @@ internal fun entrySubtitle(e: FileEntry): String {
 }
 
 /**
- * 2.2 「文件」: file manager for the app root Download/IRIDIS. The view is picked by
+ * 2.2 「文件」: file manager for the app root Download/RTA. The view is picked by
  * [com.iris.localai.data.AppSettings.fileViewStyle]; dialogs, Back and the top bar are shared.
  */
 @Composable

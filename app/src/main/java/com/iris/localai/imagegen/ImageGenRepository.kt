@@ -17,7 +17,7 @@ import java.util.Locale
 
 /**
  * Pure java.io rules of 生图 storage (unit-tested on temp folders):
- * weights in `Download/IRIDIS/models/imagegen/<id>/`, results in `<workspace>/images/IMG_yyyyMMdd_HHmmss.png`.
+ * weights in `Download/RTA/models/imagegen/<id>/`, results in `<workspace>/images/IMG_yyyyMMdd_HHmmss.png`.
  */
 object ImageGenFiles {
     const val MODELS_SUB = "${ModelDirs.SUB}/imagegen"
@@ -139,7 +139,7 @@ class ImageGenRepository(internal val context: Context) {
         File(context.getExternalFilesDir(ModelDirs.SUB) ?: File(context.filesDir, ModelDirs.SUB), "imagegen")
     }
 
-    /** `Download/IRIDIS/models/imagegen` with 全部文件访问, else the app-specific folder. */
+    /** `Download/RTA/models/imagegen` with 全部文件访问, else the app-specific folder. */
     fun modelsLocation(): ModelDirs.Location = ModelStorage.location(privateModels, ImageGenFiles.MODELS_SUB)
 
     /** Where a new download goes: the root that already holds a partial/complete copy, else the current write dir. */
@@ -159,7 +159,7 @@ class ImageGenRepository(internal val context: Context) {
 
     private val agent get() = (context.applicationContext as IrisApp).container.agent
 
-    /** The agent workspace (Download/IRIDIS/workspace or the private one). */
+    /** The agent workspace (Download/RTA/workspace or the private one). */
     fun workspaceRoot(): File = agent.workspace.value.root
 
     /**

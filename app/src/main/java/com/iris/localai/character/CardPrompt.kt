@@ -83,7 +83,7 @@ object CardPrompt {
         return (listOf(card.firstMes) + card.alternateGreetings).map { macros(it, char, user, "", seed).trim() }.filter { it.isNotEmpty() }
     }
 
-    /** post_history_instructions with macros (`{{original}}` → nothing: IRIDIS has no default one). */
+    /** post_history_instructions with macros (`{{original}}` → nothing: RTA has no default one). */
     fun postHistory(card: CharacterCard, user: String, seed: Int = 0): String =
         macros(card.postHistory, card.charName.ifBlank { "Character" }, user, "", seed).trim()
 

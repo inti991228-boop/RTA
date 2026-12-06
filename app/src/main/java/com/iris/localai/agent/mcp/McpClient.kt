@@ -161,7 +161,7 @@ class McpClient(
         c.connectTimeout = connectTimeoutMs
         c.readTimeout = readTimeoutMs
         c.instanceFollowRedirects = true
-        c.setRequestProperty("User-Agent", "IRIDIS-MCP/$clientVersion")
+        c.setRequestProperty("User-Agent", "RTA-MCP/$clientVersion")
         headers.forEach { (k, v) -> if (McpHeaders.valid(k, v)) c.setRequestProperty(k, v) }
         protocol?.let { c.setRequestProperty("MCP-Protocol-Version", it) }
         sessionId?.let { c.setRequestProperty("Mcp-Session-Id", it) }

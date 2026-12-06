@@ -434,7 +434,7 @@ private fun Screen(r: Route, chat: ChatViewModel, settingsVm: SettingsViewModel,
             onOpenSettings = { push(Route.SETTINGS) },
             onOpenVoiceSettings = { push(Route.VOICE) },
             onOpenApi = { push(Route.API) },
-            onOpenFiles = { push(Route.APP_FILES) }, // sidebar 文件 = the whole Download/IRIDIS
+            onOpenFiles = { push(Route.APP_FILES) }, // sidebar 文件 = the whole Download/RTA
             onOpenImageGen = { push(Route.IMAGEGEN) },
             onOpenCharacters = { push(Route.CHARACTERS) },
             onOpenToolbox = { push(Route.TOOLBOX) },

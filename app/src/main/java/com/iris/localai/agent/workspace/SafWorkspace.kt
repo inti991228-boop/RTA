@@ -8,7 +8,7 @@ import android.net.Uri
 import android.provider.DocumentsContract
 
 /**
- * [ExternalFiles] over the user's SAF grant of `Download/IRIDIS`
+ * [ExternalFiles] over the user's SAF grant of `Download/RTA`
  * (ACTION_OPEN_DOCUMENT_TREE, persisted). 1.10.6: read and write (needs the grant's write permission): listing, reading and editing files the app's direct
  * File access cannot see under scoped storage. No MANAGE_EXTERNAL_STORAGE.
  * every path is resolved under [base] inside the tree — [SafPaths.WORKSPACE] for the agent
@@ -126,7 +126,7 @@ class SafWorkspaceFiles(private val context: Context, private val tree: Uri, pri
     }.getOrElse { StorageLayout.Result(0, 0, listOf(it.javaClass.simpleName)) }
 
     companion object {
-        /** Initial location for the folder picker: Download/IRIDIS. */
+        /** Initial location for the folder picker: Download/RTA. */
         fun initialUri(): Uri = DocumentsContract.buildDocumentUri(WorkspaceResolver.EXTERNAL_STORAGE_AUTHORITY, WorkspaceResolver.TREE_DOC_ID)
 
         fun treeDocId(uri: Uri): String? = runCatching { DocumentsContract.getTreeDocumentId(uri) }.getOrNull()

@@ -14,7 +14,7 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
-/** 2.1.0: package com.iridis, Download/IRIDIS migration, backup manifest. */
+/** 2.1.0: package com.iridis, Download/RTA migration, backup manifest. */
 class V210RenameTest {
     private fun tmp(): File = Files.createTempDirectory("iridis").toFile()
     private fun file(p: String) = File(p).let { if (it.exists()) it else File("app/$p") }
@@ -122,7 +122,7 @@ class V210RenameTest {
         assertEquals(Action.MIGRATE, LegacyWorkspace.decide(inDownloads = true, oldExists = true, oldVisibleFiles = 3, allFilesAccess = false, newHasFiles = false))
         assertEquals(Action.DELETE_OLD, LegacyWorkspace.decide(inDownloads = true, oldExists = true, oldVisibleFiles = 0, allFilesAccess = true, newHasFiles = false))
         assertEquals(Action.HINT, LegacyWorkspace.decide(inDownloads = true, oldExists = true, oldVisibleFiles = 0, allFilesAccess = false, newHasFiles = false))
-        assertTrue(LegacyWorkspace.HINT.contains("IRISLocalAI") && LegacyWorkspace.HINT.contains("IRIDIS"))
+        assertTrue(LegacyWorkspace.HINT.contains("IRISLocalAI") && LegacyWorkspace.HINT.contains("RTA"))
     }
 
     @Test fun afterMigrateHint() {
@@ -134,7 +134,7 @@ class V210RenameTest {
     @Test fun legacyFolderMovedIntoIridis() {
         val downloads = tmp()
         val old = LegacyWorkspace.legacyRoot(downloads).apply { File(this, "notes").mkdirs(); File(this, "notes/a.txt").writeText("hello") }
-        val new = File(downloads, "IRIDIS").apply { mkdirs() }
+        val new = File(downloads, "RTA").apply { mkdirs() }
         val r = WorkspaceMigration.migrate(old, new)
         assertTrue(r.ok)
         assertEquals("hello", File(new, "notes/a.txt").readText())

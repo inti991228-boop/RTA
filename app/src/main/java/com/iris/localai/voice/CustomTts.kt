@@ -178,7 +178,7 @@ data class TtsImportState(
 class TtsImportException(val reason: TtsReject) : IOException(reason.name)
 
 /**
- * Imported TTS models: `<voice folder>/custom/<id>/` (shared `Download/IRIDIS/voice` with 全部文件访问,
+ * Imported TTS models: `<voice folder>/custom/<id>/` (shared `Download/RTA/voice` with 全部文件访问,
  * else the app folder — the same rule as the voice packs), each with its `iridis-tts.json`.
  */
 class CustomTtsStore(private val context: Context, private val voiceStore: VoiceModelStore) {

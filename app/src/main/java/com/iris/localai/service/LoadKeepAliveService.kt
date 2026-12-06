@@ -109,5 +109,5 @@ object LoadKeepAliveText {
     val TITLE: String get() = I18n.s(R.string.service_e79aea)
 
     fun text(model: String?, backend: String?): String =
-        "${model ?: "模型"}${backend?.let { " · $it" } ?: ""} · 编译完成前请让 IRIDIS 保持运行"
+        "${model ?: "模型"}${backend?.let { " · $it" } ?: ""} · 编译完成前请让 RTA 保持运行"
 }
