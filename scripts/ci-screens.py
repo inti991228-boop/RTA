@@ -91,6 +91,12 @@ try:
     # let the launcher settle after boot (it ANRs on a cold emulator), then clear its dialog
     time.sleep(40)
     dismiss()
+    # the emulator's Pixel Launcher keeps hanging (its "isn't responding" dialog covers the app); the app is
+    # started directly with am start, so turn the launcher off
+    report.append("launcher off: " + adb("shell", "pm", "disable-user", "--user", "0", "com.google.android.apps.nexuslauncher").strip()[:80])
+    adb("shell", "am", "force-stop", "com.google.android.apps.nexuslauncher")
+    time.sleep(3)
+    dismiss()
     report.append("install: " + adb("install", "-r", "-g", apk, timeout=300).strip()[-200:])
     pkgs = [l.split(":", 1)[1].strip() for l in adb("shell", "pm", "list", "packages", "com.rta.app").splitlines() if ":" in l]
     if pkgs:
@@ -108,6 +114,14 @@ try:
         shot(f"{mode}-01-start")
         if tap_text(r"^開始使用\|", r"^Get started\|"):
             shot(f"{mode}-02-after-start")
+            if mode == "light":
+                # walk the whole 新手引導 (spotlight tour), one screenshot per step
+                for i in range(40):
+                    if tap_text(r"^下一步\|", wait=2.5):
+                        shot(f"light-02-tour-{i + 2:02d}")
+                    else:
+                        tap_text(r"^完成\|")
+                        break
         dismiss()
         shot(f"{mode}-03-home")
         launch("toolbox")
@@ -124,6 +138,11 @@ try:
             adb("shell", "input", "keyevent", "BACK"); time.sleep(2)
         if tap_text(r"^語音\|"):
             shot(f"{mode}-07b-voice")
+            adb("shell", "input", "keyevent", "BACK"); time.sleep(2)
+        if tap_text(r"^影片\|"):
+            shot(f"{mode}-07c-video")
+            adb("shell", "input", "swipe", "540", "1800", "540", "600", "300"); time.sleep(1.5)
+            shot(f"{mode}-07d-video-bottom")
             adb("shell", "input", "keyevent", "BACK"); time.sleep(2)
         launch()
         dismiss()

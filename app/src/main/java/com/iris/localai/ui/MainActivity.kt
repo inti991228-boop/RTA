@@ -202,9 +202,9 @@ class MainActivity : ComponentActivity() {
                         // 新手引导 (spotlight tour): once after the welcome; replayable from 设置 › 关于与调试 › 新手引导.
                         AppNavigation(
                             chat,
-                            showTour = TourLogic.shouldShow(settings.welcomeAccepted, settings.tour253Done),
-                            // 全新安装引导结束时记为已看过本版「此次更新」，不紧接着再弹
-                            onTourDone = { container.settings.update { it.copy(tour253Done = true).let { n -> n.copy(notesSeen = n.notesSeen.ifEmpty { BuildConfig.VERSION_NAME }) } } },
+                            tourMode = TourLogic.mode(settings.welcomeAccepted, settings.tour253Done, settings.rtaTourDone),
+                            // 全新安装引导结束时记为已看过本版「此次更新」，不紧接着再弹；RTA 工具箱步骤也一起记为看过
+                            onTourDone = { container.settings.update { it.copy(tour253Done = true, rtaTourDone = true).let { n -> n.copy(notesSeen = n.notesSeen.ifEmpty { BuildConfig.VERSION_NAME }) } } },
                         )
                         // 3.2.3 vc330：启动时自动检查更新（每 24 小时最多一次，失败不出声）
                         com.iris.localai.ui.settings.AutoUpdatePrompt()
@@ -295,7 +295,7 @@ private fun CrashExportButton() {
 }
 
 @Composable
-private fun AppNavigation(chat: ChatViewModel, showTour: Boolean = false, onTourDone: () -> Unit = {}) {
+private fun AppNavigation(chat: ChatViewModel, tourMode: com.iris.localai.ui.tour.TourMode = com.iris.localai.ui.tour.TourMode.NONE, onTourDone: () -> Unit = {}) {
     var stack by rememberSaveable { mutableStateOf(listOf(Route.CHAT.name)) }
     fun push(r: Route) { if (stack.last() != r.name) stack = stack + r.name }
     fun pop() { if (stack.size > 1) stack = stack.dropLast(1) }
@@ -351,7 +351,9 @@ private fun AppNavigation(chat: ChatViewModel, showTour: Boolean = false, onTour
     // 新手引导: the tour drives this stack (normal push / pop transitions) and overlays everything.
     val tour = remember { TourController() }
     tour.onFinish = { stack = listOf(Route.CHAT.name); onTourDone() }
-    LaunchedEffect(showTour) { if (showTour) { if (!tour.active) tour.start() } else { tour.active = false } }
+    LaunchedEffect(tourMode) {
+        if (tourMode != com.iris.localai.ui.tour.TourMode.NONE) { if (!tour.active) tour.start(TourLogic.steps(tourMode)) } else { tour.active = false }
+    }
     fun tourNavigate(screen: TourScreen) {
         val target = tourStack(screen).map { it.name }
         if (stack != target) stack = target
@@ -414,6 +416,7 @@ private fun AppNavigation(chat: ChatViewModel, showTour: Boolean = false, onTour
 /** 新手引导: the route stack that shows a tour step's screen (DRAWER = chat, its drawer opened by ChatScreen). */
 private fun tourStack(screen: TourScreen): List<Route> = when (screen) {
     TourScreen.CHAT, TourScreen.DRAWER -> listOf(Route.CHAT)
+    TourScreen.TOOLBOX -> listOf(Route.CHAT, Route.TOOLBOX)
     TourScreen.MODELS -> listOf(Route.CHAT, Route.MODELS)
     TourScreen.SETTINGS -> listOf(Route.CHAT, Route.SETTINGS)
     TourScreen.GENERATION -> listOf(Route.CHAT, Route.SETTINGS, Route.GENERATION)

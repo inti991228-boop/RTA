@@ -44,7 +44,20 @@ jobs:
         run: |
           sudo apt-get install -y ninja-build
           sh scripts/build-audio-native.sh
+      # RTA: video engine (stable-diffusion.cpp). Rebuilt only when its sources or the pinned commit change.
+      - uses: actions/cache@v4
+        id: video
+        with:
+          path: app/native-video
+          key: video-${{ hashFiles('native/video/**', 'scripts/build-video-native.sh', 'scripts/fetch-sdcpp.sh') }}
+      - name: Video engine (libiris_video.so)
+        if: steps.video.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get install -y ninja-build
+          sh scripts/build-video-native.sh
       - run: ./gradlew assembleFullDebug
+        env:
+          RTA_CI_RUN: ${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: app/build/outputs/apk/full/debug/*.apk }
       # Every push publishes its APK as a prerelease named after the branch (replaced on each push).
@@ -92,6 +105,9 @@ jobs:
           git clone -q https://github.com/0xShug0/audio.cpp /tmp/audio.cpp
           git -C /tmp/audio.cpp checkout -q "$(sed -n 's/^AUDIOCPP_COMMIT="\([0-9a-f]*\)".*/\1/p' scripts/build-audio-native.sh)"
           AUDIOCPP_DIR=/tmp/audio.cpp sh scripts/audio-host-test.sh
+      - name: Video engine host test (stable-diffusion.cpp wrapper)
+        continue-on-error: true
+        run: SDCPP_DIR=/tmp/sdcpp sh scripts/video-host-test.sh
       - run: ./gradlew testFullDebugUnitTest lintFullDebug
 
   # RTA: runs the APK on an emulator, walks the main screens and saves screenshots to the ci/screens branch

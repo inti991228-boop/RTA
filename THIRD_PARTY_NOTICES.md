@@ -15,6 +15,7 @@
 | edge0-infer (Edge0) + 其自带 ggml 0.24.0、nlohmann/json | 0.2.0（2.6.5，libiris_edge0.so） | Apache-2.0 / MIT / MIT | JNI 改编自其 Android 示例 |
 | sherpa-onnx (k2-fsa) | 1.13.8 AAR | Apache-2.0 | 附许可证 |
 | audio.cpp (0xShug0，RTA 音乐引擎 libiris_audio.so；只编入 stable_audio、ace_step) + 其自带 ggml、cJSON、sentencepiece、utf8proc、libyaml、lz4 | 317f950 (2026-12-06) | Apache-2.0（自带库：MIT / Apache-2.0 / BSD-2-Clause） | 附许可证；音乐模型由用户自行下载，各自遵循其许可证（Stability AI Community License、ACE-Step Apache-2.0） |
+| stable-diffusion.cpp (leejet，RTA 影片引擎 libiris_video.so，只用 CPU) + 其自带 ggml、zip (miniz)、oniguruma、utf8proc | 825c96f (2026-12-06) | MIT（自带库：MIT / BSD-2-Clause） | 保留版权声明与许可证全文；影片模型（Wan 2.1 / 2.2、umt5-xxl）由用户自行下载，遵循 Apache-2.0 |
 | ONNX Runtime（静态链接于 sherpa-onnx） | — | MIT | 保留声明 |
 | Khronos OpenCL 头文件 | app/src/main/cpp/opencl | Apache-2.0 | 保留 CL/LICENSE |
 | AndroidX / Jetpack Compose / Material Icons | BOM 2024.12.01 | Apache-2.0 | 附许可证 |
