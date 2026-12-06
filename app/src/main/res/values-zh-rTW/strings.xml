@@ -2491,8 +2491,8 @@
     <string name="v316_github_sub">看原始碼、下載新版、提 Issue</string>
     <string name="v316_contribute">參與開發</string>
     <string name="v316_contribute_sub">歡迎提 Issue 和 Pull Request，先看貢獻指南</string>
-    <string name="v316_upstream">原始專案</string>
-    <string name="v316_upstream_sub">RTA 以 WWRJ3321 的 IRIDIS（Apache-2.0）為基礎修改，不是 IRIDIS 官方版</string>
+    <string name="v316_upstream">靈感來源</string>
+    <string name="v316_upstream_sub">受 IRIDIS 啟發，基於其開源程式碼（Apache-2.0）開發</string>
     <string name="v316_official">官方下載管道</string>
     <string name="v316_official_sub">RTA 只在 GitHub Releases 免費發布。在其他平台花錢買到的不是官方管道，請申請退款。</string>
     <string name="v316_tour_layout_t">主頁佈局</string>

@@ -2491,8 +2491,8 @@
     <string name="v316_github_sub">Quellcode, neue Versionen und Issues</string>
     <string name="v316_contribute">Mitmachen</string>
     <string name="v316_contribute_sub">Issues und Pull Requests willkommen – zuerst den Beitragsleitfaden lesen</string>
-    <string name="v316_upstream">Ursprungsprojekt</string>
-    <string name="v316_upstream_sub">RTA ist eine veränderte Version von IRIDIS von WWRJ3321 (Apache-2.0), nicht die offizielle IRIDIS-App</string>
+    <string name="v316_upstream">Inspiration</string>
+    <string name="v316_upstream_sub">Inspiriert von IRIDIS und auf dessen Open-Source-Code (Apache-2.0) aufgebaut</string>
     <string name="v316_official">Offizielle Downloads</string>
     <string name="v316_official_sub">RTA gibt es kostenlos nur über GitHub Releases. Wenn du woanders dafür bezahlt hast, stammt es nicht von uns; verlange eine Erstattung.</string>
     <string name="v316_tour_layout_t">Startseiten-Layout</string>
