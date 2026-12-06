@@ -1,18 +1,10 @@
 <p align="center"><b>中文</b> | <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/icon-dark.png">
-    <img src="docs/assets/icon-light.png" alt="IRIDIS logo" width="112">
-  </picture>
-</p>
+  </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-dark.svg">
-    <img src="docs/assets/wordmark-light.svg" alt="IRIDIS" width="320">
-  </picture>
-</p>
+  </p>
 
 <p align="center">
   <b>一站式安卓本地 AI 平台</b><br/>
@@ -36,8 +28,6 @@
   <a href="https://github.com/WWRJ3321/IRIDIS/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/WWRJ3321/IRIDIS?label=version&color=5660F0"/></a>
   <a href="#交流"><img alt="QQ 群" src="https://img.shields.io/badge/QQ%E7%BE%A4-1106294553-12B7F5?logo=tencentqq&logoColor=white"/></a>
 </p>
-
-<p align="center"><img src="docs/assets/cover.webp" alt="IRIDIS 一站式安卓本地 AI 平台" width="720"></p>
 
 ---
 

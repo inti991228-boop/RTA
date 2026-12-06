@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/rta-logo.svg" alt="RTA" width="112"></p>
+
 # RTA
 
 RTA 是一個在 Android 手機上完全離線運行的多模態 AI 平台。
@@ -12,4 +14,4 @@ RTA 以 [IRIDIS](https://github.com/WWRJ3321/IRIDIS)（Apache License 2.0）為�
 
 - App 名稱改為 RTA，套件 ID 改為 `com.rta.app`，可以和 IRIDIS 同時安裝。
 - 共用資料夾改為 `Download/RTA`，相簿資料夾改為 `Pictures/RTA`。
-- 待辦：更換 App 圖示、啟動畫面與標誌（目前仍是 IRIDIS 的圖示，正式發布前必須替換）。
+- App 圖示、啟動畫面、歡迎頁與關於頁的標誌已換成 RTA 自己的六角形標誌。
