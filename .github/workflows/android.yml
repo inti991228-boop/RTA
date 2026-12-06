@@ -56,6 +56,8 @@ jobs:
           sudo apt-get install -y ninja-build
           sh scripts/build-video-native.sh
       - run: ./gradlew assembleFullDebug
+        env:
+          RTA_CI_RUN: ${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: app/build/outputs/apk/full/debug/*.apk }
       # Every push publishes its APK as a prerelease named after the branch (replaced on each push).

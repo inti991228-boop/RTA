@@ -89,6 +89,13 @@ android {
     rootProject.file("prebuilt-assets").takeIf { it.isDirectory }?.let { sourceSets["full"].assets.srcDir(it) }
 
     signingConfigs {
+        // RTA: one fixed debug key (signing/rta-debug.keystore) so each CI build installs over the previous one.
+        getByName("debug") {
+            storeFile = rootProject.file("signing/rta-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         if (keystoreProps.isNotEmpty()) {
             create("release") {
                 storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
@@ -109,6 +116,7 @@ android {
             signingConfig = signingConfigs.findByName("release")
         }
         debug {
+            signingConfig = signingConfigs.getByName("debug")
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
@@ -212,5 +220,14 @@ dependencies {
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+// RTA: CI debug builds count up (versionCode × 1000 + workflow run number), so each new APK is an update of the last.
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        val run = System.getenv("RTA_CI_RUN")?.toIntOrNull() ?: return@onVariants
+        val base = android.defaultConfig.versionCode ?: 1
+        variant.outputs.forEach { it.versionCode.set(base * 1000 + run) }
     }
 }
