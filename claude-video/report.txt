@@ -1,59 +1,120 @@
-tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+launcher off: Package com.google.android.apps.nexuslauncher new state: disabled-user
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 install: Performing Streamed Install
 Success
 package: com.rta.app.debug
 abi: x86_64,arm64-v8a
-start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 6279 | WaitTime: 6299 | Complete
-tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 3718 | WaitTime: 3739 | Complete
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{784161b u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t8}
+top: topResumedActivity=ActivityRecord{46a509c u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t12}
 shot light-01-start
-MISS ('^開始使用\\|', '^Get started\\|')
-tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+tap ^開始使用\| -> 開始使用|
+shot light-02-after-start
+tap ^下一步\| -> 下一步|
+shot light-02-tour-02
+tap ^下一步\| -> 下一步|
+shot light-02-tour-03
+tap ^下一步\| -> 下一步|
+shot light-02-tour-04
+tap ^下一步\| -> 下一步|
+shot light-02-tour-05
+tap ^下一步\| -> 下一步|
+shot light-02-tour-06
+tap ^下一步\| -> 下一步|
+shot light-02-tour-07
+tap ^下一步\| -> 下一步|
+shot light-02-tour-08
+tap ^下一步\| -> 下一步|
+shot light-02-tour-09
+tap ^下一步\| -> 下一步|
+shot light-02-tour-10
+tap ^下一步\| -> 下一步|
+shot light-02-tour-11
+tap ^下一步\| -> 下一步|
+shot light-02-tour-12
+tap ^下一步\| -> 下一步|
+shot light-02-tour-13
+tap ^下一步\| -> 下一步|
+shot light-02-tour-14
+tap ^下一步\| -> 下一步|
+shot light-02-tour-15
+tap ^下一步\| -> 下一步|
+shot light-02-tour-16
+tap ^下一步\| -> 下一步|
+shot light-02-tour-17
+tap ^下一步\| -> 下一步|
+shot light-02-tour-18
+tap ^下一步\| -> 下一步|
+shot light-02-tour-19
+tap ^下一步\| -> 下一步|
+shot light-02-tour-20
+tap ^下一步\| -> 下一步|
+shot light-02-tour-21
+tap ^下一步\| -> 下一步|
+shot light-02-tour-22
+tap ^下一步\| -> 下一步|
+shot light-02-tour-23
+tap ^下一步\| -> 下一步|
+shot light-02-tour-24
+tap ^下一步\| -> 下一步|
+shot light-02-tour-25
+tap ^下一步\| -> 下一步|
+shot light-02-tour-26
+tap ^下一步\| -> 下一步|
+shot light-02-tour-27
+tap ^下一步\| -> 下一步|
+shot light-02-tour-28
+MISS ('^下一步\\|',)
+tap ^完成\| -> 完成|
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot light-03-home
-start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity (has extras) } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 3549 | WaitTime: 3568 | Complete
-tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity (has extras) } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 2167 | WaitTime: 2169 | Complete
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{21296bd u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t9}
-tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+top: topResumedActivity=ActivityRecord{7a95dd7 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t13}
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot light-04-toolbox
-MISS ('掃描',)
-MISS ('決策',)
-MISS ('音樂',)
-MISS ('^語音\\|',)
-MISS ('^影片\\|',)
-start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 3739 | WaitTime: 3773 | Complete
-tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+tap 掃描 -> 文字掃描|
+shot light-05-scan
+tap 決策 -> 決策|
+shot light-06-decide
+tap 音樂 -> 音樂|
+shot light-07-music
+tap ^語音\| -> 語音|
+shot light-07b-voice
+tap ^影片\| -> 影片|
+shot light-07c-video
+shot light-07d-video-bottom
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 1794 | WaitTime: 1796 | Complete
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{fac06a6 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t10}
+top: topResumedActivity=ActivityRecord{2f11452 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t14}
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 MISS ('^設定\\|', '\\|設定$', 'Settings')
-start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 2919 | WaitTime: 2934 | Complete
-tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 1733 | WaitTime: 1739 | Complete
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{7ce0291 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t11}
+top: topResumedActivity=ActivityRecord{24805f5 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t15}
 shot dark-01-start
 MISS ('^開始使用\\|', '^Get started\\|')
-tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot dark-03-home
-start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity (has extras) } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 2930 | WaitTime: 2938 | Complete
-tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity (has extras) } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 1880 | WaitTime: 1905 | Complete
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{118eab8 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t12}
+top: topResumedActivity=ActivityRecord{c8f858b u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t16}
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot dark-04-toolbox
-MISS ('掃描',)
-MISS ('決策',)
-MISS ('音樂',)
-MISS ('^語音\\|',)
-MISS ('^影片\\|',)
-start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 2453 | WaitTime: 2507 | Complete
-tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+tap 掃描 -> 文字掃描|
+shot dark-05-scan
+tap 決策 -> 決策|
+shot dark-06-decide
+tap 音樂 -> 音樂|
+shot dark-07-music
+tap ^語音\| -> 語音|
+shot dark-07b-voice
+tap ^影片\| -> 影片|
+shot dark-07c-video
+shot dark-07d-video-bottom
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 1802 | WaitTime: 1815 | Complete
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{c68f41 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t13}
+top: topResumedActivity=ActivityRecord{b61b7ef u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t17}
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 MISS ('^設定\\|', '\\|設定$', 'Settings')
