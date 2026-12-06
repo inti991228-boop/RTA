@@ -1,0 +1,46 @@
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+install: Performing Streamed Install
+Success
+abi: x86_64,arm64-v8a
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{95d7d80 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+shot light-01-start
+MISS ('^開始使用\\|', '^Get started\\|')
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+shot light-03-home
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity (has extras) } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{95d7d80 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+shot light-04-toolbox
+MISS ('掃描',)
+MISS ('決策',)
+MISS ('音樂',)
+MISS ('^語音\\|',)
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{95d7d80 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+MISS ('^設定\\|', '\\|設定$', 'Settings')
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{95d7d80 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+shot dark-01-start
+MISS ('^開始使用\\|', '^Get started\\|')
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+shot dark-03-home
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity (has extras) } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{95d7d80 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+shot dark-04-toolbox
+MISS ('掃描',)
+MISS ('決策',)
+MISS ('音樂',)
+MISS ('^語音\\|',)
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{95d7d80 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+MISS ('^設定\\|', '\\|設定$', 'Settings')
