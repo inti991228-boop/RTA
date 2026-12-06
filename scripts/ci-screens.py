@@ -116,6 +116,9 @@ try:
         if tap_text(r"音樂"):
             shot(f"{mode}-07-music")
             adb("shell", "input", "keyevent", "BACK"); time.sleep(2)
+        if tap_text(r"^語音\|"):
+            shot(f"{mode}-07b-voice")
+            adb("shell", "input", "keyevent", "BACK"); time.sleep(2)
         launch()
         dismiss()
         if tap_text(r"^設定\|", r"\|設定$", r"Settings"):

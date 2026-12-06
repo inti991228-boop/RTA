@@ -1990,7 +1990,7 @@
     <string name="tour253_voice_t">Botón de voz</string>
     <string name="tour253_voice_b">Toca para llamar, mantén para dictar; con texto envía.</string>
     <string name="tour253_drawer_t">Accesos rápidos</string>
-    <string name="tour253_drawer_b">Imágenes, Herramientas (burbuja flotante, voz, buscar archivos), archivos, API local y ajustes.</string>
+    <string name="tour253_drawer_b">Imágenes, Herramientas (escanear texto, decisiones con IA, música, voz, burbuja flotante, buscar archivos), archivos, API local y ajustes.</string>
     <string name="tour253_download_t">Descargar modelos</string>
     <string name="tour253_download_b">Elige un modelo según tu RAM y descárgalo.</string>
     <string name="tour253_import_t">Importar modelos</string>
@@ -2674,4 +2674,8 @@
     <string name="rta_music_style_edm">EDM</string>
     <string name="rta_music_style_jazz">Jazz</string>
     <string name="rta_music_style_folk">Folk</string>
+    <string name="rta_voice">Voz</string>
+    <string name="rta_voice_sub">Texto a voz y voz a texto</string>
+    <string name="rta_welcome_tools_t">Herramientas multimodales</string>
+    <string name="rta_welcome_tools_b">Escanear texto, decisiones con IA y generar música están en Herramientas; pronto llegará la generación de vídeo</string>
 </resources>

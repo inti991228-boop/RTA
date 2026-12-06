@@ -1990,7 +1990,7 @@
     <string name="tour253_voice_t">वॉइस बटन</string>
     <string name="tour253_voice_b">टैप करें कॉल, दबाकर बोलें; टेक्स्ट हो तो भेजें।</string>
     <string name="tour253_drawer_t">शॉर्टकट</string>
-    <string name="tour253_drawer_b">इमेज जनरेशन, टूलबॉक्स (फ़्लोटिंग बबल, आवाज़, फ़ाइल खोज), फ़ाइलें, लोकल API और सेटिंग्स।</string>
+    <string name="tour253_drawer_b">इमेज जनरेशन, टूलबॉक्स (टेक्स्ट स्कैन, AI निर्णय, संगीत, आवाज़, फ़्लोटिंग बबल, फ़ाइल खोज), फ़ाइलें, लोकल API और सेटिंग्स।</string>
     <string name="tour253_download_t">मॉडल डाउनलोड</string>
     <string name="tour253_download_b">अपनी RAM के हिसाब से मॉडल चुनें और डाउनलोड करें।</string>
     <string name="tour253_import_t">मॉडल इम्पोर्ट</string>
@@ -2674,4 +2674,8 @@
     <string name="rta_music_style_edm">EDM</string>
     <string name="rta_music_style_jazz">जैज़</string>
     <string name="rta_music_style_folk">फ़ोक</string>
+    <string name="rta_voice">आवाज़</string>
+    <string name="rta_voice_sub">टेक्स्ट से आवाज़ और आवाज़ से टेक्स्ट</string>
+    <string name="rta_welcome_tools_t">मल्टीमॉडल टूलबॉक्स</string>
+    <string name="rta_welcome_tools_b">टेक्स्ट स्कैन, AI निर्णय और संगीत बनाना टूलबॉक्स में हैं; वीडियो बनाना जल्द आ रहा है</string>
 </resources>

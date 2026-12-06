@@ -1990,7 +1990,7 @@
     <string name="tour253_voice_t">音声ボタン</string>
     <string name="tour253_voice_b">タップで通話、長押しで音声入力。入力があると送信に。</string>
     <string name="tour253_drawer_t">ショートカット</string>
-    <string name="tour253_drawer_b">画像生成・ツール（フローティングボタン・音声・ファイル検索）・ファイル・ローカル API・設定。</string>
+    <string name="tour253_drawer_b">画像生成・ツール（文字スキャン・AI 判断・音楽・音声・フローティングボタン・ファイル検索）・ファイル・ローカル API・設定。</string>
     <string name="tour253_download_t">モデルをダウンロード</string>
     <string name="tour253_download_b">メモリに合うモデルを選んでダウンロード。</string>
     <string name="tour253_import_t">モデルを取り込む</string>
@@ -2674,4 +2674,8 @@
     <string name="rta_music_style_edm">EDM</string>
     <string name="rta_music_style_jazz">ジャズ</string>
     <string name="rta_music_style_folk">フォーク</string>
+    <string name="rta_voice">音声</string>
+    <string name="rta_voice_sub">テキスト読み上げと音声入力</string>
+    <string name="rta_welcome_tools_t">マルチモーダル ツールボックス</string>
+    <string name="rta_welcome_tools_b">文字スキャン、AI 判断、音楽生成はツールボックスに。動画生成も近日対応</string>
 </resources>

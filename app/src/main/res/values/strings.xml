@@ -1991,7 +1991,7 @@
     <string name="tour253_voice_t">语音键</string>
     <string name="tour253_voice_b">点按语音通话，按住说话转文字；有内容时变成发送。</string>
     <string name="tour253_drawer_t">快捷入口</string>
-    <string name="tour253_drawer_b">生图、工具箱（悬浮窗、语音、找文件）、文件、本地 API 和设置。</string>
+    <string name="tour253_drawer_b">生图、工具箱（扫描文字、AI 决策、音乐、语音、悬浮窗、找文件）、文件、本地 API 和设置。</string>
     <string name="tour253_download_t">下载模型</string>
     <string name="tour253_download_b">按手机内存挑选模型，一键下载。</string>
     <string name="tour253_import_t">导入模型</string>
@@ -2675,4 +2675,8 @@
     <string name="rta_music_style_edm">电子舞曲</string>
     <string name="rta_music_style_jazz">爵士</string>
     <string name="rta_music_style_folk">民谣</string>
+    <string name="rta_voice">语音</string>
+    <string name="rta_voice_sub">文字转语音、语音转文字</string>
+    <string name="rta_welcome_tools_t">多模态工具箱</string>
+    <string name="rta_welcome_tools_b">扫描文字、AI 决策、音乐生成都在工具箱，影片生成即将推出</string>
 </resources>

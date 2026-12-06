@@ -1990,7 +1990,7 @@
     <string name="tour253_voice_t">Sprachtaste</string>
     <string name="tour253_voice_b">Tippen: Anruf, halten: Diktat; mit Text wird gesendet.</string>
     <string name="tour253_drawer_t">Schnellzugriff</string>
-    <string name="tour253_drawer_b">Bildgenerierung, Werkzeuge (schwebende Blase, Sprache, Dateisuche), Dateien, lokale API, Einstellungen.</string>
+    <string name="tour253_drawer_b">Bildgenerierung, Werkzeuge (Text scannen, KI-Entscheidungen, Musik, Sprache, schwebende Blase, Dateisuche), Dateien, lokale API, Einstellungen.</string>
     <string name="tour253_download_t">Modelle laden</string>
     <string name="tour253_download_b">Passendes Modell zum RAM wählen und laden.</string>
     <string name="tour253_import_t">Modelle importieren</string>
@@ -2674,4 +2674,8 @@
     <string name="rta_music_style_edm">EDM</string>
     <string name="rta_music_style_jazz">Jazz</string>
     <string name="rta_music_style_folk">Folk</string>
+    <string name="rta_voice">Sprache</string>
+    <string name="rta_voice_sub">Text zu Sprache und Sprache zu Text</string>
+    <string name="rta_welcome_tools_t">Multimodale Werkzeuge</string>
+    <string name="rta_welcome_tools_b">Text scannen, KI-Entscheidungen und Musik erzeugen findest du in den Werkzeugen; Videos folgen bald</string>
 </resources>

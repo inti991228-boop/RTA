@@ -58,6 +58,7 @@ object WelcomeText {
     val FEATURES get() = listOf(
         I18n.s(R.string.welcome_63cfe9) to I18n.s(R.string.welcome_003e25),
         I18n.s(R.string.chat_72fbb9) to I18n.s(R.string.welcome_874dfe),
+        I18n.s(R.string.rta_welcome_tools_t) to I18n.s(R.string.rta_welcome_tools_b),
         I18n.s(R.string.welcome_6f1765) to I18n.s(R.string.welcome_0a2ebb),
     )
 }
@@ -70,7 +71,7 @@ object WelcomeText {
 @Composable
 fun WelcomeScreen(onStart: () -> Unit) {
     val c = Iris.colors
-    val icons: List<ImageVector> = listOf(IrisIcons.Chip, IrisIcons.Agent, IrisIcons.Prompt)
+    val icons: List<ImageVector> = listOf(IrisIcons.Chip, IrisIcons.Agent, IrisIcons.Tool, IrisIcons.Prompt)
     // mark, wordmark, tagline, 3 rows, disclaimer + button
     val enter = rememberStaggeredEntrance(count = 4 + WelcomeText.FEATURES.size)
     val last = 3 + WelcomeText.FEATURES.size

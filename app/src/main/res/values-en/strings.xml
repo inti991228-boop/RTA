@@ -1990,7 +1990,7 @@
     <string name="tour253_voice_t">Voice button</string>
     <string name="tour253_voice_b">Tap to call, hold to dictate; sends when there is text.</string>
     <string name="tour253_drawer_t">Shortcuts</string>
-    <string name="tour253_drawer_b">Image generation, Toolbox (floating bubble, voice, file finder), files, local API and settings.</string>
+    <string name="tour253_drawer_b">Image generation, Toolbox (text scan, AI decisions, music, voice, floating bubble, file finder), files, local API and settings.</string>
     <string name="tour253_download_t">Download models</string>
     <string name="tour253_download_b">Pick a model that fits your RAM and download it.</string>
     <string name="tour253_import_t">Import models</string>
@@ -2674,4 +2674,8 @@
     <string name="rta_music_style_edm">EDM</string>
     <string name="rta_music_style_jazz">Jazz</string>
     <string name="rta_music_style_folk">Folk</string>
+    <string name="rta_voice">Voice</string>
+    <string name="rta_voice_sub">Text to speech and speech to text</string>
+    <string name="rta_welcome_tools_t">Multimodal toolbox</string>
+    <string name="rta_welcome_tools_b">Text scanning, AI decisions and music generation live in the Toolbox; video generation is coming</string>
 </resources>

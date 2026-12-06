@@ -1990,7 +1990,7 @@
     <string name="tour253_voice_t">語音鍵</string>
     <string name="tour253_voice_b">點按語音通話，按住說話轉文字；有內容時變成傳送。</string>
     <string name="tour253_drawer_t">快捷入口</string>
-    <string name="tour253_drawer_b">生圖、工具箱（懸浮窗、語音、找檔案）、檔案、本機 API 和設定。</string>
+    <string name="tour253_drawer_b">生圖、工具箱（掃描文字、AI 決策、音樂、語音、懸浮窗、找檔案）、檔案、本機 API 和設定。</string>
     <string name="tour253_download_t">下載模型</string>
     <string name="tour253_download_b">依手機記憶體挑選模型，一鍵下載。</string>
     <string name="tour253_import_t">匯入模型</string>
@@ -2674,4 +2674,8 @@
     <string name="rta_music_style_edm">電子舞曲</string>
     <string name="rta_music_style_jazz">爵士</string>
     <string name="rta_music_style_folk">民謠</string>
+    <string name="rta_voice">語音</string>
+    <string name="rta_voice_sub">文字轉語音、語音轉文字</string>
+    <string name="rta_welcome_tools_t">多模態工具箱</string>
+    <string name="rta_welcome_tools_b">掃描文字、AI 決策、音樂生成都在工具箱，影片生成即將推出</string>
 </resources>

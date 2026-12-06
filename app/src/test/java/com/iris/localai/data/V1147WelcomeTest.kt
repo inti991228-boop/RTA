@@ -37,7 +37,7 @@ class V1147WelcomeTest {
         assertTrue(WelcomeText.DISCLAIMER.startsWith("本应用按原样提供，不提供任何担保。"))
         assertTrue(WelcomeText.DISCLAIMER.contains("请勿用于医疗、法律或金融决策"))
         assertTrue(WelcomeText.DISCLAIMER.contains("智能体操作的后果由你自行承担"))
-        assertEquals(listOf("本地推理", "智能体", "开源"), WelcomeText.FEATURES.map { it.first })
+        assertEquals(listOf("本地推理", "智能体", "多模态工具箱", "开源"), WelcomeText.FEATURES.map { it.first })
         val src = welcome
         // 2.3.1 (b18f430) 多语言界面: the texts live in string resources; the screen uses WelcomeText
         assertTrue(src.contains("WelcomeText.START"))
