@@ -1,0 +1,22 @@
+shot light-01-start
+MISS ('^開始使用\\|', '^Get started\\|')
+MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+shot light-03-home
+MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+shot light-04-toolbox
+MISS ('掃描',)
+MISS ('決策',)
+MISS ('音樂',)
+MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+MISS ('^設定\\|', '\\|設定$', 'Settings')
+shot dark-01-start
+MISS ('^開始使用\\|', '^Get started\\|')
+MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+shot dark-03-home
+MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+shot dark-04-toolbox
+MISS ('掃描',)
+MISS ('決策',)
+MISS ('音樂',)
+MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+MISS ('^設定\\|', '\\|設定$', 'Settings')
