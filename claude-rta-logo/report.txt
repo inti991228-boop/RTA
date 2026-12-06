@@ -1,22 +1,53 @@
+tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+install: Performing Streamed Install
+Success
+abi: x86_64,arm64-v8a
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
 shot light-01-start
 MISS ('^開始使用\\|', '^Get started\\|')
-MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot light-03-home
-MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity (has extras) } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot light-04-toolbox
 MISS ('掃描',)
 MISS ('決策',)
 MISS ('音樂',)
-MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 MISS ('^設定\\|', '\\|設定$', 'Settings')
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
 shot dark-01-start
 MISS ('^開始使用\\|', '^Get started\\|')
-MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot dark-03-home
-MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity (has extras) } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot dark-04-toolbox
 MISS ('掃描',)
 MISS ('決策',)
 MISS ('音樂',)
-MISS ('^(跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
+top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 MISS ('^設定\\|', '\\|設定$', 'Settings')
