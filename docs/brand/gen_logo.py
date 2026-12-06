@@ -151,3 +151,11 @@ def branding(c0, c1):
 W(D + "rta_splash_branding.xml", branding(BLUE, PURPLE))
 W(RES + "/drawable-night/rta_splash_branding.xml", branding(NBLUE, NPURPLE))
 print("ok", VW, VH)
+# full wordmark for the welcome screen: all three letters in the brand gradient (as in the logo artwork)
+def full_wm(c0, c1):
+    body = '    <group android:translateX="%s">\n' % f(-x0)
+    for ch, d, a, b in gl:
+        body += gpath(d, c0, c1)
+    return vec(body + "    </group>\n", w=24 * ASPECT, h=24, vw=VW, vh=VH, comment="RTA wordmark in the brand gradient (Inter Bold outlines, SIL OFL).")
+W(D + "rta_wordmark_full.xml", full_wm(BLUE, PURPLE))
+W(D + "rta_wordmark_full_night.xml", full_wm(NBLUE, NPURPLE))
