@@ -346,6 +346,9 @@ data class AppSettings(
      */
     @kotlinx.serialization.SerialName("tour253_done")
     val tour253Done: Boolean = false,
+    /** RTA: the toolbox steps (掃描、決策、音樂、影片、語音) were shown, in the full tour or on their own after an update. */
+    @kotlinx.serialization.SerialName("rta_tour_done")
+    val rtaTourDone: Boolean = false,
     /** 已看过「此次更新」的版本（versionName）；空 = 没看过。 */
     @kotlinx.serialization.SerialName("notes_seen")
     val notesSeen: String = "",

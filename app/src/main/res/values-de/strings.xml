@@ -2719,4 +2719,14 @@
     <string name="rta_video_save">In Filme speichern</string>
     <string name="rta_video_saved">In Movies/RTA gespeichert</string>
     <string name="rta_video_save_failed">Speichern fehlgeschlagen</string>
+    <string name="rta_tour_scan_t">Text scannen</string>
+    <string name="rta_tour_scan_b">Fotos oder PDFs mit dem geladenen Bildmodell in Text, Tabellen oder Markdown umwandeln.</string>
+    <string name="rta_tour_decide_t">KI-Entscheidungen</string>
+    <string name="rta_tour_decide_b">Auswahl, Ja/Nein oder Wertung 1–9: die Wahrscheinlichkeit jeder Antwort, ohne lange Antwort.</string>
+    <string name="rta_tour_music_t">Musik</string>
+    <string name="rta_tour_music_b">Musik und Soundeffekte aus Text; lade zuerst auf der Seite ein Musikmodell.</string>
+    <string name="rta_tour_video_t">Video</string>
+    <string name="rta_tour_video_b">Ein paar Sekunden Video aus Text, als MP4 gespeichert; lade zuerst ein Videomodell, am besten am Ladegerät.</string>
+    <string name="rta_tour_voice_t">Sprache</string>
+    <string name="rta_tour_voice_b">Vorlesen und Spracheingabe findest du hier; wechsle oben mit den Tabs.</string>
 </resources>

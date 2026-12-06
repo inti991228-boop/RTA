@@ -108,6 +108,14 @@ try:
         shot(f"{mode}-01-start")
         if tap_text(r"^開始使用\|", r"^Get started\|"):
             shot(f"{mode}-02-after-start")
+            if mode == "light":
+                # walk the whole 新手引導 (spotlight tour), one screenshot per step
+                for i in range(40):
+                    if tap_text(r"^下一步\|", wait=2.5):
+                        shot(f"light-02-tour-{i + 2:02d}")
+                    else:
+                        tap_text(r"^完成\|")
+                        break
         dismiss()
         shot(f"{mode}-03-home")
         launch("toolbox")

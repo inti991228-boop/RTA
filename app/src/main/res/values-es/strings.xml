@@ -2719,4 +2719,14 @@
     <string name="rta_video_save">Guardar en Películas</string>
     <string name="rta_video_saved">Guardado en Movies/RTA</string>
     <string name="rta_video_save_failed">No se pudo guardar</string>
+    <string name="rta_tour_scan_t">Escanear texto</string>
+    <string name="rta_tour_scan_b">Convierte fotos o PDF en texto, tablas o Markdown con el modelo de visión cargado.</string>
+    <string name="rta_tour_decide_t">Decisiones con IA</string>
+    <string name="rta_tour_decide_b">Opción múltiple, sí/no o puntuación 1–9: la probabilidad de cada respuesta, sin texto largo.</string>
+    <string name="rta_tour_music_t">Música</string>
+    <string name="rta_tour_music_b">Crea música y efectos de sonido a partir de texto; primero descarga un modelo de música en la página.</string>
+    <string name="rta_tour_video_t">Vídeo</string>
+    <string name="rta_tour_video_b">Crea unos segundos de vídeo a partir de texto, guardado como MP4; primero descarga un modelo de vídeo, mejor con el cargador.</string>
+    <string name="rta_tour_voice_t">Voz</string>
+    <string name="rta_tour_voice_b">Texto a voz y voz a texto están aquí; cambia con las pestañas de arriba.</string>
 </resources>

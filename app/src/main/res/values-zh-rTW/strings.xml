@@ -2719,4 +2719,14 @@
     <string name="rta_video_save">存到影片</string>
     <string name="rta_video_saved">已存到 Movies/RTA</string>
     <string name="rta_video_save_failed">儲存失敗</string>
+    <string name="rta_tour_scan_t">文字掃描</string>
+    <string name="rta_tour_scan_b">把照片或 PDF 轉成文字、表格或 Markdown，用目前載入的識圖模型。</string>
+    <string name="rta_tour_decide_t">AI 決策</string>
+    <string name="rta_tour_decide_b">選擇題、是非題或 1–9 評分，直接給出每個答案的機率，不寫長篇回答。</string>
+    <string name="rta_tour_music_t">音樂</string>
+    <string name="rta_tour_music_b">用文字生成音樂和音效；第一次使用先在頁面裡下載音樂模型。</string>
+    <string name="rta_tour_video_t">影片</string>
+    <string name="rta_tour_video_b">用文字生成幾秒的短影片，存成 MP4；先下載影片模型，建議插電使用。</string>
+    <string name="rta_tour_voice_t">語音</string>
+    <string name="rta_tour_voice_b">文字轉語音和語音轉文字合在這裡，用上方的分頁切換。</string>
 </resources>

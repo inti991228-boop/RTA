@@ -2719,4 +2719,14 @@
     <string name="rta_video_save">ムービーに保存</string>
     <string name="rta_video_saved">Movies/RTA に保存しました</string>
     <string name="rta_video_save_failed">保存できませんでした</string>
+    <string name="rta_tour_scan_t">文字スキャン</string>
+    <string name="rta_tour_scan_b">読み込んだ画像認識モデルで、写真や PDF をテキスト・表・Markdown に変換。</string>
+    <string name="rta_tour_decide_t">AI 判断</string>
+    <string name="rta_tour_decide_b">選択・はい/いいえ・1–9 の評価で、各答えの確率をそのまま表示。</string>
+    <string name="rta_tour_music_t">音楽</string>
+    <string name="rta_tour_music_b">テキストから音楽や効果音を生成。初回はページ内で音楽モデルをダウンロード。</string>
+    <string name="rta_tour_video_t">動画</string>
+    <string name="rta_tour_video_b">テキストから数秒の動画を生成し MP4 で保存。先に動画モデルをダウンロード、充電しながらがおすすめ。</string>
+    <string name="rta_tour_voice_t">音声</string>
+    <string name="rta_tour_voice_b">音声読み上げと音声入力はここに。上のタブで切り替え。</string>
 </resources>

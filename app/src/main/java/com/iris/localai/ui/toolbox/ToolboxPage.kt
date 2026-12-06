@@ -57,6 +57,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.iris.localai.I18n
 import com.iris.localai.R
+import com.iris.localai.ui.tour.TourId
+import com.iris.localai.ui.tour.tourTarget
 import com.iris.localai.floating.FloatingService
 import com.iris.localai.ui.chat.ChatViewModel
 import com.iris.localai.ui.components.IrisButton
@@ -117,7 +119,7 @@ fun ToolboxPage(chat: ChatViewModel, onBack: () -> Unit, onOpenImageGen: () -> U
                     Column(Modifier.fillMaxWidth().padding(horizontal = IrisDimens.groupGutter), verticalArrangement = Arrangement.spacedBy(IrisDimens.space12)) {
                         tools.chunked(2).forEach { row ->
                             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(IrisDimens.space12)) {
-                                row.forEach { t -> ToolTile(t.icon, t.title, t.sub, Modifier.weight(1f).fillMaxHeight()) { tap(t.id) } }
+                                row.forEach { t -> ToolTile(t.icon, t.title, t.sub, Modifier.weight(1f).fillMaxHeight(), tour = TOUR_TILES[t.id]) { tap(t.id) } }
                                 if (row.size == 1) Spacer(Modifier.weight(1f))
                             }
                         }
@@ -203,10 +205,16 @@ private fun FloatSection(chat: ChatViewModel, running: Boolean) {
     }
 }
 
+/** RTA 新手引导: which toolbox tile each tour step highlights. */
+private val TOUR_TILES = mapOf(
+    "scan" to TourId.TOOL_SCAN, "decide" to TourId.TOOL_DECIDE, "music" to TourId.TOOL_MUSIC,
+    "video" to TourId.TOOL_VIDEO, "voice" to TourId.TOOL_VOICE,
+)
+
 @Composable
-private fun ToolTile(icon: ImageVector, title: String, sub: String, modifier: Modifier, onClick: () -> Unit) {
+private fun ToolTile(icon: ImageVector, title: String, sub: String, modifier: Modifier, tour: TourId? = null, onClick: () -> Unit) {
     val c = Iris.colors
-    IrisCard(modifier.clickable(onClick = onClick)) {
+    IrisCard((if (tour != null) modifier.tourTarget(tour) else modifier).clickable(onClick = onClick)) {
         Column(Modifier.fillMaxWidth().padding(IrisDimens.space16)) {
             Box(Modifier.size(40.dp).background(c.accent.copy(alpha = 0.12f), IrisRadius.mediumShape), contentAlignment = Alignment.Center) {
                 Icon(icon, null, tint = c.accent, modifier = Modifier.size(22.dp))

@@ -95,11 +95,11 @@ import kotlinx.coroutines.launch
  */
 enum class TourId {
     MENU, MODEL, CHARACTER, NEW_CHAT, INPUT, AGENT, SKILLS, ATTACH, THINK, SPEED, VOICE,
-    DRAWER_NAV, DOWNLOAD, IMPORT, MODEL_LIST, TEMPERATURE, PERF_TIER, VOICE_TTS, KB, AGENT_MODE, MCP, LAYOUT, REPLAY,
+    DRAWER_NAV, TOOL_SCAN, TOOL_DECIDE, TOOL_MUSIC, TOOL_VIDEO, TOOL_VOICE, DOWNLOAD, IMPORT, MODEL_LIST, TEMPERATURE, PERF_TIER, VOICE_TTS, KB, AGENT_MODE, MCP, LAYOUT, REPLAY,
 }
 
 /** Where a step's target lives; MainActivity maps each one onto its route stack. DRAWER = chat with the drawer open. */
-enum class TourScreen { CHAT, DRAWER, MODELS, GENERATION, PERFORMANCE, VOICE, CONTEXT, AGENT, SETTINGS }
+enum class TourScreen { CHAT, DRAWER, TOOLBOX, MODELS, GENERATION, PERFORMANCE, VOICE, CONTEXT, AGENT, SETTINGS }
 
 /**
  * One step. [passThrough] = a tap inside the hole reaches the real control (it is pressed) and the tour
@@ -109,6 +109,18 @@ enum class TourScreen { CHAT, DRAWER, MODELS, GENERATION, PERFORMANCE, VOICE, CO
 data class TourStep(val id: TourId, val screen: TourScreen, val title: Int, val body: Int, val passThrough: Boolean = false)
 
 object TourSteps {
+    /**
+     * RTA: the toolbox tiles RTA added (掃描、決策、音樂、影片、語音). Part of the full tour, and shown on their own
+     * once to people who finished the older tour before updating ([TourLogic.mode]).
+     */
+    val RTA_TOOLS: List<TourStep> = listOf(
+        TourStep(TourId.TOOL_SCAN, TourScreen.TOOLBOX, R.string.rta_tour_scan_t, R.string.rta_tour_scan_b),
+        TourStep(TourId.TOOL_DECIDE, TourScreen.TOOLBOX, R.string.rta_tour_decide_t, R.string.rta_tour_decide_b),
+        TourStep(TourId.TOOL_MUSIC, TourScreen.TOOLBOX, R.string.rta_tour_music_t, R.string.rta_tour_music_b),
+        TourStep(TourId.TOOL_VIDEO, TourScreen.TOOLBOX, R.string.rta_tour_video_t, R.string.rta_tour_video_b),
+        TourStep(TourId.TOOL_VOICE, TourScreen.TOOLBOX, R.string.rta_tour_voice_t, R.string.rta_tour_voice_b),
+    )
+
     val ALL: List<TourStep> = listOf(
         // ---- home: every control of the chat screen ----
         TourStep(TourId.MENU, TourScreen.CHAT, R.string.tour253_menu_t, R.string.tour253_menu_b),
@@ -123,6 +135,8 @@ object TourSteps {
         TourStep(TourId.SPEED, TourScreen.CHAT, R.string.tour253_speed_t, R.string.tour253_speed_b),
         TourStep(TourId.VOICE, TourScreen.CHAT, R.string.tour253_voice_t, R.string.tour253_voice_b),
         TourStep(TourId.DRAWER_NAV, TourScreen.DRAWER, R.string.tour253_drawer_t, R.string.tour253_drawer_b),
+        // ---- RTA 工具箱: the tools RTA added ----
+        *RTA_TOOLS.toTypedArray(),
         // ---- models ----
         TourStep(TourId.DOWNLOAD, TourScreen.MODELS, R.string.tour253_download_t, R.string.tour253_download_b),
         TourStep(TourId.IMPORT, TourScreen.MODELS, R.string.tour253_import_t, R.string.tour253_import_b),
@@ -139,6 +153,8 @@ object TourSteps {
     )
 }
 
+enum class TourMode { NONE, FULL, RTA_TOOLS }
+
 /** Plain rectangle for the pure geometry helpers (unit-tested without Compose). */
 data class TourRect(val left: Float, val top: Float, val right: Float, val bottom: Float) {
     val width: Float get() = right - left
@@ -150,6 +166,20 @@ data class TourRect(val left: Float, val top: Float, val right: Float, val botto
 object TourLogic {
     /** Due once after the welcome (disclaimer first) until finished or skipped; replay sets the flag back. */
     fun shouldShow(welcomeAccepted: Boolean, tourDone: Boolean): Boolean = welcomeAccepted && !tourDone
+
+    /** Which tour runs now: the full one, only RTA's new tools (older tour already seen), or none. */
+    fun mode(welcomeAccepted: Boolean, tourDone: Boolean, rtaToolsDone: Boolean): TourMode = when {
+        !welcomeAccepted -> TourMode.NONE
+        !tourDone -> TourMode.FULL
+        !rtaToolsDone -> TourMode.RTA_TOOLS
+        else -> TourMode.NONE
+    }
+
+    fun steps(mode: TourMode): List<TourStep> = when (mode) {
+        TourMode.FULL -> TourSteps.ALL
+        TourMode.RTA_TOOLS -> TourSteps.RTA_TOOLS
+        TourMode.NONE -> emptyList()
+    }
 
     fun next(index: Int, count: Int): Int? = if (index >= count - 1) null else (index + 1).coerceAtLeast(0)
     fun prev(index: Int): Int? = if (index <= 0) null else index - 1
@@ -205,7 +235,9 @@ object TourLogic {
  * Tour state. Lives in AppNavigation; targets always report their bounds (a plain map, no snapshot
  * writes from layout), the overlay polls it while a step waits for its target to settle.
  */
-class TourController(val steps: List<TourStep> = TourSteps.ALL) {
+class TourController(steps: List<TourStep> = TourSteps.ALL) {
+    var steps: List<TourStep> = steps
+        private set
     var active by mutableStateOf(false)
     var index by mutableIntStateOf(0)
         private set
@@ -222,7 +254,7 @@ class TourController(val steps: List<TourStep> = TourSteps.ALL) {
     fun unregister(id: TourId, token: Any) { if (rects[id]?.first === token) rects.remove(id) }
     fun rectOf(id: TourId): Rect? = rects[id]?.second
 
-    fun start() { direction = 1; index = 0; active = true }
+    fun start(with: List<TourStep> = steps) { steps = with; direction = 1; index = 0; active = true }
     fun next() { direction = 1; TourLogic.next(index, steps.size)?.let { index = it } ?: finish() }
     fun back() { direction = -1; TourLogic.prev(index)?.let { index = it } ?: finish() }
     fun finish() { if (active) { active = false; onFinish() } }

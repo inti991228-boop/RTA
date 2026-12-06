@@ -2719,4 +2719,14 @@
     <string name="rta_video_save">Movies में सहेजें</string>
     <string name="rta_video_saved">Movies/RTA में सहेजा गया</string>
     <string name="rta_video_save_failed">सहेजा नहीं जा सका</string>
+    <string name="rta_tour_scan_t">टेक्स्ट स्कैन</string>
+    <string name="rta_tour_scan_b">लोड किए गए विज़न मॉडल से फ़ोटो या PDF को टेक्स्ट, टेबल या Markdown में बदलें।</string>
+    <string name="rta_tour_decide_t">AI निर्णय</string>
+    <string name="rta_tour_decide_b">बहुविकल्प, हाँ/ना या 1–9 स्कोर: हर उत्तर की संभावना, लंबे जवाब के बिना।</string>
+    <string name="rta_tour_music_t">संगीत</string>
+    <string name="rta_tour_music_b">टेक्स्ट से संगीत और साउंड इफ़ेक्ट बनाएँ; पहले पेज पर संगीत मॉडल डाउनलोड करें।</string>
+    <string name="rta_tour_video_t">वीडियो</string>
+    <string name="rta_tour_video_b">टेक्स्ट से कुछ सेकंड का वीडियो बनाएँ, MP4 में सहेजा जाता है; पहले वीडियो मॉडल डाउनलोड करें, चार्जर लगाकर चलाएँ।</string>
+    <string name="rta_tour_voice_t">आवाज़</string>
+    <string name="rta_tour_voice_b">टेक्स्ट से आवाज़ और आवाज़ से टेक्स्ट यहाँ हैं; ऊपर के टैब से बदलें।</string>
 </resources>
