@@ -24,4 +24,8 @@ ninja -C "$B" iris_audio
 mkdir -p app/native-audio/arm64-v8a
 "$(ls -d "$NDK"/toolchains/llvm/prebuilt/*/bin | head -1)/llvm-strip" --strip-unneeded -o app/native-audio/arm64-v8a/libiris_audio.so "$B/libiris_audio.so"
 ls -la app/native-audio/arm64-v8a/libiris_audio.so
+# only Android system libraries may be needed at load time (anything else is not in the APK)
+BAD=$("$(ls -d "$NDK"/toolchains/llvm/prebuilt/*/bin | head -1)/llvm-readelf" -d app/native-audio/arm64-v8a/libiris_audio.so \
+  | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p' | grep -vxE 'lib(c|m|dl|log|android)\.so' || true)
+test -z "$BAD" || { echo "libiris_audio.so needs libraries the APK does not ship: $BAD" >&2; rm -f app/native-audio/arm64-v8a/libiris_audio.so; exit 1; }
 echo "OK: libiris_audio.so (audio.cpp $(git -C "$A" rev-parse --short HEAD))"
