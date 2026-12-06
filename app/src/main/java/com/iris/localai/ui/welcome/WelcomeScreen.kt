@@ -93,15 +93,15 @@ fun WelcomeScreen(onStart: () -> Unit) {
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Icon(
-                    painterResource(R.drawable.ic_iris_mark), null, tint = c.text,
-                    modifier = Modifier.size(56.dp).entrance(enter[0]),
+                Image(
+                    painterResource(R.drawable.ic_rta_logo), null,
+                    modifier = Modifier.size(64.dp).entrance(enter[0]),
                 )
                 Spacer(Modifier.height(IrisDimens.space20))
-                // D9 wordmark: letters follow the theme ink, the three I's keep the brand gradient.
+                // RTA wordmark: R and T follow the theme ink, the A keeps the brand gradient.
                 Box(Modifier.height(IrisDimens.space32).entrance(enter[1]), contentAlignment = Alignment.Center) {
-                    Icon(painterResource(R.drawable.iridis_wordmark_ink), "RTA", tint = c.text, modifier = Modifier.height(IrisDimens.space32).width(184.dp))
-                    Image(painterResource(R.drawable.iridis_wordmark_accent), null, modifier = Modifier.height(IrisDimens.space32).width(184.dp))
+                    Icon(painterResource(R.drawable.rta_wordmark_ink), "RTA", tint = c.text, modifier = Modifier.height(IrisDimens.space32).width(184.dp))
+                    Image(painterResource(R.drawable.rta_wordmark_accent), null, modifier = Modifier.height(IrisDimens.space32).width(184.dp))
                 }
                 Spacer(Modifier.height(IrisDimens.space12))
                 Text(

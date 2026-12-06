@@ -281,7 +281,7 @@ class FloatingService : Service() {
     private fun showBubble() {
         val size = dp(container.settings.current.floatSize.coerceIn(36, 72).toFloat())
         val v = ImageView(this).apply {
-            setImageResource(R.drawable.ic_iris_mark)
+            setImageResource(R.drawable.ic_rta_mark)
             setColorFilter(android.graphics.Color.WHITE)
             val pad = size / 4; setPadding(pad, pad, pad, pad)
             background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF5660F0.toInt(), 0xFF18B4D2.toInt())).apply { shape = GradientDrawable.OVAL }
@@ -951,7 +951,7 @@ class FloatingService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).putExtra(QuickNav.EXTRA, QuickNav.TOOLBOX).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val stop = PendingIntent.getService(this, 1, Intent(this, FloatingService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
         val n = Notification.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.ic_iris_mark)
+            .setSmallIcon(R.drawable.ic_rta_mark)
             .setContentTitle(I18n.s(R.string.v30_floating))
             .setContentText(I18n.s(R.string.v30_fl_notif2))
             .setContentIntent(open)

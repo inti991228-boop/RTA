@@ -871,8 +871,8 @@ private fun AboutHeroCard() {
         )))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.height(36.dp).graphicsLayer { rotationY = spin.value; cameraDistance = 24f * density }, contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.iridis_wordmark_ink), "RTA", tint = c.text, modifier = Modifier.height(36.dp).width(207.dp))
-                androidx.compose.foundation.Image(painterResource(R.drawable.iridis_wordmark_accent), null, modifier = Modifier.height(36.dp).width(207.dp))
+                Icon(painterResource(R.drawable.rta_wordmark_ink), "RTA", tint = c.text, modifier = Modifier.height(36.dp).width(207.dp))
+                androidx.compose.foundation.Image(painterResource(R.drawable.rta_wordmark_accent), null, modifier = Modifier.height(36.dp).width(207.dp))
             }
             Spacer(Modifier.height(IrisDimens.space12))
             if (egg) Text(I18n.s(R.string.v30_egg_about), style = IrisType.secondary, color = c.textSecondary)

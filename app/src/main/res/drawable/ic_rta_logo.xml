@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RTA logo, full colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="56dp" android:height="56dp" android:viewportWidth="32" android:viewportHeight="32">
+    <path android:strokeWidth="1.86" android:strokeLineJoin="round" android:pathData="M16,1.43 L28.62,8.71 L28.62,23.29 L16,30.57 L3.38,23.29 L3.38,8.71 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="2.52" android:startY="16" android:endX="29.48" android:endY="16" android:startColor="#FF0A4F9C" android:endColor="#FF3E1078" /></aapt:attr><aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="2.52" android:startY="16" android:endX="29.48" android:endY="16" android:startColor="#FF0A4F9C" android:endColor="#FF3E1078" /></aapt:attr></path>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M16.4,6.19 L20.46,13.38 M21.39,15.04 L25.51,22.5 M15.58,5.85 L7.62,14.84 L10.65,14.84 L6.42,22.62 L14.77,13.11 L11.7,13.11 Z M6.91,23.26 L9.48,23.26 L11.77,20.37 L13.82,24.03 L15.93,20.37 L18.04,24.03 L20.23,20.37 L22.52,23.26 L25.09,23.26" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:pathData="M14.98,5.36 a0.95,0.95 0 1,0 1.9,0 a0.95,0.95 0 1,0 -1.9,0 M19.98,14.2 a0.95,0.95 0 1,0 1.9,0 a0.95,0.95 0 1,0 -1.9,0 M5.12,23.26 a0.95,0.95 0 1,0 1.9,0 a0.95,0.95 0 1,0 -1.9,0 M25.02,23.33 a0.95,0.95 0 1,0 1.9,0 a0.95,0.95 0 1,0 -1.9,0" />
+</vector>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RTA splash icon: the hexagon grows in with a small turn, then the line art fades in (under 1 s). -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <group android:name="mark" android:pivotX="54" android:pivotY="54" android:scaleX="1" android:scaleY="1">
+                <path android:strokeWidth="3.6" android:strokeLineJoin="round" android:pathData="M54,25.8 L78.42,39.9 L78.42,68.1 L54,82.2 L29.58,68.1 L29.58,39.9 Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="27.9" android:startY="54" android:endX="80.1" android:endY="54" android:startColor="#FF0A4F9C" android:endColor="#FF3E1078" /></aapt:attr><aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="27.9" android:startY="54" android:endX="80.1" android:endY="54" android:startColor="#FF0A4F9C" android:endColor="#FF3E1078" /></aapt:attr></path>
+                <path android:name="art" android:strokeColor="#FFFFFFFF" android:strokeWidth="2.3" android:strokeLineJoin="round" android:strokeLineCap="round" android:pathData="M54.8,35.06 L62.61,48.87 M64.46,52.19 L72.38,66.52 M53.18,34.36 L37.77,51.75 L43.64,51.75 L35.45,66.82 L51.61,48.41 L45.68,48.41 Z M36.41,68.05 L41.39,68.05 L45.82,62.45 L49.77,69.55 L53.86,62.45 L57.95,69.55 L62.18,62.45 L66.61,68.05 L71.59,68.05" />
+                <path android:name="art_r" android:strokeColor="#FFFFFFFF" android:strokeWidth="2.3" android:pathData="M51.96,33.41 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 M61.65,50.52 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 M32.87,68.05 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0 M71.4,68.18 a1.9,1.9 0 1,0 3.8,0 a1.9,1.9 0 1,0 -3.8,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="mark">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="0.55" android:valueTo="1" android:duration="600" android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0.55" android:valueTo="1" android:duration="600" android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator android:propertyName="rotation" android:valueFrom="-60" android:valueTo="0" android:duration="700" android:interpolator="@android:interpolator/fast_out_slow_in" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="art">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="1" android:duration="500" android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+    <target android:name="art_r">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="strokeAlpha" android:valueFrom="0" android:valueTo="1" android:duration="500" android:interpolator="@android:interpolator/linear" />
+        </aapt:attr>
+    </target>
+</animated-vector>

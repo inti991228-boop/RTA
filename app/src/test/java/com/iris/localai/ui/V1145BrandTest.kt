@@ -15,7 +15,7 @@ class V1145BrandTest {
     @Test fun versionLineUsesNewName() = assertEquals("RTA 1.14.5-full", SettingsText.versionLine("1.14.5-full"))
 
     @Test fun splashCarriesWordmarkInBothThemes() {
-        for (d in listOf("values", "values-night")) assertTrue(res("$d/themes.xml").contains("@drawable/iridis_splash_branding"))
-        assertTrue(res("drawable-night/iridis_splash_branding.xml").contains("#FF5660F0"))
+        for (d in listOf("values", "values-night")) assertTrue(res("$d/themes.xml").contains("@drawable/rta_splash_branding"))
+        assertTrue(res("drawable-night/rta_splash_branding.xml").contains("#FF6F9BFF"))
     }
 }
