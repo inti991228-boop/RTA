@@ -2489,14 +2489,12 @@
     <string name="v316_author">作者</string>
     <string name="v316_github">GitHub のソースコード</string>
     <string name="v316_github_sub">ソースコード・最新版・Issue</string>
-    <string name="v316_qq">QQ グループ</string>
-    <string name="v316_qq_sub">WWRJ的小窝 · %1$s · タップで QR コード</string>
-    <string name="v316_qq_copy">グループ番号をコピー</string>
-    <string name="v316_qq_hint">QQ でスキャンするか、グループ番号 %1$s で検索して参加。</string>
     <string name="v316_contribute">開発に参加</string>
     <string name="v316_contribute_sub">Issue と Pull Request を歓迎。まずはコントリビュートガイドへ</string>
+    <string name="v316_upstream">インスピレーション</string>
+    <string name="v316_upstream_sub">IRIDIS に触発され、そのオープンソースコード（Apache-2.0）をもとに開発</string>
     <string name="v316_official">公式の配布先</string>
-    <string name="v316_official_sub">RTA の公式版は GitHub Releases と QQ グループでのみ無料で配布しています。他で購入した場合は公式ではありません。返金を求めてください。</string>
+    <string name="v316_official_sub">RTA は GitHub Releases でのみ無料で配布しています。他のプラットフォームで購入した場合は公式ではないので、返金を申請してください。</string>
     <string name="v316_tour_layout_t">ホームのレイアウト</string>
     <string name="v316_tour_layout_b">上部バーと入力欄のボタンはドラッグで並べ替えできます。</string>
     <string name="b316_n1">「RTA について」に「作者とコミュニティ」を追加：作者、GitHub のソース、QQ グループ（タップで QR コード、番号コピー可）、開発への参加、公式の配布先。</string>

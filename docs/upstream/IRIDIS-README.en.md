@@ -1,18 +1,10 @@
 <p align="center"><a href="README.md">中文</a> | <b>English</b></p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/icon-dark.png">
-    <img src="docs/assets/icon-light.png" alt="IRIDIS logo" width="112">
-  </picture>
-</p>
+  </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-dark.svg">
-    <img src="docs/assets/wordmark-light.svg" alt="IRIDIS" width="320">
-  </picture>
-</p>
+  </p>
 
 <p align="center">
   <b>All-in-one on-device AI for Android</b><br/>
@@ -34,8 +26,6 @@
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue"/></a>
   <a href="https://github.com/WWRJ3321/IRIDIS/releases/latest"><img alt="Version" src="https://img.shields.io/github/v/release/WWRJ3321/IRIDIS?label=version&color=5660F0"/></a>
 </p>
-
-<p align="center"><img src="docs/assets/cover-en.webp" alt="IRIDIS, all-in-one on-device AI for Android" width="720"></p>
 
 ---
 

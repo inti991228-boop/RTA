@@ -2489,14 +2489,12 @@
     <string name="v316_author">Autor</string>
     <string name="v316_github">Quellcode auf GitHub</string>
     <string name="v316_github_sub">Quellcode, neue Versionen und Issues</string>
-    <string name="v316_qq">QQ-Gruppe</string>
-    <string name="v316_qq_sub">WWRJ\'s Den · %1$s · tippen für QR-Code</string>
-    <string name="v316_qq_copy">Gruppennummer kopieren</string>
-    <string name="v316_qq_hint">Mit QQ scannen oder nach Gruppe %1$s suchen.</string>
     <string name="v316_contribute">Mitmachen</string>
     <string name="v316_contribute_sub">Issues und Pull Requests willkommen – zuerst den Beitragsleitfaden lesen</string>
+    <string name="v316_upstream">Inspiration</string>
+    <string name="v316_upstream_sub">Inspiriert von IRIDIS und auf dessen Open-Source-Code (Apache-2.0) aufgebaut</string>
     <string name="v316_official">Offizielle Downloads</string>
-    <string name="v316_official_sub">Die offizielle RTA-App gibt es kostenlos nur über GitHub Releases und in der QQ-Gruppe. Wenn du anderswo dafür bezahlt hast, stammt sie nicht von uns – fordere eine Erstattung.</string>
+    <string name="v316_official_sub">RTA gibt es kostenlos nur über GitHub Releases. Wenn du woanders dafür bezahlt hast, stammt es nicht von uns; verlange eine Erstattung.</string>
     <string name="v316_tour_layout_t">Startseiten-Layout</string>
     <string name="v316_tour_layout_b">Ziehe die Schaltflächen der oberen Leiste und des Eingabefelds an die gewünschte Stelle.</string>
     <string name="b316_n1">„Über RTA“ hat einen neuen Bereich „Autor &amp; Community“: Autor, Quellcode auf GitHub, QQ-Gruppe (QR-Code per Tippen, Nummer kopierbar), Mitmachen und offizielle Download-Quellen.</string>

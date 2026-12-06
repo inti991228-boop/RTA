@@ -2489,14 +2489,12 @@
     <string name="v316_author">लेखक</string>
     <string name="v316_github">GitHub पर सोर्स कोड</string>
     <string name="v316_github_sub">सोर्स कोड, नए संस्करण और Issue</string>
-    <string name="v316_qq">QQ ग्रुप</string>
-    <string name="v316_qq_sub">WWRJ\'s Den · %1$s · QR कोड के लिए टैप करें</string>
-    <string name="v316_qq_copy">ग्रुप नंबर कॉपी करें</string>
-    <string name="v316_qq_hint">QQ से स्कैन करें, या जुड़ने के लिए ग्रुप %1$s खोजें।</string>
     <string name="v316_contribute">योगदान करें</string>
     <string name="v316_contribute_sub">Issue और Pull Request का स्वागत है; पहले योगदान गाइड पढ़ें</string>
+    <string name="v316_upstream">प्रेरणा</string>
+    <string name="v316_upstream_sub">IRIDIS से प्रेरित, उसके ओपन-सोर्स कोड (Apache-2.0) पर आधारित</string>
     <string name="v316_official">आधिकारिक डाउनलोड</string>
-    <string name="v316_official_sub">RTA का आधिकारिक ऐप सिर्फ़ GitHub Releases और QQ ग्रुप में मुफ़्त मिलता है। अगर आपने कहीं और इसके लिए भुगतान किया है, तो वह हमारी ओर से नहीं है; रिफ़ंड मांगें।</string>
+    <string name="v316_official_sub">RTA सिर्फ़ GitHub Releases पर मुफ़्त में प्रकाशित होता है। अगर आपने इसे कहीं और से ख़रीदा है, तो वह हमारी ओर से नहीं है; रिफ़ंड माँगें।</string>
     <string name="v316_tour_layout_t">होम लेआउट</string>
     <string name="v316_tour_layout_b">ऊपर की बार और इनपुट के बटन खींचकर अपनी पसंद की जगह रखें।</string>
     <string name="b316_n1">RTA के बारे में नया «लेखक और समुदाय» भाग: लेखक, GitHub सोर्स, QQ ग्रुप (QR कोड के लिए टैप करें या नंबर कॉपी करें), योगदान कैसे करें, और आधिकारिक डाउनलोड कहाँ मिलते हैं।</string>

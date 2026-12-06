@@ -171,7 +171,7 @@ internal fun ChatEmptyState(
         var murmur by remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         Icon(
-            painterResource(R.drawable.ic_iris_mark), null,
+            painterResource(R.drawable.ic_rta_mark), null,
             tint = c.text,
             modifier = Modifier
                 .padding(IrisSpace.XS)

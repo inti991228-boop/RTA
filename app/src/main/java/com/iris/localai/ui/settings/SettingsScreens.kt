@@ -772,20 +772,19 @@ fun AboutPage(onBack: () -> Unit, onDeveloper: () -> Unit = {}, onOpenLicenses: 
     }
 }
 
-/** 3.1.6：作者、源码、QQ 群、参与开发与官方下载渠道（链接集中在 [AboutLinks]，单测覆盖）。 */
+/** 3.1.6：作者、源码、参与开发、官方下载渠道与原始项目（链接集中在 [AboutLinks]，单测覆盖）。 */
 object AboutLinks {
-    const val AUTHOR = "RJ · GitHub @WWRJ3321"
-    const val REPO = "https://github.com/WWRJ3321/IRIDIS"
+    const val AUTHOR = "RTA · GitHub @inti991228-boop"
+    const val REPO = "https://github.com/inti991228-boop/RTA"
     const val RELEASES = "$REPO/releases"
     const val CONTRIBUTING = "$REPO/blob/main/CONTRIBUTING.md"
-    const val QQ_GROUP = "1106294553"
+    /** RTA is a modified IRIDIS (Apache-2.0); the About page credits it. */
+    const val UPSTREAM = "https://github.com/WWRJ3321/IRIDIS"
 }
 
 @Composable
 private fun AboutCommunity() {
     val ctx = LocalContext.current
-    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
-    var showQr by rememberSaveable { mutableStateOf(false) }
     fun open(url: String) {
         runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
     }
@@ -795,30 +794,11 @@ private fun AboutCommunity() {
         Divider()
         SettingsRow(I18n.s(R.string.v316_github), subtitle = I18n.s(R.string.v316_github_sub), onClick = { open(AboutLinks.REPO) }, trailing = { Chevron() })
         Divider()
-        SettingsRow(I18n.s(R.string.v316_qq), subtitle = I18n.s(R.string.v316_qq_sub, AboutLinks.QQ_GROUP), onClick = { showQr = true }, trailing = { Chevron() })
-        Divider()
         SettingsRow(I18n.s(R.string.v316_contribute), subtitle = I18n.s(R.string.v316_contribute_sub), onClick = { open(AboutLinks.CONTRIBUTING) }, trailing = { Chevron() })
         Divider()
         SettingsRow(I18n.s(R.string.v316_official), subtitle = I18n.s(R.string.v316_official_sub), onClick = { open(AboutLinks.RELEASES) }, trailing = { Chevron() })
-    }
-    if (showQr) {
-        IrisDialog(
-            onDismiss = { showQr = false },
-            title = I18n.s(R.string.v316_qq),
-            confirmText = I18n.s(R.string.v316_qq_copy),
-            onConfirm = { clipboard.setText(androidx.compose.ui.text.AnnotatedString(AboutLinks.QQ_GROUP)); showQr = false },
-            dismissText = I18n.s(R.string.ui_b15d91),
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                androidx.compose.foundation.Image(
-                    painter = androidx.compose.ui.res.painterResource(R.drawable.qq_group_qr),
-                    contentDescription = I18n.s(R.string.v316_qq),
-                    modifier = Modifier.fillMaxWidth().aspectRatio(0.8f).clip(IrisRadius.smallShape),
-                )
-                Spacer(Modifier.height(IrisDimens.space8))
-                Text(I18n.s(R.string.v316_qq_hint, AboutLinks.QQ_GROUP), style = IrisType.secondary, color = Iris.colors.textSecondary)
-            }
-        }
+        Divider()
+        SettingsRow(I18n.s(R.string.v316_upstream), subtitle = I18n.s(R.string.v316_upstream_sub), onClick = { open(AboutLinks.UPSTREAM) }, trailing = { Chevron() })
     }
 }
 
@@ -871,8 +851,8 @@ private fun AboutHeroCard() {
         )))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.height(36.dp).graphicsLayer { rotationY = spin.value; cameraDistance = 24f * density }, contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.iridis_wordmark_ink), "RTA", tint = c.text, modifier = Modifier.height(36.dp).width(207.dp))
-                androidx.compose.foundation.Image(painterResource(R.drawable.iridis_wordmark_accent), null, modifier = Modifier.height(36.dp).width(207.dp))
+                Icon(painterResource(R.drawable.rta_wordmark_ink), "RTA", tint = c.text, modifier = Modifier.height(36.dp).width(207.dp))
+                androidx.compose.foundation.Image(painterResource(R.drawable.rta_wordmark_accent), null, modifier = Modifier.height(36.dp).width(207.dp))
             }
             Spacer(Modifier.height(IrisDimens.space12))
             if (egg) Text(I18n.s(R.string.v30_egg_about), style = IrisType.secondary, color = c.textSecondary)
@@ -971,8 +951,8 @@ object AboutFlow {
     class Blob(val light: Color, val dark: Color, val cx: Float, val cy: Float, val ax: Float, val ay: Float, val kx: Int, val ky: Int, val phase: Float, val radius: Float)
 
     val BLOBS = listOf(
-        Blob(Color(0xFF7C83FF), Color(0xFF5660F0), 0.30f, 0.32f, 0.22f, 0.18f, 3, 2, 0.0f, 0.62f),
-        Blob(Color(0xFF5FD6EA), Color(0xFF18B4D2), 0.72f, 0.40f, 0.20f, 0.24f, 2, 3, 1.7f, 0.58f),
+        Blob(Color(0xFF7D8CFF), Color(0xFF3F4BD8), 0.30f, 0.32f, 0.22f, 0.18f, 3, 2, 0.0f, 0.62f),
+        Blob(Color(0xFF6FA8FF), Color(0xFF1E5BC6), 0.72f, 0.40f, 0.20f, 0.24f, 2, 3, 1.7f, 0.58f),
         Blob(Color(0xFFD69CFF), Color(0xFF9B5CF0), 0.55f, 0.78f, 0.26f, 0.16f, 4, 3, 3.1f, 0.55f),
         Blob(Color(0xFFFFB3A6), Color(0xFFE0708A), 0.22f, 0.80f, 0.18f, 0.20f, 3, 5, 4.4f, 0.48f),
     )

@@ -2490,14 +2490,12 @@
     <string name="v316_author">作者</string>
     <string name="v316_github">GitHub 源码</string>
     <string name="v316_github_sub">看源码、下载新版、提 Issue</string>
-    <string name="v316_qq">QQ 群</string>
-    <string name="v316_qq_sub">WWRJ的小窝 · %1$s · 点按显示二维码</string>
-    <string name="v316_qq_copy">复制群号</string>
-    <string name="v316_qq_hint">用 QQ 扫一扫，或搜索群号 %1$s 加入。</string>
     <string name="v316_contribute">参与开发</string>
     <string name="v316_contribute_sub">欢迎提 Issue 和 Pull Request，先看贡献指南</string>
+    <string name="v316_upstream">灵感来源</string>
+    <string name="v316_upstream_sub">受 IRIDIS 启发，基于其开源代码（Apache-2.0）开发</string>
     <string name="v316_official">官方下载渠道</string>
-    <string name="v316_official_sub">RTA 官方版只在 GitHub Releases 和 QQ 群免费发布。在其他平台花钱买到的不是官方渠道，请申请退款。</string>
+    <string name="v316_official_sub">RTA 只在 GitHub Releases 免费发布。在其他平台花钱买到的不是官方渠道，请申请退款。</string>
     <string name="v316_tour_layout_t">主页布局</string>
     <string name="v316_tour_layout_b">顶栏和输入框的按钮可以拖动换位置。</string>
     <string name="b316_n1">关于 RTA 新增「作者与社区」：作者、GitHub 源码、QQ 群（点按显示二维码，可复制群号）、参与开发，以及官方下载渠道说明。</string>

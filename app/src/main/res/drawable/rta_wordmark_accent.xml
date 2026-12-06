@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RTA wordmark, the A in the brand gradient (drawn over rta_wordmark_ink). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="71.95dp" android:height="24dp" android:viewportWidth="4466.6" android:viewportHeight="1490">
+    <group android:translateX="-135">
+        <path android:pathData="M3170.6 1490H3507.6L3618.6 1144H4147.6L4262.6 1490H4601.6L4079.6 0H3679.6ZM3694.6 905 3737.6 771C3782.6 621 3826.6 444 3876.6 239C3928.6 442 3975.6 618 4023.6 771L4068.6 905Z"><aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="135" android:startY="0" android:endX="4601.6" android:endY="0" android:startColor="#FF3A6BE0" android:endColor="#FF8A4FE8" /></aapt:attr></path>
+    </group>
+</vector>

@@ -95,11 +95,11 @@ class V341Test {
     @Test fun splashAnimation() {
         for (d in listOf("values", "values-night")) {
             val t = src("res/$d/themes.xml")
-            assertTrue(t.contains("@drawable/iridis_splash_anim"))
+            assertTrue(t.contains("@drawable/rta_splash_anim"))
             val ms = Regex("windowSplashScreenAnimationDuration\">(\\d+)<").find(t)!!.groupValues[1].toInt()
             assertTrue(ms in 1..1000)
         }
-        val avd = src("res/drawable/iridis_splash_anim.xml")
+        val avd = src("res/drawable/rta_splash_anim.xml")
         assertTrue(avd.contains("<animated-vector"))
         Regex("android:duration=\"(\\d+)\"").findAll(avd).forEach { assertTrue(it.groupValues[1].toInt() <= 1000) }
     }

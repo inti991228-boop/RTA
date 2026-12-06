@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RTA wordmark, R and T (Inter Bold outlines, SIL OFL); tinted with the theme ink. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="71.95dp" android:height="24dp" android:viewportWidth="4466.6" android:viewportHeight="1490">
+    <group android:translateX="-135">
+        <path android:fillColor="#FF000000" android:pathData="M135 1490H440V958H680L964 1490H1302L985 909C1155 836 1249 689 1249 485C1249 192 1055 0 716 0H135ZM440 711V252H659C846 252 934 335 934 485C934 634 846 711 660 711Z" />
+        <path android:fillColor="#FF000000" android:pathData="M1624.8 253H2080.8V1490H2386.8V253H2841.8V0H1624.8Z" />
+    </group>
+</vector>
