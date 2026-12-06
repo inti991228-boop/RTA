@@ -2591,4 +2591,26 @@
     <string name="b330_n5">Tap the voice button once for the chat-bar voice mode, double-tap for full screen; vision models now download their projector by default, and already-downloaded models can fetch it later.</string>
     <string name="b330_n6">Changing sampling settings like temperature no longer asks you to reload; importing an old Genie model package now explains why it can\'t be used; no more white mask at the top of Settings; the About card is a bit shorter.</string>
     <string name="b330_n7">The launch screen icon now plays a short animation (under a second) when the app opens.</string>
+    <!-- RTA 工具箱 · 文字扫描 -->
+    <string name="rta_scan">Scan text</string>
+    <string name="rta_scan_sub">Photo or PDF to Markdown</string>
+    <string name="rta_scan_hint">Turns a photo or PDF page into text with the vision model loaded now (PaddleOCR-VL, or any model with an mmproj).</string>
+    <string name="rta_scan_photo">Photo</string>
+    <string name="rta_scan_pdf">PDF</string>
+    <string name="rta_scan_page">Page %1$d of %2$d</string>
+    <string name="rta_scan_ready">Selected: %1$s</string>
+    <string name="rta_scan_mode">Output</string>
+    <string name="rta_scan_mode_md">Markdown</string>
+    <string name="rta_scan_mode_text">Plain text</string>
+    <string name="rta_scan_mode_table">Tables</string>
+    <string name="rta_scan_mode_formula">Formulas</string>
+    <string name="rta_scan_start">Scan</string>
+    <string name="rta_scan_stop">Stop</string>
+    <string name="rta_scan_result">Result</string>
+    <string name="rta_scan_copy">Copy</string>
+    <string name="rta_scan_share">Share</string>
+    <string name="rta_scan_need_model">Load a vision model first.</string>
+    <string name="rta_scan_need_vision">The loaded model can\'t see images: load a model with an mmproj (for example PaddleOCR-VL).</string>
+    <string name="rta_scan_empty">No text found.</string>
+    <string name="rta_scan_err_open">Couldn\'t open this file.</string>
 </resources>

@@ -2591,4 +2591,26 @@
     <string name="b330_n5">Un toque en el botón de voz abre el modo de barra de conversación, dos toques rápidos abren pantalla completa; los modelos con visión descargan su proyector por defecto y los ya descargados pueden añadirlo después.</string>
     <string name="b330_n6">Cambiar parámetros de muestreo como la temperatura ya no pide recargar; al importar un paquete Genie antiguo se explica el motivo; sin máscara blanca arriba en Ajustes; la tarjeta de Acerca de es algo más baja.</string>
     <string name="b330_n7">Al abrir la app, el icono de la pantalla de inicio muestra una animación breve (menos de un segundo).</string>
+    <!-- RTA 工具箱 · 文字扫描 -->
+    <string name="rta_scan">Escanear texto</string>
+    <string name="rta_scan_sub">Foto o PDF a Markdown</string>
+    <string name="rta_scan_hint">Convierte una foto o una página de PDF en texto con el modelo de visión cargado (PaddleOCR-VL o cualquier modelo con mmproj).</string>
+    <string name="rta_scan_photo">Foto</string>
+    <string name="rta_scan_pdf">PDF</string>
+    <string name="rta_scan_page">Página %1$d de %2$d</string>
+    <string name="rta_scan_ready">Seleccionado: %1$s</string>
+    <string name="rta_scan_mode">Salida</string>
+    <string name="rta_scan_mode_md">Markdown</string>
+    <string name="rta_scan_mode_text">Texto</string>
+    <string name="rta_scan_mode_table">Tablas</string>
+    <string name="rta_scan_mode_formula">Fórmulas</string>
+    <string name="rta_scan_start">Escanear</string>
+    <string name="rta_scan_stop">Detener</string>
+    <string name="rta_scan_result">Resultado</string>
+    <string name="rta_scan_copy">Copiar</string>
+    <string name="rta_scan_share">Compartir</string>
+    <string name="rta_scan_need_model">Carga primero un modelo de visión.</string>
+    <string name="rta_scan_need_vision">El modelo cargado no puede ver imágenes: carga uno con mmproj (por ejemplo PaddleOCR-VL).</string>
+    <string name="rta_scan_empty">No se encontró texto.</string>
+    <string name="rta_scan_err_open">No se pudo abrir el archivo.</string>
 </resources>

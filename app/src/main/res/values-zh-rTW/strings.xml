@@ -2591,4 +2591,26 @@
     <string name="b330_n5">語音按鈕單擊進入對話條式語音聊天，快速點兩下進入全螢幕；下載帶視覺的模型時預設一起下載視覺投影，已下載的模型也能補下。</string>
     <string name="b330_n6">改溫度等取樣參數不再提示重新載入；匯入舊版 Genie 模型包時會說明原因；設定頁頂部不再有白色遮罩；關於頁頂部卡片更矮一些。</string>
     <string name="b330_n7">開啟應用時，開屏圖示會有一段不到 1 秒的小動畫。</string>
+    <!-- RTA 工具箱 · 文字扫描 -->
+    <string name="rta_scan">文字掃描</string>
+    <string name="rta_scan_sub">照片或 PDF 轉 Markdown</string>
+    <string name="rta_scan_hint">用目前載入的識圖模型（如 PaddleOCR-VL，或任何帶 mmproj 的模型）把照片或 PDF 頁面轉成文字。</string>
+    <string name="rta_scan_photo">選照片</string>
+    <string name="rta_scan_pdf">選 PDF</string>
+    <string name="rta_scan_page">第 %1$d / %2$d 頁</string>
+    <string name="rta_scan_ready">已選：%1$s</string>
+    <string name="rta_scan_mode">輸出</string>
+    <string name="rta_scan_mode_md">Markdown</string>
+    <string name="rta_scan_mode_text">純文字</string>
+    <string name="rta_scan_mode_table">表格</string>
+    <string name="rta_scan_mode_formula">公式</string>
+    <string name="rta_scan_start">開始辨識</string>
+    <string name="rta_scan_stop">停止</string>
+    <string name="rta_scan_result">辨識結果</string>
+    <string name="rta_scan_copy">複製</string>
+    <string name="rta_scan_share">分享</string>
+    <string name="rta_scan_need_model">請先載入一個識圖模型。</string>
+    <string name="rta_scan_need_vision">目前的模型不能看圖：請載入帶 mmproj 的識圖模型（例如 PaddleOCR-VL）。</string>
+    <string name="rta_scan_empty">沒有辨識到文字。</string>
+    <string name="rta_scan_err_open">無法開啟這個檔案。</string>
 </resources>

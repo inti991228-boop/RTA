@@ -2591,4 +2591,26 @@
     <string name="b330_n5">वॉइस बटन एक बार टैप करें तो बातचीत-पट्टी वाला वॉइस चैट, जल्दी दो बार टैप करें तो फ़ुल स्क्रीन; विज़न मॉडल डाउनलोड करते समय प्रोजेक्टर भी अपने-आप डाउनलोड होता है, और पहले से डाउनलोड मॉडल में बाद में जोड़ा जा सकता है।</string>
     <string name="b330_n6">तापमान जैसी सैंपलिंग सेटिंग बदलने पर अब दोबारा लोड करने को नहीं कहा जाता; पुराना Genie मॉडल पैकेज इम्पोर्ट करने पर कारण बताया जाता है; सेटिंग्स के ऊपर सफ़ेद परत हटाई गई; «परिचय» का ऊपरी कार्ड थोड़ा छोटा हुआ।</string>
     <string name="b330_n7">ऐप खोलते समय स्प्लैश आइकन एक सेकंड से कम का छोटा एनिमेशन दिखाता है।</string>
+    <!-- RTA 工具箱 · 文字扫描 -->
+    <string name="rta_scan">टेक्स्ट स्कैन</string>
+    <string name="rta_scan_sub">फ़ोटो या PDF से Markdown</string>
+    <string name="rta_scan_hint">लोड किए गए विज़न मॉडल (PaddleOCR-VL या mmproj वाला कोई मॉडल) से फ़ोटो या PDF पेज को टेक्स्ट में बदलें।</string>
+    <string name="rta_scan_photo">फ़ोटो</string>
+    <string name="rta_scan_pdf">PDF</string>
+    <string name="rta_scan_page">पेज %1$d / %2$d</string>
+    <string name="rta_scan_ready">चुना गया: %1$s</string>
+    <string name="rta_scan_mode">आउटपुट</string>
+    <string name="rta_scan_mode_md">Markdown</string>
+    <string name="rta_scan_mode_text">सादा टेक्स्ट</string>
+    <string name="rta_scan_mode_table">टेबल</string>
+    <string name="rta_scan_mode_formula">सूत्र</string>
+    <string name="rta_scan_start">स्कैन करें</string>
+    <string name="rta_scan_stop">रोकें</string>
+    <string name="rta_scan_result">परिणाम</string>
+    <string name="rta_scan_copy">कॉपी</string>
+    <string name="rta_scan_share">शेयर</string>
+    <string name="rta_scan_need_model">पहले एक विज़न मॉडल लोड करें।</string>
+    <string name="rta_scan_need_vision">लोड किया गया मॉडल चित्र नहीं देख सकता: mmproj वाला मॉडल लोड करें (जैसे PaddleOCR-VL)।</string>
+    <string name="rta_scan_empty">कोई टेक्स्ट नहीं मिला।</string>
+    <string name="rta_scan_err_open">यह फ़ाइल नहीं खुल सकी।</string>
 </resources>

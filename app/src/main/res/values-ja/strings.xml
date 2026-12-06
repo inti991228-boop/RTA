@@ -2591,4 +2591,26 @@
     <string name="b330_n5">音声ボタンを 1 回タップで会話バー式の音声チャット、素早く 2 回で全画面。視覚対応モデルはダウンロード時に視覚プロジェクターも既定で取得し、ダウンロード済みのモデルにも後から追加できます。</string>
     <string name="b330_n6">温度などのサンプリング設定を変えても再読み込みを求めなくなりました。旧形式の Genie モデルパッケージを取り込むと理由を表示。設定上部の白い覆いを削除。「情報」上部のカードを少し低くしました。</string>
     <string name="b330_n7">アプリ起動時、スプラッシュのアイコンが 1 秒未満の短いアニメーションを再生します。</string>
+    <!-- RTA 工具箱 · 文字扫描 -->
+    <string name="rta_scan">文字スキャン</string>
+    <string name="rta_scan_sub">写真や PDF を Markdown に</string>
+    <string name="rta_scan_hint">読み込み中の画像対応モデル（PaddleOCR-VL や mmproj 付きのモデル）で写真や PDF のページを文字にします。</string>
+    <string name="rta_scan_photo">写真</string>
+    <string name="rta_scan_pdf">PDF</string>
+    <string name="rta_scan_page">%1$d / %2$d ページ</string>
+    <string name="rta_scan_ready">選択中：%1$s</string>
+    <string name="rta_scan_mode">出力</string>
+    <string name="rta_scan_mode_md">Markdown</string>
+    <string name="rta_scan_mode_text">テキスト</string>
+    <string name="rta_scan_mode_table">表</string>
+    <string name="rta_scan_mode_formula">数式</string>
+    <string name="rta_scan_start">認識</string>
+    <string name="rta_scan_stop">停止</string>
+    <string name="rta_scan_result">結果</string>
+    <string name="rta_scan_copy">コピー</string>
+    <string name="rta_scan_share">共有</string>
+    <string name="rta_scan_need_model">先に画像対応モデルを読み込んでください。</string>
+    <string name="rta_scan_need_vision">このモデルは画像を読めません。mmproj 付きのモデル（例：PaddleOCR-VL）を読み込んでください。</string>
+    <string name="rta_scan_empty">文字が見つかりませんでした。</string>
+    <string name="rta_scan_err_open">このファイルを開けません。</string>
 </resources>

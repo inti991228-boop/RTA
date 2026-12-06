@@ -2591,4 +2591,26 @@
     <string name="b330_n5">Sprachtaste einmal tippen für den Gesprächsleisten-Modus, zweimal schnell für Vollbild; Bildmodelle laden den Projektor standardmäßig mit, bereits geladene Modelle können ihn nachladen.</string>
     <string name="b330_n6">Änderungen an Sampling-Werten wie der Temperatur verlangen kein Neuladen mehr; beim Import alter Genie-Modellpakete wird der Grund erklärt; keine weiße Maske mehr oben in den Einstellungen; die Karte unter „Über“ ist etwas niedriger.</string>
     <string name="b330_n7">Beim Start spielt das Symbol auf dem Startbildschirm eine kurze Animation (unter einer Sekunde).</string>
+    <!-- RTA 工具箱 · 文字扫描 -->
+    <string name="rta_scan">Text scannen</string>
+    <string name="rta_scan_sub">Foto oder PDF zu Markdown</string>
+    <string name="rta_scan_hint">Wandelt ein Foto oder eine PDF-Seite mit dem geladenen Bildmodell (PaddleOCR-VL oder ein Modell mit mmproj) in Text um.</string>
+    <string name="rta_scan_photo">Foto</string>
+    <string name="rta_scan_pdf">PDF</string>
+    <string name="rta_scan_page">Seite %1$d von %2$d</string>
+    <string name="rta_scan_ready">Ausgewählt: %1$s</string>
+    <string name="rta_scan_mode">Ausgabe</string>
+    <string name="rta_scan_mode_md">Markdown</string>
+    <string name="rta_scan_mode_text">Nur Text</string>
+    <string name="rta_scan_mode_table">Tabellen</string>
+    <string name="rta_scan_mode_formula">Formeln</string>
+    <string name="rta_scan_start">Scannen</string>
+    <string name="rta_scan_stop">Stopp</string>
+    <string name="rta_scan_result">Ergebnis</string>
+    <string name="rta_scan_copy">Kopieren</string>
+    <string name="rta_scan_share">Teilen</string>
+    <string name="rta_scan_need_model">Bitte zuerst ein Bildmodell laden.</string>
+    <string name="rta_scan_need_vision">Das geladene Modell kann keine Bilder lesen: Lade ein Modell mit mmproj (z. B. PaddleOCR-VL).</string>
+    <string name="rta_scan_empty">Kein Text gefunden.</string>
+    <string name="rta_scan_err_open">Datei kann nicht geöffnet werden.</string>
 </resources>
