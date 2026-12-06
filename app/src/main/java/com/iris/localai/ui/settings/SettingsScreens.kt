@@ -775,7 +775,7 @@ fun AboutPage(onBack: () -> Unit, onDeveloper: () -> Unit = {}, onOpenLicenses: 
 /** 3.1.6：作者、源码、QQ 群、参与开发与官方下载渠道（链接集中在 [AboutLinks]，单测覆盖）。 */
 object AboutLinks {
     const val AUTHOR = "RJ · GitHub @WWRJ3321"
-    const val REPO = "https://github.com/WWRJ3321/RTA"
+    const val REPO = "https://github.com/WWRJ3321/IRIDIS"
     const val RELEASES = "$REPO/releases"
     const val CONTRIBUTING = "$REPO/blob/main/CONTRIBUTING.md"
     const val QQ_GROUP = "1106294553"

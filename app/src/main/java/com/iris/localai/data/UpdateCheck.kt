@@ -15,8 +15,8 @@ import java.net.URL
  * 解析与比较是纯函数（V330Test）；[fetch] 只做一次短超时的 HTTPS 请求，不带任何用户数据。
  */
 object UpdateCheck {
-    const val API = "https://api.github.com/repos/WWRJ3321/RTA/releases/latest"
-    const val RELEASES = "https://github.com/WWRJ3321/RTA/releases"
+    const val API = "https://api.github.com/repos/inti991228-boop/RTA/releases/latest"
+    const val RELEASES = "https://github.com/inti991228-boop/RTA/releases"
     const val TIMEOUT_MS = 8_000
     /** 自动检查最多每 24 小时一次。 */
     const val AUTO_INTERVAL_MS = 24L * 60 * 60 * 1000

@@ -38,7 +38,7 @@ class V210KnowledgeTest {
     // ---------------------------------------------------------------- tokenizer
 
     @Test fun tokenizerCjkBigramsAndLatinWords() {
-        assertEquals(listOf("iridis", "本地", "地知", "知识", "识库", "v2"), KbTokenizer.tokens("RTA 本地知识库v2"))
+        assertEquals(listOf("iridis", "本地", "地知", "知识", "识库", "v2"), KbTokenizer.tokens("IRIDIS 本地知识库v2"))
         assertEquals(listOf("hello", "world", "42"), KbTokenizer.tokens("Hello, WORLD! 42"))
         // a lone CJK character between punctuation stays a unigram
         assertEquals(listOf("猫", "很", "可爱"), KbTokenizer.tokens("猫，很「可爱」"))
