@@ -90,21 +90,21 @@ fun ToolboxPage(chat: ChatViewModel, onBack: () -> Unit, onOpenImageGen: () -> U
     androidx.activity.compose.BackHandler(open != null) { open = null }
     val floating by FloatingService.running.collectAsStateWithLifecycle()
     when (open) {
-        "tts" -> SubpageScaffold(I18n.s(R.string.v30_tb_tts), { open = null }) { ScrollBody { TtsSection(chat) } }
-        "stt" -> SubpageScaffold(I18n.s(R.string.v30_tb_stt), { open = null }) { ScrollBody { SttSection(chat) } }
+        "voice" -> SubpageScaffold(I18n.s(R.string.rta_voice), { open = null }) { ScrollBody { VoiceSection(chat) } }
         "find" -> SubpageScaffold(I18n.s(R.string.v30_tb_find), { open = null }) { ScrollBody { FindSection() } }
         "scan" -> SubpageScaffold(I18n.s(R.string.rta_scan), { open = null }) { ScrollBody { ScanSection(chat) } }
         "decide" -> SubpageScaffold(I18n.s(R.string.rta_dec), { open = null }) { ScrollBody { DecisionSection(chat) } }
+        "music" -> SubpageScaffold(I18n.s(R.string.rta_music), { open = null }) { ScrollBody { MusicSection(chat) } }
         "float" -> SubpageScaffold(I18n.s(R.string.v30_floating), { open = null }) { ScrollBody { FloatSection(chat, floating) } }
         else -> {
             val tools = listOf(
                 Tool("image", IrisIcons.Image, I18n.s(R.string.v30_w_image), I18n.s(R.string.v30_tb_image_sub)),
                 Tool("float", IrisIcons.Layers, I18n.s(R.string.v30_floating), if (floating) I18n.s(R.string.v30_tb_on) else I18n.s(R.string.v30_tb_float_sub2)),
-                Tool("tts", IrisIcons.Sound, I18n.s(R.string.v30_tb_tts), I18n.s(R.string.v30_tb_tts_sub)),
-                Tool("stt", IrisIcons.Chat, I18n.s(R.string.v30_tb_stt), I18n.s(R.string.v30_tb_stt_sub)),
+                Tool("voice", IrisIcons.Voice, I18n.s(R.string.rta_voice), I18n.s(R.string.rta_voice_sub)),
                 Tool("find", IrisIcons.Search, I18n.s(R.string.v30_tb_find), I18n.s(R.string.v30_tb_find_sub)),
                 Tool("scan", IrisIcons.File, I18n.s(R.string.rta_scan), I18n.s(R.string.rta_scan_sub)),
                 Tool("decide", IrisIcons.Check, I18n.s(R.string.rta_dec), I18n.s(R.string.rta_dec_sub)),
+                Tool("music", IrisIcons.Sound, I18n.s(R.string.rta_music), I18n.s(R.string.rta_music_sub)),
             )
             fun tap(id: String) = when (id) {
                 "image" -> onOpenImageGen()
@@ -124,6 +124,32 @@ fun ToolboxPage(chat: ChatViewModel, onBack: () -> Unit, onOpenImageGen: () -> U
             }
         }
     }
+}
+
+/** RTA：「語音」一張卡片，裡面用分頁切換 文字轉語音 / 語音轉文字（之後的聲音複製也放這裡）。 */
+@Composable
+private fun VoiceSection(chat: ChatViewModel) {
+    val c = com.iris.localai.ui.theme.Iris.colors
+    var tab by rememberSaveable { mutableStateOf("tts") }
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = IrisDimens.groupGutter, vertical = IrisDimens.space8),
+        horizontalArrangement = Arrangement.spacedBy(IrisDimens.space8),
+    ) {
+        listOf("tts" to I18n.s(R.string.v30_tb_tts), "stt" to I18n.s(R.string.v30_tb_stt)).forEach { (id, label) ->
+            val on = id == tab
+            androidx.compose.foundation.layout.Box(
+                Modifier.weight(1f)
+                    .clip(com.iris.localai.ui.theme.IrisRadius.pillShape)
+                    .background(if (on) c.accentContainer else c.surfaceVariant)
+                    .clickable { tab = id }
+                    .padding(vertical = IrisDimens.space8),
+                contentAlignment = androidx.compose.ui.Alignment.Center,
+            ) {
+                androidx.compose.material3.Text(label, style = com.iris.localai.ui.theme.IrisType.body, color = if (on) c.onAccentContainer else c.textSecondary)
+            }
+        }
+    }
+    if (tab == "tts") TtsSection(chat) else SttSection(chat)
 }
 
 /** Beta3：悬浮窗设置页（工具箱里点进来，不再一点就开）。 */

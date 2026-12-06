@@ -214,5 +214,11 @@
     "license": "BSD-3-Clause",
     "file": "bsd-3-real-esrgan.txt",
     "url": "https://github.com/xinntao/Real-ESRGAN"
+  },
+  {
+    "name": "audio.cpp (music engine; bundles ggml, cJSON, sentencepiece, utf8proc, libyaml, lz4)",
+    "license": "Apache-2.0 (bundled: MIT / Apache-2.0 / BSD-2-Clause)",
+    "file": "apache-2.0.txt",
+    "url": "https://github.com/0xShug0/audio.cpp/tree/317f95080847ad8825013c9d2d67c5ae72290b90"
   }
 ]

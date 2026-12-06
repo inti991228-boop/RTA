@@ -14,6 +14,7 @@
 | LiteRT-LM (Google) | 0.18.0 (Maven) | Apache-2.0 | 附许可证与 NOTICE |
 | edge0-infer (Edge0) + 其自带 ggml 0.24.0、nlohmann/json | 0.2.0（2.6.5，libiris_edge0.so） | Apache-2.0 / MIT / MIT | JNI 改编自其 Android 示例 |
 | sherpa-onnx (k2-fsa) | 1.13.8 AAR | Apache-2.0 | 附许可证 |
+| audio.cpp (0xShug0，RTA 音乐引擎 libiris_audio.so；只编入 stable_audio、ace_step) + 其自带 ggml、cJSON、sentencepiece、utf8proc、libyaml、lz4 | 317f950 (2026-12-06) | Apache-2.0（自带库：MIT / Apache-2.0 / BSD-2-Clause） | 附许可证；音乐模型由用户自行下载，各自遵循其许可证（Stability AI Community License、ACE-Step Apache-2.0） |
 | ONNX Runtime（静态链接于 sherpa-onnx） | — | MIT | 保留声明 |
 | Khronos OpenCL 头文件 | app/src/main/cpp/opencl | Apache-2.0 | 保留 CL/LICENSE |
 | AndroidX / Jetpack Compose / Material Icons | BOM 2024.12.01 | Apache-2.0 | 附许可证 |
