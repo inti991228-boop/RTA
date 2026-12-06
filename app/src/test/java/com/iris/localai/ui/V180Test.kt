@@ -67,19 +67,20 @@ class V180Test {
 
     // ---------------------------------------------------------------- palettes (黑白都要)
 
-    @Test fun darkIsPureBlackWithGreyCardsAndLightIsHyperOsGrey() {
-        assertEquals(Color(0xFF000000), IrisDarkColors.background)
-        assertEquals(Color(0xFF000000), IrisDarkColors.chatBackground)
-        assertEquals(Color(0xFF1C1C1E), IrisDarkColors.surfaceElevated)
-        assertEquals(Color(0xFFF7F7F7), IrisLightColors.background)
+    // RTA: near-black / near-white pages with a faint indigo cast from the logo.
+    @Test fun darkIsNearBlackWithIndigoGreyCardsAndLightIsIndigoGrey() {
+        assertEquals(Color(0xFF05050C), IrisDarkColors.background)
+        assertEquals(Color(0xFF05050C), IrisDarkColors.chatBackground)
+        assertEquals(Color(0xFF1A1A26), IrisDarkColors.surfaceElevated)
+        assertEquals(Color(0xFFF5F5FA), IrisLightColors.background)
         assertEquals(Color(0xFFFFFFFF), IrisLightColors.surfaceElevated)
         assertEquals(Color(0xFFFFFFFF), IrisLightColors.chatBackground)
         assertTrue(IrisDarkColors.isDark); assertFalse(IrisLightColors.isDark)
     }
 
-    @Test fun accentIsHyperOsBlueInBothModes() {
+    @Test fun accentIsRtaIndigoInBothModes() {
         for (c in listOf(IrisLightColors.accent, IrisDarkColors.accent)) {
-            assertTrue("blue dominates", c.blue > 0.9f && c.red < 0.25f && c.green > 0.45f && c.green < 0.6f)
+            assertTrue("indigo: blue dominates, red above green", c.blue > 0.8f && c.red > c.green && c.green < 0.5f)
         }
         assertEquals(Color.White, IrisLightColors.onAccent)
         assertEquals(Color.White, IrisDarkColors.onAccent)

@@ -80,31 +80,31 @@ data class IrisColors(
 /** Quiet glyph tone; falls back to tertiary text outside [IrisTheme]. */
 val IrisColors.glyph: Color get() = if (quietGlyph != Color.Unspecified) quietGlyph else textTertiary
 
-/** HyperOS blue (dark and light use the same hue; light is a touch deeper for contrast on white). */
-internal val HyperBlueLight = Color(0xFF0D84FF)
-internal val HyperBlueDark = Color(0xFF3482FF)
+/** RTA indigo, taken from the logo's blue-to-purple gradient (light is deeper for contrast on white). */
+internal val RtaIndigoLight = Color(0xFF4A47D6)
+internal val RtaIndigoDark = Color(0xFF736CF2)
 
 internal val IrisLightColors = IrisColors(
     isDark = false,
-    background = Color(0xFFF7F7F7),
+    background = Color(0xFFF5F5FA),
     chatBackground = Color(0xFFFFFFFF),
     surface = Color(0xFFFFFFFF),
-    surfaceVariant = Color(0xFFF0F0F2),
+    surfaceVariant = Color(0xFFEEEEF6),
     surfaceElevated = Color(0xFFFFFFFF),
     text = Color(0xFF000000),
     textSecondary = Color(0xFF5E5E66),
     textTertiary = Color(0xFF8C8C93),
     outline = Color(0x14000000),
-    accent = HyperBlueLight,
+    accent = RtaIndigoLight,
     onAccent = Color(0xFFFFFFFF),
-    accentContainer = Color(0xFFE5F0FF),
-    onAccentContainer = Color(0xFF0B6FD9),
+    accentContainer = Color(0xFFE8E8FB),
+    onAccentContainer = Color(0xFF2E2C9E),
     danger = Color(0xFFF23B3B),
     success = Color(0xFF34C759),
     warning = Color(0xFFFF9500),
-    codeBackground = Color(0xFFF4F4F6),
+    codeBackground = Color(0xFFF2F2F8),
     segmentThumb = Color(0xFFFFFFFF),
-    switchOffTrack = Color(0xFFE3E3E6),
+    switchOffTrack = Color(0xFFE2E2EC),
     switchOffThumb = Color(0xFFFFFFFF),
     glassTint = Color(0x99FFFFFF),
     glassTintOpaque = Color(0xF0FFFFFF),
@@ -114,28 +114,28 @@ internal val IrisLightColors = IrisColors(
 
 internal val IrisDarkColors = IrisColors(
     isDark = true,
-    background = Color(0xFF000000),
-    chatBackground = Color(0xFF000000),
-    surface = Color(0xFF1C1C1E),
-    surfaceVariant = Color(0xFF2C2C2E),
-    surfaceElevated = Color(0xFF1C1C1E),
+    background = Color(0xFF05050C),
+    chatBackground = Color(0xFF05050C),
+    surface = Color(0xFF1A1A26),
+    surfaceVariant = Color(0xFF262636),
+    surfaceElevated = Color(0xFF1A1A26),
     text = Color(0xFFFFFFFF),
     textSecondary = Color(0xFFADADB2),
     textTertiary = Color(0xFF8A8A8F),
     outline = Color(0x1FFFFFFF),
-    accent = HyperBlueDark,
+    accent = RtaIndigoDark,
     onAccent = Color(0xFFFFFFFF),
-    accentContainer = Color(0xFF13294D),
-    onAccentContainer = Color(0xFF7DB3FF),
+    accentContainer = Color(0xFF1F1D4D),
+    onAccentContainer = Color(0xFFB9BBFF),
     danger = Color(0xFFFF5C5C),
     success = Color(0xFF30D158),
     warning = Color(0xFFFF9F0A),
-    codeBackground = Color(0xFF1C1C1E),
-    segmentThumb = Color(0xFF3A3A3C),
-    switchOffTrack = Color(0xFF39393D),
+    codeBackground = Color(0xFF1A1A26),
+    segmentThumb = Color(0xFF36364A),
+    switchOffTrack = Color(0xFF383848),
     switchOffThumb = Color(0xFF75757A),
     glassTint = Color(0x8C141416),
-    glassTintOpaque = Color(0xEB1C1C1E),
+    glassTintOpaque = Color(0xEB1A1A26),
     glassRim = Color(0x40FFFFFF),
     scrim = Color(0x99000000),
 )
@@ -162,29 +162,29 @@ val LocalIrisStyle = staticCompositionLocalOf { IrisStyle.CLASSIC }
  * (pure ARGB longs, unit-tested).
  */
 object SoftNeutral {
-    // light: iOS-settings grey page, white cards
-    const val LIGHT_PAGE = 0xFFF5F5F7
+    // RTA: greys with a faint indigo cast (from the logo); white cards
+    const val LIGHT_PAGE = 0xFFF4F4F9
     const val LIGHT_CHAT = 0xFFFFFFFF
     const val LIGHT_CARD = 0xFFFFFFFF
-    const val LIGHT_VARIANT = 0xFFEDEDF0
-    const val LIGHT_CODE = 0xFFF2F2F4
+    const val LIGHT_VARIANT = 0xFFECECF4
+    const val LIGHT_CODE = 0xFFF1F1F7
     const val LIGHT_THUMB = 0xFFFFFFFF
-    const val LIGHT_TEXT = 0xFF111214
+    const val LIGHT_TEXT = 0xFF111218
     const val LIGHT_TEXT2 = 0xFF6E6E73
     const val LIGHT_TEXT3 = 0xFF8E8E93
     const val LIGHT_OUTLINE = 0x14000000
-    const val LIGHT_SWITCH_OFF = 0xFFE5E5EA
+    const val LIGHT_SWITCH_OFF = 0xFFE3E3EC
     // dark: neutral deep grey page, one step lighter cards
-    const val DARK_PAGE = 0xFF111214
-    const val DARK_CARD = 0xFF1C1D20
-    const val DARK_VARIANT = 0xFF26272B
-    const val DARK_CODE = 0xFF17181B
-    const val DARK_THUMB = 0xFF34353A
+    const val DARK_PAGE = 0xFF0E0E16
+    const val DARK_CARD = 0xFF1B1B26
+    const val DARK_VARIANT = 0xFF252532
+    const val DARK_CODE = 0xFF15151F
+    const val DARK_THUMB = 0xFF34344A
     const val DARK_TEXT = 0xFFF2F2F3
     const val DARK_TEXT2 = 0xFFA1A1A6
     const val DARK_TEXT3 = 0xFF7C7C82
     const val DARK_OUTLINE = 0x1AFFFFFF
-    const val DARK_SWITCH_OFF = 0xFF3A3A3E
+    const val DARK_SWITCH_OFF = 0xFF393946
     const val DARK_SWITCH_OFF_THUMB = 0xFF7A7A80
 
     /** True when [argb] has no hue cast (r == g == b ± 3): the neutral rule. */

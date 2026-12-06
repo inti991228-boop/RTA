@@ -951,8 +951,8 @@ object AboutFlow {
     class Blob(val light: Color, val dark: Color, val cx: Float, val cy: Float, val ax: Float, val ay: Float, val kx: Int, val ky: Int, val phase: Float, val radius: Float)
 
     val BLOBS = listOf(
-        Blob(Color(0xFF7C83FF), Color(0xFF5660F0), 0.30f, 0.32f, 0.22f, 0.18f, 3, 2, 0.0f, 0.62f),
-        Blob(Color(0xFF5FD6EA), Color(0xFF18B4D2), 0.72f, 0.40f, 0.20f, 0.24f, 2, 3, 1.7f, 0.58f),
+        Blob(Color(0xFF7D8CFF), Color(0xFF3F4BD8), 0.30f, 0.32f, 0.22f, 0.18f, 3, 2, 0.0f, 0.62f),
+        Blob(Color(0xFF6FA8FF), Color(0xFF1E5BC6), 0.72f, 0.40f, 0.20f, 0.24f, 2, 3, 1.7f, 0.58f),
         Blob(Color(0xFFD69CFF), Color(0xFF9B5CF0), 0.55f, 0.78f, 0.26f, 0.16f, 4, 3, 3.1f, 0.55f),
         Blob(Color(0xFFFFB3A6), Color(0xFFE0708A), 0.22f, 0.80f, 0.18f, 0.20f, 3, 5, 4.4f, 0.48f),
     )

@@ -82,8 +82,8 @@ class V214ThemesTest {
     @Test fun defaultThemeUnchangedAndStillTheDefault() {
         assertSame(IrisLightColors, IrisPalette.DEFAULT.colors(false))
         assertSame(IrisDarkColors, IrisPalette.DEFAULT.colors(true))
-        assertEquals(Color(0xFFF7F7F7), IrisLightColors.background)
-        assertEquals(Color(0xFF000000), IrisDarkColors.background)
+        assertEquals(Color(0xFFF5F5FA), IrisLightColors.background) // RTA: faint indigo cast
+        assertEquals(Color(0xFF05050C), IrisDarkColors.background)
         assertEquals("default", AppSettings().themePalette)
         assertEquals(IrisPalette.DEFAULT, IrisPalette.of(AppSettings().themePalette))
         assertEquals(IrisPalette.DEFAULT, IrisPalette.of("nope"))

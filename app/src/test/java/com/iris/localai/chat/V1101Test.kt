@@ -94,8 +94,8 @@ class V1101Test {
 
     @Test fun pillStyle() {
         assertEquals(36f, ComposerPillStyle.HEIGHT_DP)
-        assertEquals(0xFF0D84FF.toInt(), argb(ComposerPillStyle.background(on = true, dark = false)))
-        assertEquals(0xFF3482FF.toInt(), argb(ComposerPillStyle.background(on = true, dark = true)))
+        assertEquals(0xFF4A47D6.toInt(), argb(ComposerPillStyle.background(on = true, dark = false)))
+        assertEquals(0xFF736CF2.toInt(), argb(ComposerPillStyle.background(on = true, dark = true)))
         assertEquals(0xFFFFFFFF.toInt(), argb(ComposerPillStyle.content(on = true, dark = false)))
         assertEquals(0xFFFFFFFF.toInt(), argb(ComposerPillStyle.content(on = true, dark = true)))
         for (dark in listOf(false, true)) {
