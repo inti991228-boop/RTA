@@ -1,10 +1,10 @@
 Local Dream — Copyright (c) xororz, https://github.com/xororz/local-dream
 Licensed under CC BY-NC 4.0 (non-commercial; full text below).
 
-IRIDIS uses / derives from Local Dream:
+RTA uses / derives from Local Dream:
 - libiris_imagegen (the NPU image-generation native library behind 生图: QNN context-binary loading and execution) is derived from Local Dream's QNN pipeline code.
 - The Anything V5.0 NPU model files (UNet, VAE decoder) are Local Dream's QNN conversions, downloaded by the user from huggingface.co/xororz/sd-qnn.
-Changes: adapted to IRIDIS's JNI / Kotlin pipeline; CLIP text encoding runs through Qualcomm AI Hub's SD1.5 QNN text encoder.
+Changes: adapted to RTA's JNI / Kotlin pipeline; CLIP text encoding runs through Qualcomm AI Hub's SD1.5 QNN text encoder.
 
 Attribution-NonCommercial 4.0 International
 

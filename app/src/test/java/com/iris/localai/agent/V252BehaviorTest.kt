@@ -162,14 +162,14 @@ class V252BehaviorTest {
     @Test fun modelsFollowTheStorageLocation() {
         val tmp = Files.createTempDirectory("v252dirs").toFile()
         val dl = File(tmp, "Download"); val priv = File(tmp, "Android/data/models")
-        assertTrue(ModelDirs.followsStorage(File(dl, "IRIDIS"), dl))
-        assertTrue(ModelDirs.followsStorage(File(dl, "IRIDIS/"), dl))
+        assertTrue(ModelDirs.followsStorage(File(dl, "RTA"), dl))
+        assertTrue(ModelDirs.followsStorage(File(dl, "RTA/"), dl))
         assertFalse(ModelDirs.followsStorage(File(tmp, "files/iridis"), dl))
         assertFalse(ModelDirs.followsStorage(null, dl))
-        // without 全部文件访问: the old rule keeps the private folder; following the storage location uses Download/IRIDIS/models
+        // without 全部文件访问: the old rule keeps the private folder; following the storage location uses Download/RTA/models
         assertEquals(priv, ModelDirs.resolve(false, "mounted", dl, priv).dir)
         val follow = ModelDirs.resolve(false, "mounted", dl, priv, followStorage = true)
-        assertTrue(follow.shared); assertEquals(File(dl, "IRIDIS/models").absolutePath, follow.dir.absolutePath)
+        assertTrue(follow.shared); assertEquals(File(dl, "RTA/models").absolutePath, follow.dir.absolutePath)
         // not writable / not mounted → private, so nothing is lost
         assertEquals(priv, ModelDirs.resolve(false, "mounted", dl, priv, usable = { false }, followStorage = true).dir)
         assertEquals(priv, ModelDirs.resolve(false, "unmounted", dl, priv, followStorage = true).dir)

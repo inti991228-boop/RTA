@@ -13,7 +13,7 @@ object ChatExport {
 
     @Serializable data class ExportMessage(val role: String, val content: String, val time: Long, val model: String? = null)
     @Serializable data class ExportConversation(val id: String, val title: String, val createdAt: Long, val updatedAt: Long, val messages: List<ExportMessage>)
-    @Serializable data class ExportFile(val app: String = "IRIDIS", val version: String, val exportedAt: Long, val conversations: List<ExportConversation>)
+    @Serializable data class ExportFile(val app: String = "RTA", val version: String, val exportedAt: Long, val conversations: List<ExportConversation>)
 
     /** What the message shows: the reasoning (<think>…</think>) is left out. */
     fun text(m: ChatMessage): String = m.content.replace(THINK, "").trim()
@@ -59,11 +59,11 @@ object ChatExport {
         },
     ))
 
-    /** File name: the title of a single conversation (safe characters), else IRIDIS-chats-<n>-<time>. */
+    /** File name: the title of a single conversation (safe characters), else RTA-chats-<n>-<time>. */
     fun fileName(list: List<Conversation>, format: Format, now: Long, untitled: String, tz: TimeZone = TimeZone.getDefault()): String {
         val stamp = SimpleDateFormat("yyyyMMdd-HHmm", Locale.ROOT).apply { timeZone = tz }.format(Date(now))
-        val base = if (list.size == 1) title(list[0], untitled).replace(Regex("[\\\\/:*?\"<>|\\n\\r\\t]"), "_").take(40).trim().ifEmpty { "IRIDIS-chat" } + "-" + stamp
-        else "IRIDIS-chats-${list.size}-$stamp"
+        val base = if (list.size == 1) title(list[0], untitled).replace(Regex("[\\\\/:*?\"<>|\\n\\r\\t]"), "_").take(40).trim().ifEmpty { "RTA-chat" } + "-" + stamp
+        else "RTA-chats-${list.size}-$stamp"
         return base + "." + format.ext
     }
 }

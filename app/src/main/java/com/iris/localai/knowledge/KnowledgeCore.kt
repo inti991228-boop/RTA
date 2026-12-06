@@ -19,7 +19,7 @@ object KbTokenizer {
             b == Character.UnicodeBlock.KATAKANA || b == Character.UnicodeBlock.HANGUL_SYLLABLES
     }
 
-    /** "IRIDIS 本地知识库v2" → [iridis, 本地, 地知, 知识, 识库, v2]. A lone CJK character stays a unigram. */
+    /** "RTA 本地知识库v2" → [iridis, 本地, 地知, 知识, 识库, v2]. A lone CJK character stays a unigram. */
     fun tokens(text: String): List<String> {
         val out = ArrayList<String>()
         val word = StringBuilder()

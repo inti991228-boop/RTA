@@ -296,6 +296,6 @@ object ArchiveMath {
 
     fun typeTag(e: FileEntry): String = typeTag(e.isDir, e.system != null, e.extension)
 
-    /** Path tag of the HUD: "/IRIDIS" or "/IRIDIS/models/qwen". */
+    /** Path tag of the HUD: "/RTA" or "/RTA/models/qwen". */
     fun pathTag(rel: String): String = "/" + FilesPaths.ROOT_LABEL + (if (rel.isEmpty()) "" else "/" + rel.trim('/'))
 }

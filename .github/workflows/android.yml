@@ -3,6 +3,9 @@ on: [push, pull_request]
 jobs:
   build:
     runs-on: ubuntu-latest
+    # RTA: needed to publish each pushed branch's APK to GitHub Releases
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -24,6 +27,26 @@ jobs:
           sudo apt-get install -y ninja-build
           curl -fL --retry 3 --retry-delay 10 -o /tmp/smol.gguf https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf
           sh scripts/host-test.sh /tmp/smol.gguf
-      - run: ./gradlew --no-daemon testFullDebugUnitTest lintFullDebug assembleFullDebug
+      # RTA: build and upload the APK first, so a red test or lint run still leaves an APK to try.
+      - run: ./gradlew --no-daemon assembleFullDebug
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: app/build/outputs/apk/full/debug/*.apk }
+      # RTA: every push publishes its APK as a prerelease named after the branch (replaced on each push),
+      # so it can be downloaded from the Releases page without opening Actions.
+      - name: Publish APK to Releases
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH=$(echo "$GITHUB_REF_NAME" | tr '/' '-')
+          TAG="apk-$BRANCH"
+          NAME="RTA-$BRANCH-debug.apk"
+          cp "$(ls app/build/outputs/apk/full/debug/*.apk | head -1)" "$NAME"
+          NOTES="Debug APK built from $GITHUB_REF_NAME at ${GITHUB_SHA::7} ($(date -u +%Y-%m-%dT%H:%MZ)). Not signed for release."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" --prerelease --target "$GITHUB_SHA" --title "RTA debug APK ($GITHUB_REF_NAME)" --notes "$NOTES"
+          fi
+          gh release upload "$TAG" "$NAME" --clobber
+      - run: ./gradlew --no-daemon testFullDebugUnitTest lintFullDebug

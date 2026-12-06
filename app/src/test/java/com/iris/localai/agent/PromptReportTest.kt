@@ -23,7 +23,7 @@ class PromptReportTest {
         /** A typical small memory: a few facts about the user and one project note. */
         val MEMORY_SNAPSHOT = MemoryPrompt.snapshot(
             "- 用户叫小王，在香港工作，使用 Redmi K90\n- 喜欢简短的中文回答\n- 对花生过敏",
-            "- 项目 IRIDIS：安卓端本地大模型应用\n- 每周五提醒备份手机照片",
+            "- 项目 RTA：安卓端本地大模型应用\n- 每周五提醒备份手机照片",
         )
     }
 

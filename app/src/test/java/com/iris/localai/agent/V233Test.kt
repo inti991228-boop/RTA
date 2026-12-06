@@ -34,7 +34,7 @@ class V233Test {
     // ---- custom workspace path validation ----
     @Test fun customPathValidation() {
         val vol = tmp(); val sd = tmp()
-        val iridis = File(vol, "Download/IRIDIS").apply { mkdirs() }
+        val iridis = File(vol, "Download/RTA").apply { mkdirs() }
         File(iridis, "workspace/sub").mkdirs(); File(iridis, "models").mkdirs()
         val ok = File(vol, "Documents/agent").apply { mkdirs() }
         val vols = listOf(vol, sd)
@@ -59,7 +59,7 @@ class V233Test {
         val ok = File(vol, "Work").apply { mkdirs() }
         val good = WorkspaceResolver.resolve(WorkspaceLocation.CUSTOM, dl, WorkspaceResolver.MOUNTED, priv, customPath = ok.path, allFiles = true, volumes = listOf(vol))
         assertEquals(WorkspaceLocation.CUSTOM, good.location); assertEquals(ok.canonicalPath, good.root.path)
-        assertEquals(File(dl, "IRIDIS").path, good.appRoot.path) // models / 知识库 stay in Download/IRIDIS
+        assertEquals(File(dl, "RTA").path, good.appRoot.path) // models / 知识库 stay in Download/RTA
         assertNull(good.fallbackReason)
         ok.deleteRecursively(); File(vol, "Work").writeText("not a dir")
         val bad = WorkspaceResolver.resolve(WorkspaceLocation.CUSTOM, dl, WorkspaceResolver.MOUNTED, priv, customPath = ok.path, allFiles = true, volumes = listOf(vol))

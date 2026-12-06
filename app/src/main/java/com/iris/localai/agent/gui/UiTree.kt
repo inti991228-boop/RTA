@@ -1,7 +1,7 @@
 /*
  * parts of this file (element compaction / unlabeled-controls check, accessibility scroll)
  * are adapted from Mika (https://github.com/wangzan101/mika), Copyright 2026 wangzan101,
- * Apache License 2.0. Modified for IRIDIS.
+ * Apache License 2.0. Modified for RTA.
  */
 package com.iris.localai.agent.gui
 

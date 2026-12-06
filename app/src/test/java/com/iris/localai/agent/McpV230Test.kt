@@ -21,7 +21,7 @@ class McpV230Test {
         assertFalse("id" in n)
         val i = obj(JsonRpc.request(1, "initialize", JsonRpc.initializeParams("2.3.0")))["params"]!!.jsonObject
         assertEquals(JsonRpc.PROTOCOL_VERSION, i["protocolVersion"]!!.jsonPrimitive.content)
-        assertEquals("IRIDIS", i["clientInfo"]!!.jsonObject["name"]!!.jsonPrimitive.content)
+        assertEquals("RTA", i["clientInfo"]!!.jsonObject["name"]!!.jsonPrimitive.content)
     }
 
     @Test fun parsesResponsesErrorsAndBatches() {

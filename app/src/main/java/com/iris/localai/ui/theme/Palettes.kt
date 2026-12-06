@@ -5,7 +5,7 @@ import com.iris.localai.R
 import androidx.compose.ui.graphics.Color
 
 /**
- * 配色: the default IRIDIS look plus four tinted themes. Each has a light and a dark variant;
+ * 配色: the default RTA look plus four tinted themes. Each has a light and a dark variant;
  * 浅色 / 深色 / 跟随系统 still decides which one is used. The whole UI is tinted (page and chat
  * background, cards, bubbles, accent, selection), and text keeps WCAG AA contrast on every
  * surface (checked in V214ThemesTest).

@@ -8,3 +8,10 @@ The Apache License 2.0 does not grant permission to use them (Section 6). Forks 
 redistributions must not present themselves as the official IRIDIS app; the official
 builds are published only at https://github.com/WWRJ3321/IRIDIS/releases and in the
 project's QQ group.
+
+---
+
+RTA
+This product is a modified version of IRIDIS. Modifications (renaming the app to RTA,
+application ID com.rta.app, shared folder Download/RTA, and later feature additions)
+are by the RTA contributors. RTA is not the official IRIDIS app.

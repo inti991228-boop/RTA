@@ -1,6 +1,6 @@
 RhineLabUI — https://github.com/LBEILC/RhineLabUI
-Used by IRIDIS only as design inspiration for the optional 「档案模式」 view of the 「文件」 page.
-No code, fonts, images, icons or audio from RhineLabUI are included in IRIDIS.
+Used by RTA only as design inspiration for the optional 「档案模式」 view of the 「文件」 page.
+No code, fonts, images, icons or audio from RhineLabUI are included in RTA.
 
 MIT License
 

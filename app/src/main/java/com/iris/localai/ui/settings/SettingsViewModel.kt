@@ -144,7 +144,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
         val d = _bench.value as? Bench.Done ?: return
         val text = com.iris.localai.engine.BenchText.format(android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL, d.model, d.backend, d.rows, d.extra)
         val cm = getApplication<Application>().getSystemService(android.content.ClipboardManager::class.java)
-        runCatching { cm?.setPrimaryClip(android.content.ClipData.newPlainText("IRIDIS", text)) }
+        runCatching { cm?.setPrimaryClip(android.content.ClipData.newPlainText("RTA", text)) }
     }
     fun applyThreads(n: Int) { update { it.copy(threads = n) }; dismissBenchmark() }
 
@@ -260,7 +260,7 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
                 player = out
                 val s = c.settings.current
                 val text = if (c.synthesizer.usingSystem || clone != null || c.synthesizer.speakingCustom || c.synthesizer.activePack()?.singleSpeaker != false || s.ttsSpeakerId >= 3)
-                    I18n.s(R.string.settings_48574b) else "Hi, I'm IRIDIS, an assistant that runs entirely on your phone."
+                    I18n.s(R.string.settings_48574b) else "Hi, I'm RTA, an assistant that runs entirely on your phone."
                 val job = kotlin.coroutines.coroutineContext[Job]
                 c.synthesizer.speak(text, s.ttsSpeakerId, s.ttsSpeed) { chunk ->
                     if (_preview.value != Preview.Playing) _preview.value = Preview.Playing

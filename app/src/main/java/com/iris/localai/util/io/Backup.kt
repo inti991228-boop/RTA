@@ -19,7 +19,7 @@ import java.util.zip.ZipOutputStream
  * (no models, voice packs, or attachments — those are large and re-downloadable).
  * Restore writes the same paths back; the app then restarts so every repository re-reads them.
  *
- * (IRIDIS, applicationId com.iridis): the new package cannot read the old one's private data,
+ * (RTA, applicationId com.iridis): the new package cannot read the old one's private data,
  * so this zip is the way across. It now carries a [MANIFEST] (format + version, checked on import),
  * the workspace skills (`workspace/skills/…`) and, unless asked for, no API key. The old
  * [MARKER] is still written, and zips from 1.12.0 – 2.0.0 (marker only) still import.
@@ -32,7 +32,7 @@ object Backup {
     const val FORMAT_VERSION = 2
     /**
      * Zip prefix of the user skills (restored into the current skills folder). The name is kept for
-     * compatibility with 2.1.0 zips; since 2.1.1 the skills live in Download/IRIDIS/skills, not the workspace.
+     * compatibility with 2.1.0 zips; since 2.1.1 the skills live in Download/RTA/skills, not the workspace.
      */
     const val SKILLS_PREFIX = "workspace/skills/"
     /** Paths relative to the app's data dir (filesDir's parent). */
@@ -48,7 +48,7 @@ object Backup {
     data class Manifest(
         val format: String = FORMAT,
         val formatVersion: Int = FORMAT_VERSION,
-        val app: String = "IRIDIS",
+        val app: String = "RTA",
         val appVersion: String = "",
         val createdAt: Long = 0,
         val includesApiKey: Boolean = false,
@@ -83,7 +83,7 @@ object Backup {
     /**
      * Writes the zip; returns how many data files went in (marker and manifest not counted).
      * [workspace] = the folder whose `skills` subfolder is included when present (2.1.1: the app's resource
-     * root Download/IRIDIS, not the agent sandbox).
+     * root Download/RTA, not the agent sandbox).
      */
     fun export(
         root: File, out: OutputStream, version: String,
@@ -101,7 +101,7 @@ object Backup {
         val manifest = Manifest(appVersion = version, createdAt = now, includesApiKey = includeApiKey, files = entries.size,
             items = ITEMS.filter { File(root, it).exists() } + listOfNotNull(SKILLS_PREFIX.takeIf { entries.any { e -> e.first.startsWith(SKILLS_PREFIX) } }))
         ZipOutputStream(out.buffered()).use { zip ->
-            zip.putNextEntry(ZipEntry(MARKER)); zip.write("IRIDIS backup\nversion=$version\nformat=$FORMAT_VERSION\n".toByteArray()); zip.closeEntry()
+            zip.putNextEntry(ZipEntry(MARKER)); zip.write("RTA backup\nversion=$version\nformat=$FORMAT_VERSION\n".toByteArray()); zip.closeEntry()
             zip.putNextEntry(ZipEntry(MANIFEST)); zip.write(manifestJson(manifest).toByteArray()); zip.closeEntry()
             entries.forEach { (name, f) ->
                 zip.putNextEntry(ZipEntry(name))
@@ -139,7 +139,7 @@ object Backup {
 
     /**
      * Restores a zip made by [export] (or by 1.12.0 – 2.0.0); only the listed paths are written.
-     * Skills go into [workspace]`/skills` (merged, same-named files replaced) when given (2.1.1: Download/IRIDIS).
+     * Skills go into [workspace]`/skills` (merged, same-named files replaced) when given (2.1.1: Download/RTA).
      * Returns the file count.
      */
     fun restore(root: File, input: InputStream, workspace: File? = null): Int {
@@ -203,7 +203,7 @@ object LogExport {
         val p = ProcessBuilder("logcat", "-d", "-v", "time", "-t", maxLines.toString(), "--pid=" + android.os.Process.myPid()).redirectErrorStream(true).start()
         val text = p.inputStream.bufferedReader().use { it.readText() }
         p.waitFor()
-        val header = "IRIDIS ${com.iris.localai.BuildConfig.VERSION_NAME} (${com.iris.localai.BuildConfig.VERSION_CODE}) · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}\n\n"
+        val header = "RTA ${com.iris.localai.BuildConfig.VERSION_NAME} (${com.iris.localai.BuildConfig.VERSION_CODE}) · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}\n\n"
         return header + text
     }
 }

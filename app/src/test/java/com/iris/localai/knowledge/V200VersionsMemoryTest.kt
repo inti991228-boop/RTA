@@ -188,8 +188,8 @@ class V200VersionsMemoryTest {
     @Test fun rememberCommandParsing() {
         assertEquals("我喜欢简短的回答", MemoryCommand.parse("记住：我喜欢简短的回答"))
         assertEquals("我喜欢简短的回答", MemoryCommand.parse("记住我喜欢简短的回答"))
-        assertEquals("项目叫 IRIDIS", MemoryCommand.parse("请记住, 项目叫 IRIDIS"))
-        assertEquals("项目叫 IRIDIS", MemoryCommand.parse("请帮我记住 项目叫 IRIDIS"))
+        assertEquals("项目叫 RTA", MemoryCommand.parse("请记住, 项目叫 RTA"))
+        assertEquals("项目叫 RTA", MemoryCommand.parse("请帮我记住 项目叫 RTA"))
         assertEquals("my cat is Mimi", MemoryCommand.parse("Remember: my cat is Mimi"))
         assertEquals("多行\n内容", MemoryCommand.parse("记住：多行\n内容"))
         for (t in listOf("记住了", "记住了吗", "记住", "记住：", "记住这条", "记住这个。", "你记住我说的话了吗？", "remember this", "我要你记住一件事", "remember me?", "Remember: what?"))

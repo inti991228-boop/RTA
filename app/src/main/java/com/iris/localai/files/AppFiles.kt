@@ -8,7 +8,7 @@ import java.nio.file.Files
 import java.util.Locale
 
 /**
- * 2.2 「文件」: pure logic of the in-app file manager for the app root `Download/IRIDIS`
+ * 2.2 「文件」: pure logic of the in-app file manager for the app root `Download/RTA`
  * (no Android types, unit-tested in FilesLogicTest). The page ([com.iris.localai.ui.files.FilesViewModel])
  * and every view style (list now, archive in part B) go through these helpers, so paths never
  * leave the root and the app's own folders stay put.
@@ -67,7 +67,7 @@ data class FileEntry(
 data class Crumb(val label: String, val relPath: String)
 
 object FilesPaths {
-    const val ROOT_LABEL = "IRIDIS"
+    const val ROOT_LABEL = "RTA"
 
     /** Root-relative segments of [rel]; null when it is absolute-looking after cleanup or uses `..`. */
     fun segments(rel: String): List<String>? {
@@ -105,7 +105,7 @@ object FilesPaths {
         return f == r || f.path.startsWith(r.path + File.separator)
     }
 
-    /** "models/a" → IRIDIS › 模型 › a (system folders by their Chinese label). */
+    /** "models/a" → RTA › 模型 › a (system folders by their Chinese label). */
     fun crumbs(rel: String): List<Crumb> {
         val out = mutableListOf(Crumb(ROOT_LABEL, ""))
         var acc = ""

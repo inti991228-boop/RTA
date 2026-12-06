@@ -36,7 +36,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.iridis"
+        applicationId = "com.rta.app"
         minSdk = 31
         targetSdk = 35
         versionCode = 342

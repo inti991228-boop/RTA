@@ -7,7 +7,7 @@ object BenchText {
     private fun f1(v: Float) = String.format(Locale.US, "%.1f", v)
 
     fun format(device: String, model: String, backend: String, rows: List<BenchResult>, extra: BenchExtra, version: String = com.iris.localai.BuildConfig.VERSION_NAME): String = buildString {
-        append("IRIDIS ").append(version).append('\n')
+        append("RTA ").append(version).append('\n')
         append(device).append('\n')
         if (model.isNotBlank()) append(model).append('\n')
         append(backend).append('\n')

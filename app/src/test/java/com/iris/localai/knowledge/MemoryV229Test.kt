@@ -44,7 +44,7 @@ class MemoryV229Test {
     @Test fun storeMigratesOnceAndRenamesToBak() {
         val dir = Files.createTempDirectory("mem").toFile()
         File(dir, "USER.md").writeText("- 我叫小明\n- 住在香港")
-        File(dir, "MEMORY.md").writeText("- 项目代号 IRIDIS")
+        File(dir, "MEMORY.md").writeText("- 项目代号 RTA")
         val docs = MemoryDocs(dir)
         assertEquals(3, docs.store.items().size)
         assertTrue(File(dir, "memory.json").isFile)
@@ -53,8 +53,8 @@ class MemoryV229Test {
         // 2.2.9 part 3: the frozen snapshot is ABOUT + PREF only, newest first, plain labels; FACTs are per turn.
         val snap = docs.snapshot()
         assertTrue(snap, snap.startsWith("【关于用户】\n- 住在香港\n- 我叫小明"))
-        assertFalse(snap.contains("项目代号 IRIDIS"))
-        assertTrue(docs.turn("IRIDIS 项目代号是什么", 500).contains("项目代号 IRIDIS"))
+        assertFalse(snap.contains("项目代号 RTA"))
+        assertTrue(docs.turn("RTA 项目代号是什么", 500).contains("项目代号 RTA"))
         // Reloaded from json; no second migration.
         assertEquals(3, MemoryStore(dir).items().size)
         dir.deleteRecursively()
@@ -101,10 +101,10 @@ class MemoryV229Test {
         val u = MemoryTarget.parse("user")!!
         val m = MemoryTarget.parse("memory")!!
         assertTrue(ok(docs.edit { MemoryOps.add(it, u.kindFor("我是做安卓的"), "我是做安卓的", Source.AGENT) }).message.startsWith("added"))
-        ok(docs.edit { MemoryOps.add(it, m.kindFor("项目代号 IRIDIS"), "项目代号 IRIDIS", Source.AGENT) })
+        ok(docs.edit { MemoryOps.add(it, m.kindFor("项目代号 RTA"), "项目代号 RTA", Source.AGENT) })
         assertEquals("- 我是做安卓的", docs.read(MemoryTarget.USER))
-        assertEquals("- 项目代号 IRIDIS", docs.read(MemoryTarget.MEMORY))
-        assertTrue(ok(docs.edit { MemoryOps.replace(it, m.kinds, "IRIDIS", "项目代号 IRIS") }).message.startsWith("replaced"))
+        assertEquals("- 项目代号 RTA", docs.read(MemoryTarget.MEMORY))
+        assertTrue(ok(docs.edit { MemoryOps.replace(it, m.kinds, "RTA", "项目代号 IRIS") }).message.startsWith("replaced"))
         assertEquals("no entry contains \"不存在\"", err(docs.edit { MemoryOps.remove(it, m.kinds, "不存在") }))
         ok(docs.edit { MemoryOps.add(it, Kind.FACT, "项目二用 Rust", Source.AGENT) })
         assertEquals("old text matches 2 entries; quote more of the entry", err(docs.edit { MemoryOps.remove(it, m.kinds, "项目") }))

@@ -136,7 +136,7 @@ object HtmlSandbox {
 /** Where a markdown image comes from, after the allow rules. */
 sealed interface ImageSource {
     data class Remote(val url: String) : ImageSource
-    /** A file path: absolute, `Download/IRIDIS/workspace/…`, or relative to the agent workspace. */
+    /** A file path: absolute, `Download/RTA/workspace/…`, or relative to the agent workspace. */
     data class LocalFile(val path: String) : ImageSource
     data class Content(val uri: String) : ImageSource
     data class Data(val mime: String, val base64: String) : ImageSource
@@ -181,7 +181,7 @@ object ImageRefs {
         }
     }
 
-    private val WORKSPACE_PREFIXES = listOf("Download/IRIDIS/workspace/", "IRIDIS/workspace/", "workspace/")
+    private val WORKSPACE_PREFIXES = listOf("Download/RTA/workspace/", "RTA/workspace/", "workspace/")
     private val STORAGE_PREFIX = Regex("^/(?:storage/emulated/\\d+|sdcard)/")
 
     /** The path inside the workspace that [path] names, for reading through a SAF grant; null = outside / absolute elsewhere. */

@@ -76,7 +76,7 @@ class MnnHub(private val repo: ModelRepository) {
     suspend fun download(input: String, source: DownloadSource, demote: DownloadSource? = null, file: String? = null): LocalModel = withContext(Dispatchers.IO) {
         val repoId = MnnModels.parseRepoId(input) ?: throw IOException(I18n.s(R.string.data_81c8d3))
         val name = ModelFiles.sanitizeFileName(repoId.substringAfter('/'))
-        val modelsDir = repo.modelsDir // resolved once: shared Download/IRIDIS/models when available
+        val modelsDir = repo.modelsDir // resolved once: shared Download/RTA/models when available
         val target = File(modelsDir, name)
         if (target.exists() || repo.find(name) != null) throw IOException(I18n.s(R.string.data_f95dbe, name))
         val partName = name + ModelRepository.PART_SUFFIX

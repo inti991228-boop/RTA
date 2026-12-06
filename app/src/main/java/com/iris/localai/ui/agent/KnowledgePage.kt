@@ -110,7 +110,7 @@ object KnowledgeText {
     fun status(files: Int, chunks: Int, unsupported: Int): String =
         if (files == 0) I18n.s(R.string.agent_e93a44) else I18n.s(R.string.agent_6b7690, files, chunks) + if (unsupported > 0) I18n.s(R.string.agent_f07c0e, unsupported) else ""
 
-    /** [appRoot] = Download/IRIDIS (2.1.1: the 知识库 is an app resource beside workspace/, not inside it). */
+    /** [appRoot] = Download/RTA (2.1.1: the 知识库 is an app resource beside workspace/, not inside it). */
     fun folder(appRoot: String): String = I18n.s(R.string.agent_36bea8, appRoot, KnowledgeBase.FOLDER)
 
     /** 「42 段 · 引用 6 次」 / 「正在读取…」. */

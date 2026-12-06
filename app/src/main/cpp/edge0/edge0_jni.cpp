@@ -1,4 +1,4 @@
-// IRIDIS 2.6.5: JNI bridge for edge0-infer (Edge0-35B, CPU, armv8.6-a+i8mm).
+// RTA 2.6.5: JNI bridge for edge0-infer (Edge0-35B, CPU, armv8.6-a+i8mm).
 // Adapted from edge0-infer/examples/android/app/src/main/cpp/edge0_jni.cpp (Apache-2.0, Edge0 authors).
 // Wraps open_runtime / load_model / create_session / generate (streamed answer, reasoning, tool calls).
 #include <jni.h>

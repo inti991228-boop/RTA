@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** 1.14.6: empty chat with a model loaded shows only the mark + greeting; placeholders say IRIDIS. */
+/** 1.14.6: empty chat with a model loaded shows only the mark + greeting; placeholders say RTA. */
 class V1146EmptyChatTest {
     private val src = listOf(File("src/main/java/com/iris/localai/ui/chat/ChatScreen.kt"), File("app/src/main/java/com/iris/localai/ui/chat/ChatScreen.kt")).first { it.exists() }.readText()
 
@@ -18,7 +18,7 @@ class V1146EmptyChatTest {
     }
 
     @Test fun placeholdersRenamed() {
-        assertEquals("给 IRIDIS 发送消息", ComposerText.PLACEHOLDER)
-        assertTrue(ComposerText.AGENT_PLACEHOLDER.startsWith("交给 IRIDIS"))
+        assertEquals("给 RTA 发送消息", ComposerText.PLACEHOLDER)
+        assertTrue(ComposerText.AGENT_PLACEHOLDER.startsWith("交给 RTA"))
     }
 }

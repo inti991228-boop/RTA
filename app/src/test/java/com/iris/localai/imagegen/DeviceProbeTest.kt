@@ -39,7 +39,7 @@ class DeviceProbeTest {
     @Test fun reportNotesPendingNativeProbe() {
         val f = ProbeFacts("SM8750", 79, true, false, true, false, 6000, emptySet())
         val r = DeviceProbe.report(f)
-        assertTrue(r.startsWith("【IRIDIS 图像生成自检】"))
+        assertTrue(r.startsWith("【RTA 图像生成自检】"))
         assertTrue(r.endsWith(DeviceProbe.NATIVE_PENDING))
     }
 

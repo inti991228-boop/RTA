@@ -16,7 +16,7 @@ class WebSearchUrlTest {
     @Test fun ordinaryQueriesStaySearches() {
         assertNull(SearchText.asUrl("香港 天气"))
         assertNull(SearchText.asUrl("node.js"))
-        assertNull(SearchText.asUrl("IRIDIS v2.7.0"))
+        assertNull(SearchText.asUrl("RTA v2.7.0"))
         assertNull(SearchText.asUrl("github.com 是什么"))
         assertNull(SearchText.asUrl("1/2"))
     }

@@ -300,7 +300,7 @@ fun AgentSettingsPage(
             )
             SectionTitle(I18n.s(R.string.agent_4fa8c1))
             SettingsGroup {
-                // 下载/IRIDIS/workspace (2.1.1, default) or 应用私有目录, with the real path.
+                // 下载/RTA/workspace (2.1.1, default) or 应用私有目录, with the real path.
                 Column(Modifier.fillMaxWidth().padding(bottom = IrisSpace.M)) {
                     SettingsRow(
                         AgentText.LOCATION, icon = IrisIcons.Folder,

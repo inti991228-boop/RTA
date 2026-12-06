@@ -58,7 +58,7 @@ object FullLogExport {
     }
 
     fun header(appLine: String, engineLine: String, zone: ZoneId, now: Long, chats: Int, scope: String): String = buildString {
-        append("IRIDIS full log export\n")
+        append("RTA full log export\n")
         append(appLine).append('\n')
         append("Exported: ").append(time(now, zone)).append(" (").append(zone.id).append(")\n")
         append("Model/backend loaded at export: ").append(engineLine).append('\n')

@@ -1,7 +1,7 @@
 /*
  * parts of this file (element compaction / unlabeled-controls check, accessibility scroll)
  * are adapted from Mika (https://github.com/wangzan101/mika), Copyright 2026 wangzan101,
- * Apache License 2.0. Modified for IRIDIS.
+ * Apache License 2.0. Modified for RTA.
  */
 package com.iris.localai.agent.gui.android
 
@@ -82,12 +82,12 @@ class IrisAccessibilityService : AccessibilityService() {
             return list.split(':').any { it.equals(me, ignoreCase = true) }
         }
 
-        /** whether IRIDIS may switch the service back on itself (granted once over adb / Shizuku). */
+        /** whether RTA may switch the service back on itself (granted once over adb / Shizuku). */
         fun canSelfEnable(context: Context): Boolean =
             context.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS) == android.content.pm.PackageManager.PERMISSION_GRANTED
 
         /**
-         * HyperOS turns the service off when 清后台 kills IRIDIS. With WRITE_SECURE_SETTINGS the
+         * HyperOS turns the service off when 清后台 kills RTA. With WRITE_SECURE_SETTINGS the
          * app puts it back in the enabled list (app start / before a task). True = it asked the system.
          */
         fun selfEnable(context: Context): Boolean {
@@ -141,7 +141,7 @@ class AccessibilityGuiDevice(
     private var shotNo = 0
 
     private fun svc(): IrisAccessibilityService =
-        IrisAccessibilityService.instance ?: throw IllegalStateException("无障碍服务未开启：系统设置 › 无障碍 › IRIDIS GUI")
+        IrisAccessibilityService.instance ?: throw IllegalStateException("无障碍服务未开启：系统设置 › 无障碍 › RTA GUI")
 
     override suspend fun observe(): GuiObservation {
         val s = svc()

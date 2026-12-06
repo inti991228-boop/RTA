@@ -10,7 +10,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 
-/** 2.1.0: LLM models in Download/IRIDIS/models with 全部文件访问 (survive uninstall / applicationId change). */
+/** 2.1.0: LLM models in Download/RTA/models with 全部文件访问 (survive uninstall / applicationId change). */
 class V210ModelDirsTest {
     @get:Rule val tmp = TemporaryFolder()
 
@@ -21,14 +21,14 @@ class V210ModelDirsTest {
         val priv = tmp.newFolder("private")
         val on = ModelDirs.resolve(true, "mounted", dl, priv)
         assertTrue(on.shared)
-        assertEquals(File(dl, "IRIDIS/models").absolutePath, on.dir.absolutePath)
+        assertEquals(File(dl, "RTA/models").absolutePath, on.dir.absolutePath)
         assertTrue(File(on.dir, ".nomedia").exists())
         assertEquals(listOf(on.dir, priv), on.listDirs)
 
         val off = ModelDirs.resolve(false, "mounted", dl, priv)
         assertFalse(off.shared)
         assertEquals(priv, off.dir)
-        assertEquals(File(dl, "IRIDIS/models"), off.sharedDir) // still listed (shared wins on a clash)
+        assertEquals(File(dl, "RTA/models"), off.sharedDir) // still listed (shared wins on a clash)
 
         assertFalse(ModelDirs.resolve(true, "unmounted", dl, priv).shared)
         assertEquals(priv, ModelDirs.resolve(true, "mounted", null, priv).dir)
@@ -66,7 +66,7 @@ class V210ModelDirsTest {
     }
 
     @Test fun moveEntryMovesFilesAndFoldersAndReportsBytes() {
-        val priv = tmp.newFolder("private"); val shared = File(tmp.root, "dl/IRIDIS/models")
+        val priv = tmp.newFolder("private"); val shared = File(tmp.root, "dl/RTA/models")
         val f = File(priv, "a.gguf").write(3000)
         var last = 0L
         val t = ModelDirs.moveEntry(f, shared) { last = it }

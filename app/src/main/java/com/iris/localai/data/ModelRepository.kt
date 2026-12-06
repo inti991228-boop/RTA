@@ -22,7 +22,7 @@ import java.io.IOException
 import kotlin.coroutines.coroutineContext
 
 /**
- * LLM models (2.1.0): in the public `Download/IRIDIS/models` when 全部文件访问 is granted (survives an
+ * LLM models (2.1.0): in the public `Download/RTA/models` when 全部文件访问 is granted (survives an
  * uninstall / the applicationId change), else in the app-specific external directory
  * `Android/data/<pkg>/files/models` (no permission needed). Both folders are listed; see [ModelDirs].
  * Users can import through the system picker, download, or push files there with adb / a file manager.
@@ -145,7 +145,7 @@ class ModelRepository(private val context: Context) {
     }
 
     /**
-     * One-time move of the private models into `Download/IRIDIS/models` (user-started from 存储空间;
+     * One-time move of the private models into `Download/RTA/models` (user-started from 存储空间;
      * never automatic — it can be many GB). [keep] = paths in use (skipped). Returns (moved, skipped).
      */
     suspend fun moveToShared(keep: Set<String> = emptySet()): Pair<Int, Int> = withContext(Dispatchers.IO) {
@@ -206,7 +206,7 @@ class ModelRepository(private val context: Context) {
     /**
      * Copies a user-picked document into the models directory, reporting progress in [0,1]. 2.5.2: the
      * directory is [modelsDir] — the same [ModelStorage] resolution as MnnHub downloads, so it follows
-     * the storage location (Download/IRIDIS/models) instead of falling back to Android/data.
+     * the storage location (Download/RTA/models) instead of falling back to Android/data.
      */
     suspend fun import(uri: Uri, onProgress: (Float) -> Unit): LocalModel = withContext(Dispatchers.IO) {
         val resolver = context.contentResolver

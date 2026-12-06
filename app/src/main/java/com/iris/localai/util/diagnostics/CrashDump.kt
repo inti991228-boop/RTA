@@ -106,7 +106,7 @@ object CrashDump {
      */
     fun exportNpu(context: Context): Result {
         val kept = StringBuilder()
-        kept.append("IRIDIS ").append(BuildConfig.VERSION_NAME).append(" (").append(BuildConfig.VERSION_CODE).append(") · ")
+        kept.append("RTA ").append(BuildConfig.VERSION_NAME).append(" (").append(BuildConfig.VERSION_CODE).append(") · ")
             .append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
             .append(" · SoC ").append(if (Build.VERSION.SDK_INT >= 31) Build.SOC_MODEL else Build.HARDWARE)
             .append(" · Android ").append(Build.VERSION.RELEASE).append('\n')

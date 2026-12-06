@@ -249,17 +249,17 @@ class V300ReleaseTest {
     }
 
     @Test fun accessibilityNameUnified() {
-        val bad = listOf("IRIDIS GUI 智能体", "IRIDIS GUI 智慧代理", "IRIDIS GUI agent", "IRIDIS GUI Agent", "IRIDIS GUI エージェント", "IRIDIS-GUI-Agent", "IRIDIS GUI-Agent", "Agente GUI de IRIDIS", "agente GUI de IRIDIS", "IRIDIS GUI एजेंट")
+        val bad = listOf("RTA GUI 智能体", "RTA GUI 智慧代理", "RTA GUI agent", "RTA GUI Agent", "RTA GUI エージェント", "RTA-GUI-Agent", "RTA GUI-Agent", "Agente GUI de RTA", "agente GUI de RTA", "RTA GUI एजेंट")
         for (l in locales) {
             val x = strings(l)
-            assertEquals("IRIDIS GUI", value(x, "gui_a11y_label"))
+            assertEquals("RTA GUI", value(x, "gui_a11y_label"))
             for (k in listOf("agent_2696c0", "agent_ca727f", "agent_13f110")) {
                 val v = value(x, k)!!
-                assertTrue("$l/$k", v.contains("IRIDIS GUI"))
+                assertTrue("$l/$k", v.contains("RTA GUI"))
                 bad.forEach { b -> assertFalse("$l/$k has $b", v.contains(b)) }
             }
         }
-        assertFalse(src("java/com/iris/localai/agent/tools/ScreenTool.kt").contains("IRIDIS GUI 智能体"))
-        assertFalse(src("java/com/iris/localai/agent/gui/android/IrisAccessibilityService.kt").contains("IRIDIS GUI 智能体"))
+        assertFalse(src("java/com/iris/localai/agent/tools/ScreenTool.kt").contains("RTA GUI 智能体"))
+        assertFalse(src("java/com/iris/localai/agent/gui/android/IrisAccessibilityService.kt").contains("RTA GUI 智能体"))
     }
 }

@@ -35,7 +35,7 @@ class V330Test {
     }
 
     @Test fun parseGithubLatest() {
-        val body = """{"url":"x","html_url":"https://github.com/WWRJ3321/IRIDIS/releases/tag/v3.3.0","tag_name":"v3.3.0","name":"IRIDIS 3.3.0","draft":false,"prerelease":false,"assets":[]}"""
+        val body = """{"url":"x","html_url":"https://github.com/WWRJ3321/IRIDIS/releases/tag/v3.3.0","tag_name":"v3.3.0","name":"RTA 3.3.0","draft":false,"prerelease":false,"assets":[]}"""
         val r = UpdateCheck.parse(body)!!
         assertEquals("v3.3.0", r.tag); assertEquals("3.3.0", r.version)
         assertEquals("https://github.com/WWRJ3321/IRIDIS/releases/tag/v3.3.0", r.url)

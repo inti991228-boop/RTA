@@ -612,18 +612,18 @@ class V1100Test {
         assertTrue(r.output, r.output.contains("粤B12345"))
     }
 
-    // ================================================================ workspace location (Download/IRIDIS)
+    // ================================================================ workspace location (Download/RTA)
 
     @Test fun workspaceResolvesToDownloadsAndFallsBack() {
         val downloads = File(tmp, "storage/emulated/0/Download")
         val priv = File(tmp, "files/workspace")
         val d = com.iris.localai.agent.workspace.WorkspaceResolver.resolve(com.iris.localai.agent.workspace.WorkspaceLocation.DOWNLOADS, downloads, "mounted", priv)
         assertEquals(com.iris.localai.agent.workspace.WorkspaceLocation.DOWNLOADS, d.location)
-        assertEquals(File(downloads, "IRIDIS/workspace"), d.root) // 2.1.1: the sandbox is the workspace/ subfolder
-        assertEquals(File(downloads, "IRIDIS"), d.appRoot)
+        assertEquals(File(downloads, "RTA/workspace"), d.root) // 2.1.1: the sandbox is the workspace/ subfolder
+        assertEquals(File(downloads, "RTA"), d.appRoot)
         assertTrue(d.root.isDirectory); assertNull(d.fallbackReason)
         assertFalse("probe file removed", File(d.root, ".iris-probe").exists())
-        assertTrue(com.iris.localai.agent.workspace.WorkspaceResolver.display(d).endsWith("Download/IRIDIS/workspace"))
+        assertTrue(com.iris.localai.agent.workspace.WorkspaceResolver.display(d).endsWith("Download/RTA/workspace"))
         // 应用私有目录 chosen
         val p = com.iris.localai.agent.workspace.WorkspaceResolver.resolve(com.iris.localai.agent.workspace.WorkspaceLocation.PRIVATE, downloads, "mounted", priv)
         assertEquals(priv, p.root); assertNull(p.fallbackReason)
@@ -637,7 +637,7 @@ class V1100Test {
         assertTrue(com.iris.localai.agent.workspace.WorkspaceResolver.resolve(com.iris.localai.agent.workspace.WorkspaceLocation.DOWNLOADS, null, "mounted", priv).fallbackReason!!.contains("下载"))
         // folder cannot be created (a plain file is in the way) → private
         val blocked = File(tmp, "blocked/Download").apply { mkdirs() }
-        File(blocked, "IRIDIS").writeText("not a folder")
+        File(blocked, "RTA").writeText("not a folder")
         val b = com.iris.localai.agent.workspace.WorkspaceResolver.resolve(com.iris.localai.agent.workspace.WorkspaceLocation.DOWNLOADS, blocked, "mounted", priv)
         assertEquals(priv, b.root); assertTrue(b.fallbackReason!!.contains("无法在「下载」里创建"))
         val denied = com.iris.localai.agent.workspace.WorkspaceResolver.resolve(com.iris.localai.agent.workspace.WorkspaceLocation.DOWNLOADS, downloads, "mounted", priv, usable = { false })
@@ -650,11 +650,11 @@ class V1100Test {
         val old = Json { ignoreUnknownKeys = true }.decodeFromString(AgentSettings.serializer(), "{\"agentMode\":true,\"maxSteps\":5}")
         assertEquals(com.iris.localai.agent.workspace.WorkspaceLocation.DOWNLOADS, old.workspaceLocation); assertNull(old.workspaceTreeUri)
         // 2.3.3 (1480470) added CUSTOM (a folder the user picked)
-        assertEquals(listOf("下载/IRIDIS/workspace", "应用私有目录", "自定义位置"), com.iris.localai.agent.workspace.WorkspaceLocation.entries.map { it.label })
-        // SAF grant must be exactly Download/IRIDIS
-        assertTrue(com.iris.localai.agent.workspace.WorkspaceResolver.isWorkspaceTree("primary:Download/IRIDIS"))
-        assertTrue(com.iris.localai.agent.workspace.WorkspaceResolver.isWorkspaceTree("primary:Download/IRIDIS/"))
-        for (bad in listOf("primary:Download", "primary:Download/IRIDIS/sub", "primary:Documents/IRIDIS", "primary:", null))
+        assertEquals(listOf("下载/RTA/workspace", "应用私有目录", "自定义位置"), com.iris.localai.agent.workspace.WorkspaceLocation.entries.map { it.label })
+        // SAF grant must be exactly Download/RTA
+        assertTrue(com.iris.localai.agent.workspace.WorkspaceResolver.isWorkspaceTree("primary:Download/RTA"))
+        assertTrue(com.iris.localai.agent.workspace.WorkspaceResolver.isWorkspaceTree("primary:Download/RTA/"))
+        for (bad in listOf("primary:Download", "primary:Download/RTA/sub", "primary:Documents/RTA", "primary:", null))
             assertFalse("$bad", com.iris.localai.agent.workspace.WorkspaceResolver.isWorkspaceTree(bad))
     }
 

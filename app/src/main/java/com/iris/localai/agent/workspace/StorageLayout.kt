@@ -6,11 +6,11 @@ import com.iris.localai.agent.web.*
 import java.io.File
 
 /**
- * layout of the public `Download/IRIDIS` folder. The root is the app's resource / config
+ * layout of the public `Download/RTA` folder. The root is the app's resource / config
  * folder; only `workspace/` is the agent's sandbox:
  *
  * ```
- * Download/IRIDIS/
+ * Download/RTA/
  *   models/     text models (ModelDirs, with 全部文件访问)
  *   voice/      speech packs (VoiceModelStore, with 全部文件访问)
  *   skills/     user skills (SkillCatalog; built-in ones stay in the APK)
@@ -47,9 +47,9 @@ object StorageLayout {
     const val ROOT_LABEL = "下载/${WorkspaceResolver.FOLDER}"
     fun label(sub: String) = "$ROOT_LABEL/$sub"
 
-    /** SAF document id of `Download/IRIDIS/<sub>` on the primary volume. */
+    /** SAF document id of `Download/RTA/<sub>` on the primary volume. */
     fun docId(sub: String) = "${WorkspaceResolver.TREE_DOC_ID}/$sub"
-    /** `Download/IRIDIS/config`: where backups and exported logs are offered first. */
+    /** `Download/RTA/config`: where backups and exported logs are offered first. */
     fun configDir(downloadsDir: File) = File(WorkspaceResolver.downloadsRoot(downloadsDir), CONFIG)
 
     /** One line per folder, for 存储空间 and the README. */
@@ -199,7 +199,7 @@ object StorageLayout {
     }
 }
 
-/** SAF paths relative to the granted `Download/IRIDIS` tree. Pure. */
+/** SAF paths relative to the granted `Download/RTA` tree. Pure. */
 object SafPaths {
     /** [base] segments + [rel] segments; null when [rel] tries to leave with `..`. */
     fun join(base: List<String>, rel: String): List<String>? {

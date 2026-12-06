@@ -25,7 +25,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 
-/** 2.1.1: Download/IRIDIS = app resources, Download/IRIDIS/workspace = the agent sandbox; one-time move. */
+/** 2.1.1: Download/RTA = app resources, Download/RTA/workspace = the agent sandbox; one-time move. */
 class V211StorageLayoutTest {
     @get:Rule val tmp = TemporaryFolder()
 
@@ -38,8 +38,8 @@ class V211StorageLayoutTest {
         val priv = File(tmp.root, "files/workspace")
         val c = WorkspaceResolver.resolve(WorkspaceLocation.DOWNLOADS, dl, "mounted", priv)
         assertEquals(WorkspaceLocation.DOWNLOADS, c.location)
-        assertEquals(File(dl, "IRIDIS/workspace"), c.root)
-        assertEquals(File(dl, "IRIDIS"), c.appRoot)
+        assertEquals(File(dl, "RTA/workspace"), c.root)
+        assertEquals(File(dl, "RTA"), c.appRoot)
         assertTrue(c.root.isDirectory)
         // private mode: skills / knowledge beside (not inside) filesDir/workspace
         val p = WorkspaceResolver.resolve(WorkspaceLocation.PRIVATE, dl, "mounted", priv)
@@ -49,10 +49,10 @@ class V211StorageLayoutTest {
         val f = WorkspaceResolver.resolve(WorkspaceLocation.DOWNLOADS, dl, "unmounted", priv)
         assertEquals(priv, f.root)
         assertEquals(p.appRoot.absoluteFile, f.appRoot.absoluteFile)
-        // the SAF grant is still the whole Download/IRIDIS tree
-        assertTrue(WorkspaceResolver.isWorkspaceTree("primary:Download/IRIDIS"))
-        assertFalse(WorkspaceResolver.isWorkspaceTree("primary:Download/IRIDIS/workspace"))
-        assertEquals("下载/IRIDIS/workspace", WorkspaceLocation.DOWNLOADS.label)
+        // the SAF grant is still the whole Download/RTA tree
+        assertTrue(WorkspaceResolver.isWorkspaceTree("primary:Download/RTA"))
+        assertFalse(WorkspaceResolver.isWorkspaceTree("primary:Download/RTA/workspace"))
+        assertEquals("下载/RTA/workspace", WorkspaceLocation.DOWNLOADS.label)
     }
 
     @Test fun toolsCannotReachResourceFolders() {
@@ -112,14 +112,14 @@ class V211StorageLayoutTest {
         assertEquals(StorageLayout.Result(2, 1, emptyList()), StorageLayout.combine(direct, StorageLayout.Result(1, 1, emptyList())))
         assertEquals(direct, StorageLayout.combine(direct, null))
         assertNull(StorageLayout.notice(StorageLayout.Result.NONE))
-        assertTrue(StorageLayout.notice(StorageLayout.Result(2, 1, emptyList()))!!.contains("下载/IRIDIS/workspace"))
+        assertTrue(StorageLayout.notice(StorageLayout.Result(2, 1, emptyList()))!!.contains("下载/RTA/workspace"))
         assertTrue(StorageLayout.notice(StorageLayout.Result(0, 0, listOf("a")))!!.contains("未完成"))
     }
 
     // ---------------------------------------------------------------- migration on disk
 
     @Test fun migrateMovesUserFilesIntoWorkspace() {
-        val root = tmp.newFolder("IRIDIS")
+        val root = tmp.newFolder("RTA")
         File(root, "models/m.gguf").text("weights")
         File(root, "skills/s/SKILL.md").text("skill")
         File(root, "knowledge/k.md").text("kb")
@@ -147,7 +147,7 @@ class V211StorageLayoutTest {
     }
 
     @Test fun migrateCopiesWhenRenameFailsAndKeepsSourceOnFailure() {
-        val root = tmp.newFolder("IRIDIS")
+        val root = tmp.newFolder("RTA")
         File(root, "dir/x.bin").text("12345")
         File(root, "y.txt").text("y")
         // rename impossible (as across volumes): verified copy + delete
@@ -156,7 +156,7 @@ class V211StorageLayoutTest {
         assertEquals("12345", File(root, "workspace/dir/x.bin").readText())
         assertFalse(File(root, "dir").exists())
 
-        val root2 = tmp.newFolder("IRIDIS2")
+        val root2 = tmp.newFolder("RTA2")
         File(root2, "keep.txt").text("k")
         val failed = StorageLayout.migrate(root2) { _, _ -> false }
         assertEquals(listOf("keep.txt"), failed.failed)
@@ -165,7 +165,7 @@ class V211StorageLayoutTest {
     }
 
     @Test fun workspaceFileInTheWayBlocksTheMove() {
-        val root = tmp.newFolder("IRIDIS")
+        val root = tmp.newFolder("RTA")
         File(root, "workspace").text("a file, not a folder")
         File(root, "a.txt").text("a")
         val r = StorageLayout.migrate(root)
@@ -212,7 +212,7 @@ class V211StorageLayoutTest {
         val dl = tmp.newFolder("Download")
         val priv = tmp.newFolder("voice-private")
         val on = ModelDirs.resolve(true, "mounted", dl, priv, sub = StorageLayout.VOICE)
-        assertTrue(on.shared); assertEquals(File(dl, "IRIDIS/voice").absolutePath, on.dir.absolutePath)
+        assertTrue(on.shared); assertEquals(File(dl, "RTA/voice").absolutePath, on.dir.absolutePath)
         val off = ModelDirs.resolve(false, "mounted", dl, priv, sub = StorageLayout.VOICE)
         assertFalse(off.shared); assertEquals(priv, off.dir)
         // an installed private pack is still found after 全部文件访问 is granted; new ones go to the shared folder
@@ -222,7 +222,7 @@ class V211StorageLayoutTest {
         File(on.dir, "asr/.complete").text("1")
         assertEquals(File(on.dir, "asr"), VoiceDirs.packDir(on.listDirs, on.dir, "asr", ".complete"))
         // models keep their folder name
-        assertEquals(File(dl, "IRIDIS/models"), ModelDirs.sharedDir(dl))
+        assertEquals(File(dl, "RTA/models"), ModelDirs.sharedDir(dl))
     }
 
     /** A File whose rename always fails (as across FUSE volumes). */

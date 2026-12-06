@@ -29,7 +29,7 @@ class V241KbTest {
         kb.add("租房合同.md", "租房合同：月租金 3500 元，押金一个月，押一付三，租期两年。退租后 30 天内退还押金。".toByteArray())
         kb.add("菜谱.md", "番茄炒蛋：鸡蛋三个，番茄两个，盐少许。先炒鸡蛋再下番茄。".toByteArray())
         kb.add("旅行.md", "东京行程：第一天浅草寺、上野公园，第二天秋叶原、银座。".toByteArray())
-        kb.add("IRIDIS 手册.md", "知识库支持 txt、md、csv、html 文件，放进 knowledge 文件夹即可自动索引。".toByteArray())
+        kb.add("RTA 手册.md", "知识库支持 txt、md、csv、html 文件，放进 knowledge 文件夹即可自动索引。".toByteArray())
         kb.add("笔记.md", "Rust 所有权：每个值只有一个所有者，借用分为可变借用与不可变借用。".toByteArray())
         kb.refresh()
         return kb to root
@@ -50,7 +50,7 @@ class V241KbTest {
         assertEquals("租房合同.md", KbChat.hits(kb, "月租金多少").first().file)
         assertEquals("菜谱.md", KbChat.hits(kb, "番茄炒蛋怎么做").first().file)
         assertEquals("旅行.md", KbChat.hits(kb, "东京行程第二天去哪").first().file)
-        assertEquals("IRIDIS 手册.md", KbChat.hits(kb, "知识库支持哪些文件格式").first().file)
+        assertEquals("RTA 手册.md", KbChat.hits(kb, "知识库支持哪些文件格式").first().file)
         assertEquals("笔记.md", KbChat.hits(kb, "Rust 的借用规则").first().file)
         // 2.5.1: a follow-up no longer borrows the previous question's words
         assertEquals(KbChat.hits(kb, "那押金呢").map { it.file }, KbChat.hits(kb, "那押金呢", previousUser = "月租金多少").map { it.file })

@@ -68,7 +68,7 @@ object SdLog {
             .redirectErrorStream(true).start()
         val out = p.inputStream.bufferedReader().use { it.readText() }
         p.waitFor()
-        val head = "IRIDIS ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} · SoC ${if (android.os.Build.VERSION.SDK_INT >= 31) android.os.Build.SOC_MODEL else android.os.Build.HARDWARE} · Android ${android.os.Build.VERSION.RELEASE}\n"
+        val head = "RTA ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} · SoC ${if (android.os.Build.VERSION.SDK_INT >= 31) android.os.Build.SOC_MODEL else android.os.Build.HARDWARE} · Android ${android.os.Build.VERSION.RELEASE}\n"
         head + out.ifBlank { "（没有读到生图日志）" }
     }.getOrElse { "读取日志失败：${it.message}" }
 }

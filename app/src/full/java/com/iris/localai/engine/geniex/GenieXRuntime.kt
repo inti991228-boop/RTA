@@ -84,7 +84,7 @@ class GenieXRuntime private constructor(context: Context) : GenieXSupport {
         if (isInstalled) { _state.value = NpuState.Installed; return@withContext }
         if (loadedFrom != null) {
             // The libraries in use cannot be replaced inside this process.
-            _state.value = NpuState.Failed("GenieX 运行库已在使用中，请彻底退出 IRIDIS 后再修复")
+            _state.value = NpuState.Failed("GenieX 运行库已在使用中，请彻底退出 RTA 后再修复")
             return@withContext
         }
         try {
@@ -199,7 +199,7 @@ class GenieXRuntime private constructor(context: Context) : GenieXSupport {
         if (a !in GenieXLibs.QAIRT_ARCHS) throw IllegalStateException("本机芯片（Hexagon V$a）没有 GenieX 的 QAIRT 运行库（仅骁龙 8 Elite / 8 Elite Gen 5）")
         foreignQnn()?.let { other ->
             throw IllegalStateException(
-                "本进程已加载另一套 QNN 运行库（$other，LiteRT NPU 使用），与 GenieX 的 QNN 版本不同，混用会出错。请彻底退出 IRIDIS 后先加载 QAIRT 模型",
+                "本进程已加载另一套 QNN 运行库（$other，LiteRT NPU 使用），与 GenieX 的 QNN 版本不同，混用会出错。请彻底退出 RTA 后先加载 QAIRT 模型",
             )
         }
         android.system.Os.setenv("ADSP_LIBRARY_PATH", adspPath(dir.absolutePath, System.getenv("ADSP_LIBRARY_PATH")), true)

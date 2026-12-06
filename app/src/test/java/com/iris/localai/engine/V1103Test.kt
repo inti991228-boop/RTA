@@ -122,7 +122,7 @@ class V1103Test {
         assertFalse(LoadKeepAlivePolicy.keepAlive(EngineState.Loading(lit, 0.1f, backend = null)))
         assertFalse(LoadKeepAlivePolicy.keepAlive(EngineState.Loading(gguf, 0.1f, backend = Backend.GPU)))
         assertFalse(LoadKeepAlivePolicy.keepAlive(EngineState.Idle))
-        assertEquals("A1 · GPU · 编译完成前请让 IRIDIS 保持运行", LoadKeepAliveText.text("A1", "GPU"))
+        assertEquals("A1 · GPU · 编译完成前请让 RTA 保持运行", LoadKeepAliveText.text("A1", "GPU"))
     }
 
 
