@@ -2613,4 +2613,23 @@
     <string name="rta_scan_need_vision">目前的模型不能看圖：請載入帶 mmproj 的識圖模型（例如 PaddleOCR-VL）。</string>
     <string name="rta_scan_empty">沒有辨識到文字。</string>
     <string name="rta_scan_err_open">無法開啟這個檔案。</string>
+    <!-- RTA 工具箱 · 决策 -->
+    <string name="rta_dec">決策</string>
+    <string name="rta_dec_sub">選擇、是非、評分的機率</string>
+    <string name="rta_dec_hint">用目前載入的 GGUF 模型做一次判斷，直接給出每個答案的機率與信心，不生成長篇回答。</string>
+    <string name="rta_dec_kind_choice">選擇題</string>
+    <string name="rta_dec_kind_yesno">是非題</string>
+    <string name="rta_dec_kind_score">評分 1–9</string>
+    <string name="rta_dec_question_hint">問題，例如：這週末適合去爬山嗎？</string>
+    <string name="rta_dec_options_hint">選項，一行一個（2–8 個）</string>
+    <string name="rta_dec_context_hint">背景資料（可不填）</string>
+    <string name="rta_dec_ask">判斷</string>
+    <string name="rta_dec_running">判斷中…</string>
+    <string name="rta_dec_result">結果</string>
+    <string name="rta_dec_confidence">信心 %1$s</string>
+    <string name="rta_dec_expected">期望分數 %1$s</string>
+    <string name="rta_dec_need_question">請先輸入問題。</string>
+    <string name="rta_dec_need_options">選擇題至少要兩個選項。</string>
+    <string name="rta_dec_need_model">請先載入一個模型。</string>
+    <string name="rta_dec_unsupported">目前的模型不支援機率判斷：請載入 GGUF（llama.cpp）模型。</string>
 </resources>

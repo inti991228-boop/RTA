@@ -2613,4 +2613,23 @@
     <string name="rta_scan_need_vision">El modelo cargado no puede ver imágenes: carga uno con mmproj (por ejemplo PaddleOCR-VL).</string>
     <string name="rta_scan_empty">No se encontró texto.</string>
     <string name="rta_scan_err_open">No se pudo abrir el archivo.</string>
+    <!-- RTA 工具箱 · 决策 -->
+    <string name="rta_dec">Decidir</string>
+    <string name="rta_dec_sub">Probabilidades de opciones, sí/no, puntuación</string>
+    <string name="rta_dec_hint">Una pasada del modelo GGUF cargado da la probabilidad de cada respuesta y una confianza, en lugar de una respuesta larga.</string>
+    <string name="rta_dec_kind_choice">Opciones</string>
+    <string name="rta_dec_kind_yesno">Sí / No</string>
+    <string name="rta_dec_kind_score">Puntuación 1–9</string>
+    <string name="rta_dec_question_hint">Pregunta, p. ej. ¿Es buen fin de semana para ir de excursión?</string>
+    <string name="rta_dec_options_hint">Opciones, una por línea (2–8)</string>
+    <string name="rta_dec_context_hint">Contexto (opcional)</string>
+    <string name="rta_dec_ask">Decidir</string>
+    <string name="rta_dec_running">Decidiendo…</string>
+    <string name="rta_dec_result">Resultado</string>
+    <string name="rta_dec_confidence">Confianza %1$s</string>
+    <string name="rta_dec_expected">Puntuación esperada %1$s</string>
+    <string name="rta_dec_need_question">Escribe primero una pregunta.</string>
+    <string name="rta_dec_need_options">Una pregunta de opciones necesita al menos dos opciones.</string>
+    <string name="rta_dec_need_model">Carga primero un modelo.</string>
+    <string name="rta_dec_unsupported">El modelo cargado no puede puntuar respuestas: carga un modelo GGUF (llama.cpp).</string>
 </resources>

@@ -384,6 +384,43 @@ IRIS_JNI(nativeGenerate)(
     return run_generate(env, h, roles, contents, jf, ji, sink, nullptr, -1);
 }
 
+/**
+ * RTA 決策: probabilities of [choices] (UTF-8) as the first token of the reply to the messages,
+ * normalised over the choices. Null on failure (the reason goes to the log).
+ */
+JNIEXPORT jfloatArray JNICALL
+IRIS_JNI(nativeScoreChoices)(
+        JNIEnv *env, jobject, jlong h, jobjectArray roles, jobjectArray contents, jobjectArray jchoices) {
+    auto *e = engine(h);
+    if (!e) return nullptr;
+    std::vector<iris::ChatMessage> msgs;
+    const jsize n = roles ? env->GetArrayLength(roles) : 0;
+    const jsize n_contents = contents ? env->GetArrayLength(contents) : 0;
+    for (jsize k = 0; k < n && k < n_contents; ++k) {
+        auto r = (jbyteArray) env->GetObjectArrayElement(roles, k);
+        auto c = (jbyteArray) env->GetObjectArrayElement(contents, k);
+        msgs.push_back({bytes_to_string(env, r), bytes_to_string(env, c)});
+        env->DeleteLocalRef(r);
+        env->DeleteLocalRef(c);
+    }
+    std::vector<std::string> choices;
+    const jsize nc = jchoices ? env->GetArrayLength(jchoices) : 0;
+    for (jsize k = 0; k < nc; ++k) {
+        auto b = (jbyteArray) env->GetObjectArrayElement(jchoices, k);
+        choices.push_back(bytes_to_string(env, b));
+        env->DeleteLocalRef(b);
+    }
+    std::string err;
+    const std::vector<float> p = e->score_choices(msgs, choices, err);
+    if (p.empty()) {
+        __android_log_print(ANDROID_LOG_WARN, "IrisLlama", "score_choices: %s", err.c_str());
+        return nullptr;
+    }
+    jfloatArray arr = env->NewFloatArray((jsize) p.size());
+    if (arr) env->SetFloatArrayRegion(arr, 0, (jsize) p.size(), p.data());
+    return arr;
+}
+
 #ifdef IRIS_MTMD
 /** 2.2.17: loads (or, with an empty path, drops) the vision projector. Null on success, else the reason. */
 JNIEXPORT jstring JNICALL

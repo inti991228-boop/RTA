@@ -2613,4 +2613,23 @@
     <string name="rta_scan_need_vision">The loaded model can\'t see images: load a model with an mmproj (for example PaddleOCR-VL).</string>
     <string name="rta_scan_empty">No text found.</string>
     <string name="rta_scan_err_open">Couldn\'t open this file.</string>
+    <!-- RTA 工具箱 · 决策 -->
+    <string name="rta_dec">Decide</string>
+    <string name="rta_dec_sub">Odds for choices, yes/no, scores</string>
+    <string name="rta_dec_hint">One pass of the loaded GGUF model gives the probability of each answer and a confidence, instead of a long reply.</string>
+    <string name="rta_dec_kind_choice">Choice</string>
+    <string name="rta_dec_kind_yesno">Yes / No</string>
+    <string name="rta_dec_kind_score">Score 1–9</string>
+    <string name="rta_dec_question_hint">Question, e.g. Is this weekend good for a hike?</string>
+    <string name="rta_dec_options_hint">Options, one per line (2–8)</string>
+    <string name="rta_dec_context_hint">Background (optional)</string>
+    <string name="rta_dec_ask">Decide</string>
+    <string name="rta_dec_running">Deciding…</string>
+    <string name="rta_dec_result">Result</string>
+    <string name="rta_dec_confidence">Confidence %1$s</string>
+    <string name="rta_dec_expected">Expected score %1$s</string>
+    <string name="rta_dec_need_question">Enter a question first.</string>
+    <string name="rta_dec_need_options">A choice question needs at least two options.</string>
+    <string name="rta_dec_need_model">Load a model first.</string>
+    <string name="rta_dec_unsupported">The loaded model can\'t score answers: load a GGUF (llama.cpp) model.</string>
 </resources>

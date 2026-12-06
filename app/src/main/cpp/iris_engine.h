@@ -168,6 +168,12 @@ public:
                                   const PieceCallback &on_piece, const std::vector<std::string> &images,
                                   int32_t image_msg);
 
+    /// RTA 決策: one forward pass over `messages` (thinking off) and, for each of `choices`, the
+    /// probability that the reply starts with it (its first token, with and without a leading
+    /// space), normalised over the choices. Empty on failure, with `error` filled.
+    std::vector<float> score_choices(const std::vector<ChatMessage> &messages,
+                                     const std::vector<std::string> &choices, std::string &error);
+
     /// 2.5.0-beta9: "active n=<draft>" when MTP speculative decoding is on for the loaded model,
     /// "off" when not requested, otherwise "fallback: <reason>" (normal decoding is used).
     std::string spec_status() const;

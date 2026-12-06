@@ -39,6 +39,8 @@ interface LlamaJni {
     fun lesStatus(h: Long): String = "off"
     /** 3.1：系统提示 KV 落盘（空目录 = 关）。旧库 / NPU 库没有就不做。 */
     fun setPrefixCache(h: Long, dir: ByteArray, tag: ByteArray) {}
+    /** RTA 決策 (see [LlamaNative.nativeScoreChoices]); null when the library has no such symbol. */
+    fun scoreChoices(h: Long, roles: Array<ByteArray>, contents: Array<ByteArray>, choices: Array<ByteArray>): FloatArray? = null
 }
 
 object LlamaJnis {
@@ -67,6 +69,8 @@ object LlamaJnis {
         override fun setLes(h: Long, on: Boolean, dir: ByteArray) { runCatching { LlamaNative.nativeSetLes(h, on, dir) } }
         override fun lesStatus(h: Long): String = runCatching { LlamaNative.nativeLesStatus(h) }.getOrDefault("off")
         override fun setPrefixCache(h: Long, dir: ByteArray, tag: ByteArray) { runCatching { LlamaNative.nativeSetPrefixCache(h, dir, tag) } }
+        override fun scoreChoices(h: Long, roles: Array<ByteArray>, contents: Array<ByteArray>, choices: Array<ByteArray>): FloatArray? =
+            runCatching { LlamaNative.nativeScoreChoices(h, roles, contents, choices) }.getOrNull()
     }
     val htp: LlamaJni = object : LlamaJni {
         override fun create() = LlamaHtpNative.nativeCreate()
@@ -83,6 +87,8 @@ object LlamaJnis {
         override fun generate(h: Long, roles: Array<ByteArray>, contents: Array<ByteArray>, floats: FloatArray, ints: IntArray, sink: PieceSink?) =
             LlamaHtpNative.nativeGenerate(h, roles, contents, floats, ints, sink)
         override fun setMoe(h: Long, moeCpu: Boolean, expertUsed: Int) { runCatching { LlamaHtpNative.nativeSetMoe(h, moeCpu, expertUsed) } }
+        override fun scoreChoices(h: Long, roles: Array<ByteArray>, contents: Array<ByteArray>, choices: Array<ByteArray>): FloatArray? =
+            runCatching { LlamaHtpNative.nativeScoreChoices(h, roles, contents, choices) }.getOrNull()
     }
 }
 
@@ -111,6 +117,9 @@ object LlamaHtpNative {
     ): String
     @JvmStatic external fun nativeGpuTicks(): Int
     @JvmStatic external fun nativeGpuLastLog(): String
+    @JvmStatic external fun nativeScoreChoices(
+        handle: Long, roles: Array<ByteArray>, contents: Array<ByteArray>, choices: Array<ByteArray>,
+    ): FloatArray?
 }
 
 /** Pure rules for the built-in Hexagon runtime (unit-tested). */

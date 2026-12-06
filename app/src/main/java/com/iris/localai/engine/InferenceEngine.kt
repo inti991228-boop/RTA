@@ -151,6 +151,12 @@ interface InferenceEngine {
     suspend fun resetContext()
 
     /**
+     * RTA 決策: probability of each of [choices] as the first token of the reply to [history]
+     * (thinking off), normalised over the choices. null = this engine cannot score.
+     */
+    suspend fun scoreChoices(history: List<PromptMessage>, choices: List<String>): FloatArray? = null
+
+    /**
      * true when the engine matches every request against what its KV cache holds on its own
      * (llama.cpp: longest common token prefix, the rest re-decoded), so a new chat need not drop the
      * cache: its first turn reuses the shared system prompt (智能体: ~500 tokens) instead of
