@@ -7,6 +7,7 @@ A crash (FATAL EXCEPTION for the app) is recorded in report.txt and crash.txt.
 """
 import os, re, subprocess, sys, time, xml.etree.ElementTree as ET
 
+# debug builds are com.rta.app.debug (applicationIdSuffix); the real id is read after install
 PKG = "com.rta.app"
 ACT = f"{PKG}/com.iris.localai.ui.MainActivity"
 apk, out = sys.argv[1], sys.argv[2]
@@ -91,6 +92,11 @@ try:
     time.sleep(40)
     dismiss()
     report.append("install: " + adb("install", "-r", "-g", apk, timeout=300).strip()[-200:])
+    pkgs = [l.split(":", 1)[1].strip() for l in adb("shell", "pm", "list", "packages", "com.rta.app").splitlines() if ":" in l]
+    if pkgs:
+        PKG = sorted(pkgs, key=len)[-1]
+        ACT = f"{PKG}/com.iris.localai.ui.MainActivity"
+    report.append("package: " + PKG)
     report.append("abi: " + adb("shell", "getprop", "ro.product.cpu.abilist").strip())
     adb("shell", "cmd", "locale", "set-app-locales", PKG, "--locales", "zh-TW")
     adb("logcat", "-c")
