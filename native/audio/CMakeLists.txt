@@ -18,6 +18,8 @@ set(AUDIOCPP_MODEL_SET custom CACHE STRING "" FORCE)
 set(AUDIOCPP_MODELS "stable_audio;ace_step" CACHE STRING "" FORCE)
 set(ENGINE_ENABLE_NATIVE_CPU OFF CACHE BOOL "" FORCE)
 set(ENGINE_ENABLE_OPENMP OFF CACHE BOOL "" FORCE)
+# ggml has its own OpenMP switch (default ON): off, or the library needs libomp.so, which the APK does not ship
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
 set(ENGINE_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(ENGINE_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 add_subdirectory(${AUDIOCPP_DIR} audiocpp EXCLUDE_FROM_ALL)
