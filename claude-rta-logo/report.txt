@@ -2,52 +2,54 @@ tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allo
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 install: Performing Streamed Install
 Success
+package: com.rta.app.debug
 abi: x86_64,arm64-v8a
-start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 4461 | WaitTime: 4617 | Complete
 tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+top: topResumedActivity=ActivityRecord{9621194 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t8}
 shot light-01-start
 MISS ('^開始使用\\|', '^Get started\\|')
 tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot light-03-home
-start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity (has extras) } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity (has extras) } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 2606 | WaitTime: 2627 | Complete
 tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+top: topResumedActivity=ActivityRecord{fda0a18 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t9}
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot light-04-toolbox
 MISS ('掃描',)
 MISS ('決策',)
 MISS ('音樂',)
-start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 2400 | WaitTime: 2408 | Complete
 tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+top: topResumedActivity=ActivityRecord{2183029 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t10}
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 MISS ('^設定\\|', '\\|設定$', 'Settings')
-start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 2555 | WaitTime: 2558 | Complete
 tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+top: topResumedActivity=ActivityRecord{e2a88cb u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t11}
 shot dark-01-start
-MISS ('^開始使用\\|', '^Get started\\|')
+tap ^開始使用\| -> 開始使用|
+shot dark-02-after-start
 tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot dark-03-home
-start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity (has extras) } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity (has extras) } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 2063 | WaitTime: 2077 | Complete
 tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+top: topResumedActivity=ActivityRecord{8606e3 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t12}
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 shot dark-04-toolbox
 MISS ('掃描',)
 MISS ('決策',)
 MISS ('音樂',)
-start: Starting: Intent { cmp=com.rta.app/com.iris.localai.ui.MainActivity } | Error type 3 | Error: Activity class {com.rta.app/com.iris.localai.ui.MainActivity} does not exist.
+start: Starting: Intent { cmp=com.rta.app.debug/com.iris.localai.ui.MainActivity } | Status: ok | LaunchState: COLD | Activity: com.rta.app.debug/com.iris.localai.ui.MainActivity | TotalTime: 2044 | WaitTime: 2052 | Complete
 tap ^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\| -> Wait|
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
-top: topResumedActivity=ActivityRecord{52d9d73 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+top: topResumedActivity=ActivityRecord{39b2e64 u0 com.rta.app.debug/com.iris.localai.ui.MainActivity t13}
 MISS ('^(Wait|等待|跳過|略過|知道了|稍後|以後再說|關閉|允許|Allow|Skip|Got it|Not now|Close)\\|',)
 MISS ('^設定\\|', '\\|設定$', 'Settings')
