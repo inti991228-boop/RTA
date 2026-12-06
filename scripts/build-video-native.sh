@@ -17,4 +17,8 @@ ninja -C "$B" iris_video
 mkdir -p app/native-video/arm64-v8a
 "$(ls -d "$NDK"/toolchains/llvm/prebuilt/*/bin | head -1)/llvm-strip" --strip-unneeded -o app/native-video/arm64-v8a/libiris_video.so "$B/libiris_video.so"
 ls -la app/native-video/arm64-v8a/libiris_video.so
+# only Android system libraries may be needed at load time (anything else is not in the APK)
+BAD=$("$(ls -d "$NDK"/toolchains/llvm/prebuilt/*/bin | head -1)/llvm-readelf" -d app/native-video/arm64-v8a/libiris_video.so \
+  | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p' | grep -vxE 'lib(c|m|dl|log|android)\.so' || true)
+test -z "$BAD" || { echo "libiris_video.so needs libraries the APK does not ship: $BAD" >&2; rm -f app/native-video/arm64-v8a/libiris_video.so; exit 1; }
 echo "OK: libiris_video.so (stable-diffusion.cpp $(git -C "$S" rev-parse --short HEAD))"
