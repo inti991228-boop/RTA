@@ -87,6 +87,10 @@ object LlamaNative {
         handle: Long, roles: Array<ByteArray>, contents: Array<ByteArray>,
         floats: FloatArray, ints: IntArray, sink: PieceSink?,
     ): String
+    /** RTA 決策: probabilities of [choices] as the reply's first token, normalised; null on failure. */
+    @JvmStatic external fun nativeScoreChoices(
+        handle: Long, roles: Array<ByteArray>, contents: Array<ByteArray>, choices: Array<ByteArray>,
+    ): FloatArray?
     /** mtmd: loads the vision projector for the loaded model (empty path = drop it); null = ok, else the reason. */
     @JvmStatic external fun nativeLoadMmproj(handle: Long, pathUtf8: ByteArray, preferGpu: Boolean): String?
     /** [nativeGenerate] with picture files placed in front of message [imageMsg]. */

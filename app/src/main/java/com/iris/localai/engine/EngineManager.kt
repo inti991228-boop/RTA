@@ -1027,6 +1027,13 @@ class EngineManager(
      * (chat vs. API vs. speed test) is left alone, and a still-queued one is not touched (its owner
      * cancels its collection). True = the engine was asked to stop.
      */
+    /**
+     * RTA 決策: [InferenceEngine.scoreChoices] on the loaded model, queued behind any running reply.
+     * null = no model, or the engine cannot score (only GGUF / llama.cpp can).
+     */
+    suspend fun scoreChoices(history: List<PromptMessage>, choices: List<String>): FloatArray? =
+        generation.withLock { engine?.scoreChoices(history, choices) }
+
     fun cancel(owner: GenOwner): Boolean = ownership.cancel(owner)
 
     /** the old global cancel, for load / unload only (whoever runs is stopped). */

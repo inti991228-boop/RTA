@@ -1,3 +1,4 @@
+#include <cmath>
 // Host-side tests for iris_engine (no Android needed).
 //   scripts/host-test.sh <model.gguf>
 #include <cassert>
@@ -223,5 +224,19 @@ int main(int argc, char **argv) {
     CHECK(e.load(argv[1], lp, nullptr, err));
 
     std::printf("\n%s (%d failure%s)\n", failures ? "FAILED" : "ALL PASSED", failures, failures == 1 ? "" : "s");
+    std::puts("[engine] RTA score_choices: one probability per choice, summing to 1");
+    {
+        std::vector<iris::ChatMessage> q = {{"user", "Is Paris the capital of France? Answer Yes or No."}};
+        std::string serr;
+        auto p = e.score_choices(q, {"Yes", "No"}, serr);
+        std::printf("  Yes=%.3f No=%.3f %s\n", p.size() > 0 ? p[0] : -1.0f, p.size() > 1 ? p[1] : -1.0f, serr.c_str());
+        CHECK(p.size() == 2);
+        if (p.size() == 2) {
+            CHECK(p[0] >= 0.0f && p[1] >= 0.0f);
+            CHECK(std::fabs(p[0] + p[1] - 1.0f) < 1e-3f);
+        }
+        CHECK(e.score_choices(q, {}, serr).empty());
+    }
+
     return failures ? 1 : 0;
 }

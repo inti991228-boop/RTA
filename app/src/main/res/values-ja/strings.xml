@@ -2613,4 +2613,23 @@
     <string name="rta_scan_need_vision">このモデルは画像を読めません。mmproj 付きのモデル（例：PaddleOCR-VL）を読み込んでください。</string>
     <string name="rta_scan_empty">文字が見つかりませんでした。</string>
     <string name="rta_scan_err_open">このファイルを開けません。</string>
+    <!-- RTA 工具箱 · 决策 -->
+    <string name="rta_dec">判断</string>
+    <string name="rta_dec_sub">選択・はい/いいえ・評価の確率</string>
+    <string name="rta_dec_hint">読み込み中の GGUF モデルで一度だけ推論し、各回答の確率と確信度を表示します。</string>
+    <string name="rta_dec_kind_choice">選択</string>
+    <string name="rta_dec_kind_yesno">はい/いいえ</string>
+    <string name="rta_dec_kind_score">評価 1–9</string>
+    <string name="rta_dec_question_hint">質問（例：今週末は登山に向いている？）</string>
+    <string name="rta_dec_options_hint">選択肢を1行に1つ（2〜8個）</string>
+    <string name="rta_dec_context_hint">背景情報（任意）</string>
+    <string name="rta_dec_ask">判断</string>
+    <string name="rta_dec_running">判断中…</string>
+    <string name="rta_dec_result">結果</string>
+    <string name="rta_dec_confidence">確信度 %1$s</string>
+    <string name="rta_dec_expected">期待スコア %1$s</string>
+    <string name="rta_dec_need_question">先に質問を入力してください。</string>
+    <string name="rta_dec_need_options">選択問題には選択肢が2つ以上必要です。</string>
+    <string name="rta_dec_need_model">先にモデルを読み込んでください。</string>
+    <string name="rta_dec_unsupported">このモデルは確率判断に対応していません。GGUF（llama.cpp）モデルを読み込んでください。</string>
 </resources>

@@ -2613,4 +2613,23 @@
     <string name="rta_scan_need_vision">लोड किया गया मॉडल चित्र नहीं देख सकता: mmproj वाला मॉडल लोड करें (जैसे PaddleOCR-VL)।</string>
     <string name="rta_scan_empty">कोई टेक्स्ट नहीं मिला।</string>
     <string name="rta_scan_err_open">यह फ़ाइल नहीं खुल सकी।</string>
+    <!-- RTA 工具箱 · 决策 -->
+    <string name="rta_dec">निर्णय</string>
+    <string name="rta_dec_sub">विकल्प, हाँ/नहीं, स्कोर की संभावना</string>
+    <string name="rta_dec_hint">लोड किया गया GGUF मॉडल एक बार में हर उत्तर की संभावना और भरोसा बताता है, लंबा जवाब नहीं।</string>
+    <string name="rta_dec_kind_choice">विकल्प</string>
+    <string name="rta_dec_kind_yesno">हाँ / नहीं</string>
+    <string name="rta_dec_kind_score">स्कोर 1–9</string>
+    <string name="rta_dec_question_hint">सवाल, जैसे: क्या इस सप्ताहांत ट्रेकिंग ठीक रहेगी?</string>
+    <string name="rta_dec_options_hint">विकल्प, हर पंक्ति में एक (2–8)</string>
+    <string name="rta_dec_context_hint">पृष्ठभूमि (वैकल्पिक)</string>
+    <string name="rta_dec_ask">निर्णय लें</string>
+    <string name="rta_dec_running">निर्णय हो रहा है…</string>
+    <string name="rta_dec_result">परिणाम</string>
+    <string name="rta_dec_confidence">भरोसा %1$s</string>
+    <string name="rta_dec_expected">अपेक्षित स्कोर %1$s</string>
+    <string name="rta_dec_need_question">पहले सवाल लिखें।</string>
+    <string name="rta_dec_need_options">विकल्प वाले सवाल में कम से कम दो विकल्प चाहिए।</string>
+    <string name="rta_dec_need_model">पहले एक मॉडल लोड करें।</string>
+    <string name="rta_dec_unsupported">लोड किया गया मॉडल संभावना नहीं दे सकता: GGUF (llama.cpp) मॉडल लोड करें।</string>
 </resources>

@@ -1,5 +1,6 @@
 // IRIS LocalAI — platform-independent llama.cpp chat engine.
 #include "iris_engine.h"
+#include <cmath>
 
 #include <algorithm>
 #include <atomic>
@@ -1575,6 +1576,60 @@ GenerateStats Engine::generate(const std::vector<ChatMessage> &input,
     GenerateStats st = generate_impl(input, sp, on_piece, nullptr, -1);
     idle_pool();
     return st;
+}
+
+std::vector<float> Engine::score_choices(const std::vector<ChatMessage> &messages,
+                                         const std::vector<std::string> &choices, std::string &error) {
+    std::lock_guard<std::mutex> lk(mu_);
+    std::vector<float> out;
+    if (!ctx_ || !vocab_) { error = "模型未加载"; return out; }
+    if (choices.empty()) { error = "no choices"; return out; }
+    cancelled_.store(false, std::memory_order_release);
+    apply_pending_threads();
+    ensure_pool(true);
+
+    std::vector<int32_t> tokens = tokenize(format_prompt(messages, true, 0));
+    if (tokens.empty()) { error = "提示词分词失败"; idle_pool(); return out; }
+    if ((int32_t) tokens.size() >= n_ctx_ - 1) {
+        error = "输入内容超出上下文长度（" + std::to_string(tokens.size()) + " / " + std::to_string(n_ctx_) + " tokens）";
+        idle_pool();
+        return out;
+    }
+    GenerateStats st;
+    if (!reuse_prefix(tokens, true, st) || !decode_tokens(tokens, (size_t) st.reused_tokens, st)) {
+        error = st.error.empty() ? "prefill failed" : st.error;
+        idle_pool();
+        return out;
+    }
+    idle_pool();
+    const float *logits = llama_get_logits_ith(ctx_, -1);
+    if (!logits) { error = "no logits"; return out; }
+
+    const int32_t n_vocab = llama_vocab_n_tokens(vocab_);
+    float mx = logits[0];
+    for (int32_t t = 1; t < n_vocab; ++t) mx = std::max(mx, logits[t]);
+    double z = 0.0;
+    for (int32_t t = 0; t < n_vocab; ++t) z += std::exp((double) (logits[t] - mx));
+
+    auto first_token = [&](const std::string &text) -> llama_token {
+        if (text.empty()) return LLAMA_TOKEN_NULL;
+        llama_token buf[16];
+        const int32_t n = llama_tokenize(vocab_, text.c_str(), (int32_t) text.size(), buf, 16, false, false);
+        return n > 0 ? buf[0] : LLAMA_TOKEN_NULL;
+    };
+    out.assign(choices.size(), 0.0f);
+    double sum = 0.0;
+    for (size_t k = 0; k < choices.size(); ++k) {
+        const llama_token a = first_token(choices[k]);
+        const llama_token b = first_token(" " + choices[k]);
+        double p = 0.0;
+        if (a != LLAMA_TOKEN_NULL && a < n_vocab) p += std::exp((double) (logits[a] - mx)) / z;
+        if (b != LLAMA_TOKEN_NULL && b != a && b < n_vocab) p += std::exp((double) (logits[b] - mx)) / z;
+        out[k] = (float) p;
+        sum += p;
+    }
+    if (sum > 0.0) for (auto &p : out) p = (float) (p / sum);
+    return out;
 }
 
 GenerateStats Engine::generate_vision(const std::vector<ChatMessage> &input, const SamplingParams &sp,

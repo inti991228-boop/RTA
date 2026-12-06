@@ -337,6 +337,19 @@ class LlamaEngine(private val context: android.content.Context? = null) : Infere
     /** iris_engine.cpp generate(): longest common token prefix kept, the rest removed and re-decoded. */
     override val reusesCommonPrefix: Boolean get() = true
 
+    override suspend fun scoreChoices(history: List<PromptMessage>, choices: List<String>): FloatArray? {
+        if (choices.isEmpty()) return null
+        val roles = Array(history.size) { history[it].role.toByteArray(Charsets.UTF_8) }
+        val contents = Array(history.size) { history[it].content.toByteArray(Charsets.UTF_8) }
+        val wanted = Array(choices.size) { choices[it].toByteArray(Charsets.UTF_8) }
+        return withContext(nativeThread) {
+            val h = handle
+            if (h == 0L || !loaded) return@withContext null
+            jni.clearCancel(h)
+            jni.scoreChoices(h, roles, contents, wanted)?.takeIf { it.size == choices.size }
+        }
+    }
+
     override suspend fun resetContext() = withContext(nativeThread) {
         val h = handle
         if (h != 0L) jni.reset(h)

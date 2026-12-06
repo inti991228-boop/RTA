@@ -2613,4 +2613,23 @@
     <string name="rta_scan_need_vision">Das geladene Modell kann keine Bilder lesen: Lade ein Modell mit mmproj (z. B. PaddleOCR-VL).</string>
     <string name="rta_scan_empty">Kein Text gefunden.</string>
     <string name="rta_scan_err_open">Datei kann nicht geöffnet werden.</string>
+    <!-- RTA 工具箱 · 决策 -->
+    <string name="rta_dec">Entscheiden</string>
+    <string name="rta_dec_sub">Wahrscheinlichkeiten für Auswahl, Ja/Nein, Wertung</string>
+    <string name="rta_dec_hint">Ein Durchlauf des geladenen GGUF-Modells liefert die Wahrscheinlichkeit jeder Antwort und eine Sicherheit statt einer langen Antwort.</string>
+    <string name="rta_dec_kind_choice">Auswahl</string>
+    <string name="rta_dec_kind_yesno">Ja / Nein</string>
+    <string name="rta_dec_kind_score">Wertung 1–9</string>
+    <string name="rta_dec_question_hint">Frage, z. B. Ist dieses Wochenende gut zum Wandern?</string>
+    <string name="rta_dec_options_hint">Optionen, eine pro Zeile (2–8)</string>
+    <string name="rta_dec_context_hint">Hintergrund (optional)</string>
+    <string name="rta_dec_ask">Entscheiden</string>
+    <string name="rta_dec_running">Entscheide…</string>
+    <string name="rta_dec_result">Ergebnis</string>
+    <string name="rta_dec_confidence">Sicherheit %1$s</string>
+    <string name="rta_dec_expected">Erwartete Wertung %1$s</string>
+    <string name="rta_dec_need_question">Bitte zuerst eine Frage eingeben.</string>
+    <string name="rta_dec_need_options">Eine Auswahlfrage braucht mindestens zwei Optionen.</string>
+    <string name="rta_dec_need_model">Bitte zuerst ein Modell laden.</string>
+    <string name="rta_dec_unsupported">Das geladene Modell kann keine Wahrscheinlichkeiten liefern: Lade ein GGUF-Modell (llama.cpp).</string>
 </resources>
